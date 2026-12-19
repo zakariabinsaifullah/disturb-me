@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_ui_placeholder_coming">এই স্ক্রিনটি ফেজ %1$d-এ তৈরি হচ্ছে।</string>
+</resources>

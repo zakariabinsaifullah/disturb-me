@@ -1,0 +1,25 @@
+# Only overrides of detekt's defaults live here (buildUponDefaultConfig = true).
+naming:
+  # Feature files pair a navigation route object with its NavGraphBuilder extension (HomeNavigation.kt).
+  MatchingDeclarationName:
+    active: false
+  FunctionNaming:
+    # Composable functions are PascalCase.
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+
+complexity:
+  LongParameterList:
+    # Composables often take many optional parameters (modifier, colours, callbacks).
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignoreAnnotatedFunctions: ['Preview']
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Composable', 'Preview']
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']

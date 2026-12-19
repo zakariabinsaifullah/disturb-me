@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">আজ</string>
+    <string name="tab_prayer">নামাজ</string>
+    <string name="tab_rules">রুল</string>
+    <string name="tab_insights">পরিসংখ্যান</string>
+
+    <string name="action_back">পেছনে</string>
+    <string name="action_settings">সেটিংস</string>
+
+    <string name="debug_menu_title">ডেভেলপার মেনু</string>
+    <string name="debug_section_build">বিল্ড</string>
+    <string name="debug_section_tools">টুলস</string>
+    <string name="debug_build_version">ভার্সন %1$s (%2$d)</string>
+    <string name="debug_build_type">বিল্ড টাইপ: %1$s</string>
+    <string name="debug_build_app_id">অ্যাপ আইডি: %1$s</string>
+    <string name="debug_build_android">অ্যান্ড্রয়েড %1$s (API %2$d)</string>
+    <string name="debug_build_device">ডিভাইস: %1$s %2$s</string>
+    <string name="debug_tool_fire_rule">যেকোনো রুল এখনই চালু করুন</string>
+    <string name="debug_tool_scheduled_alarms">সেট করা অ্যালার্মগুলো দেখুন</string>
+    <string name="debug_tool_fake_time">নকল সময় সেট করুন</string>
+    <string name="debug_tool_fake_usage">নকল অ্যাপ ব্যবহার</string>
+    <string name="debug_tool_components">কম্পোনেন্ট ক্যাটালগ</string>
+    <string name="debug_tool_coming">%1$s টাস্কে আসবে</string>
+</resources>
