@@ -35,7 +35,7 @@ Created: 19 Dec 2026 · Platform: Android (Kotlin + Jetpack Compose) · Package 
 
 | Phase | Name | Release | Status | Progress |
 | --- | --- | --- | --- | --- |
-| 0 | Project foundation | MVP | In progress | 10 / 14 |
+| 0 | Project foundation | MVP | In progress | 11 / 14 |
 | 1 | Design system and UI kit | MVP | Not started | 0 / 22 |
 | 2 | Data layer and rule engine | MVP | Not started | 0 / 15 |
 | 3 | Onboarding and permissions | MVP | Not started | 0 / 14 |
@@ -153,7 +153,7 @@ engine/
 
 **Goal:** an empty app that builds, runs, tests and ships to an internal track.
 
-- [x] P0.1 Create Git repo, `.gitignore`, `README.md`, branch strategy (`main` + feature branches + PRs) — local repo on `main`; no remote or first commit yet
+- [x] P0.1 Create Git repo, `.gitignore`, `README.md`, branch strategy (`main` + feature branches + PRs) — https://github.com/zakariabinsaifullah/disturb-me
 - [x] P0.2 Create Android project (Kotlin, Compose, Material 3), package name `com.devzakaria.disturbme`
 - [x] P0.3 Gradle version catalog (`libs.versions.toml`) and convention plugins for modules
 - [x] P0.4 Set up the module structure above (empty modules that compile) — 20 modules
@@ -161,7 +161,7 @@ engine/
 - [x] P0.6 Navigation Compose with typed routes and a bottom-nav scaffold (4 empty tabs)
 - [x] P0.7 Code quality: ktlint/Spotless, Detekt, Android Lint — lint is clean, so no baseline file is needed
 - [x] P0.8 Testing setup: JUnit4, Truth, Turbine, MockK, Robolectric Compose UI tests, Roborazzi screenshot tests
-- [~] P0.9 CI (GitHub Actions): build, lint, unit tests, screenshot tests on every PR — workflow written; tick after its first green run on GitHub
+- [x] P0.9 CI (GitHub Actions): build, lint, unit tests, screenshot tests on every PR — first run green on 19 Dec 2026
 - [x] P0.10 Build variants: `debug`, `release` (R8 on), and a `staging` with debug menu
 - [~] P0.11 Release signing (Play App Signing), keystore stored safely outside the repo — Gradle reads `keystore.properties`; the upload key still needs creating (see README)
 - [ ] P0.12 Crash reporting that respects privacy (Firebase Crashlytics opt-in, or ACRA to email) — decide and document (waiting on decision)
