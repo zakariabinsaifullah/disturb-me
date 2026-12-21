@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Disturb Me</string>
 
     <string name="tab_home">Today</string>
@@ -7,8 +7,18 @@
     <string name="tab_rules">Rules</string>
     <string name="tab_insights">Insights</string>
 
-    <string name="action_back">Back</string>
     <string name="action_settings">Settings</string>
+
+    <string name="prayer_settings_title">Prayer settings</string>
+    <string name="permissions_title">Permissions</string>
+
+    <string name="channel_status">App status</string>
+    <string name="channel_status_desc">Tells you when something stops Disturb Me from working, such as a permission being turned off.</string>
+    <string name="health_title">Some reminders can\'t work</string>
+    <plurals name="health_body">
+        <item quantity="one">%d permission your rules need is off. Tap to fix it.</item>
+        <item quantity="other">%d permissions your rules need are off. Tap to fix them.</item>
+    </plurals>
 
     <string name="debug_menu_title">Developer menu</string>
     <string name="debug_section_build">Build</string>
@@ -18,10 +28,21 @@
     <string name="debug_build_app_id">App ID: %1$s</string>
     <string name="debug_build_android">Android %1$s (API %2$d)</string>
     <string name="debug_build_device">Device: %1$s %2$s</string>
-    <string name="debug_tool_fire_rule">Fire any rule now</string>
-    <string name="debug_tool_scheduled_alarms">Show scheduled alarms</string>
+    <string name="debug_section_data">Data</string>
+    <!-- Developer menu only, so not worth a plural. -->
+    <string name="debug_data_counts" tools:ignore="PluralsCandidate">%1$d rules · %2$d log entries</string>
+    <string name="debug_data_rule_on">● %1$s · %2$s · %3$s</string>
+    <string name="debug_data_rule_off">○ %1$s · %2$s · %3$s (off)</string>
+    <string name="debug_fire_now">Fire now</string>
+    <string name="debug_add_test_limit">Add 2-min test limit (YouTube + Chrome)</string>
+    <string name="debug_data_seed">Seed sample data</string>
+    <string name="debug_data_clear">Clear all data</string>
+    <string name="debug_section_schedule">Scheduled alarms</string>
+    <string name="debug_schedule_count" tools:ignore="PluralsCandidate">%1$d alarms set · %2$d inexact</string>
+    <string name="debug_schedule_resync">Resync now</string>
     <string name="debug_tool_fake_time">Fake the current time</string>
     <string name="debug_tool_fake_usage">Fake app usage</string>
     <string name="debug_tool_components">Component catalogue</string>
+    <string name="debug_tool_components_desc">Every design-system component in light, dark and both languages</string>
     <string name="debug_tool_coming">Arrives with task %1$s</string>
 </resources>

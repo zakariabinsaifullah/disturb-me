@@ -10,4 +10,13 @@ android {
 dependencies {
     implementation(projects.core.model)
     implementation(projects.core.common)
+    implementation(projects.core.data)
+    implementation(projects.engine.prayer)
+    api(projects.engine.rules)
+
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
+
+    testImplementation(projects.core.testing)
 }

@@ -29,3 +29,17 @@ internal val Mist = Color(0xFFECEFEA)
 internal val MistMuted = Color(0xFFA9B4AF)
 internal val OutlineDark = Color(0xFF3A4844)
 internal val CoralLight = Color(0xFFF08C77)
+
+// Semantic colours (execution.md: success = prayed on time, warning = near a limit, danger = Emergency/over limit)
+internal val SuccessLight = Color(0xFF1E7B5C)
+internal val SuccessContainerLight = Color(0xFFD3F0E2)
+internal val WarningLight = Color(0xFF9C6514) // darker than the plan's amber so label text passes AA
+internal val WarningContainerLight = Color(0xFFFBEBCB)
+internal val DangerLight = Color(0xFFB4472F) // Coral deepened for text and badges (AA on light surfaces)
+internal val DangerContainerLight = Color(0xFFF9DED7)
+
+internal val SuccessDark = Color(0xFF5FD3A6)
+internal val SuccessContainerDark = Color(0xFF0E3B2D)
+internal val WarningDark = Color(0xFFF0B85A)
+internal val WarningContainerDark = Color(0xFF4A3510)
+internal val DangerContainerDark = Color(0xFF4D2219)

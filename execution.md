@@ -36,14 +36,14 @@ Created: 19 Dec 2026 · Platform: Android (Kotlin + Jetpack Compose) · Package 
 | Phase | Name | Release | Status | Progress |
 | --- | --- | --- | --- | --- |
 | 0 | Project foundation | MVP | In progress | 11 / 14 |
-| 1 | Design system and UI kit | MVP | Not started | 0 / 22 |
-| 2 | Data layer and rule engine | MVP | Not started | 0 / 15 |
-| 3 | Onboarding and permissions | MVP | Not started | 0 / 14 |
-| 4 | Prayer times engine | MVP | Not started | 0 / 16 |
-| 5 | Disturb types: Notification and Cover screen | MVP | Not started | 0 / 18 |
-| 6 | App time limits | MVP | Not started | 0 / 15 |
-| 7 | Strictness and Emergency (Easy, Normal) | MVP | Not started | 0 / 11 |
-| 8 | Home, Rules UI and basic stats | MVP | Not started | 0 / 20 |
+| 1 | Design system and UI kit | MVP | In progress | 17 / 22 |
+| 2 | Data layer and rule engine | MVP | In progress | 14 / 15 |
+| 3 | Onboarding and permissions | MVP | Done (P3.9 moved) | 13 / 14 |
+| 4 | Prayer times engine | MVP | In progress | 13 / 16 |
+| 5 | Disturb types: Notification and Cover screen | MVP | In progress | 13 / 18 |
+| 6 | App time limits | MVP | In progress (needs real phones) | 11 / 15 |
+| 7 | Strictness and Emergency (Easy, Normal) | MVP | Done | 11 / 11 |
+| 8 | Home, Rules UI and basic stats | MVP | In progress (Figma check, usability test) | 19 / 20 |
 | 9 | Reliability and anti-kill | MVP | Not started | 0 / 11 |
 | 10 | Localisation polish, QA and accessibility | MVP | Not started | 0 / 14 |
 | 11 | Play Store launch (v1.0) | MVP | Not started | 0 / 15 |
@@ -54,7 +54,7 @@ Created: 19 Dec 2026 · Platform: Android (Kotlin + Jetpack Compose) · Package 
 
 | Milestone | Phases | Target | Status |
 | --- | --- | --- | --- |
-| M1: Clickable UI shell | 0, 1 | _set date_ | ☐ |
+| M1: Clickable UI shell | 0, 1 | 20 Dec 2026 | ☑ (built in code; no Figma file yet) |
 | M2: Prayer disturb works end to end | 2, 3, 4, 5 | _set date_ | ☐ |
 | M3: App limits work end to end | 6, 7 | _set date_ | ☐ |
 | M4: Feature-complete MVP (internal testing) | 8, 9, 10 | _set date_ | ☐ |
@@ -83,8 +83,8 @@ The app should feel like a well-made Islamic companion app (in the spirit of app
 | Colour (light) | Background warm off-white `#F7F5F0`; surface white; primary deep emerald `#0F5E4E`; secondary soft gold `#C9A45C`; text ink `#1B1F1E` |
 | Colour (dark) | Background night `#0B1412`; surface `#14201D`; primary mint-emerald `#4FC3A1`; secondary warm gold `#E3C281`; text `#ECEFEA` |
 | Prayer-time gradients | Each waqt has its own sky gradient used on the Home hero card and cover screen: Fajr (indigo → dawn pink), Dhuhr (bright sky blue), Asr (warm amber), Maghrib (orange → violet), Isha (deep navy with stars) |
-| Semantic colours | Success (prayed on time) emerald; warning (near limit) amber; danger (Emergency, over limit) muted coral `#D9634C` |
-| Typography (Latin) | Headings: *Plus Jakarta Sans* or *Manrope*; body: *Inter* |
+| Semantic colours | Success (prayed on time) emerald; warning (near limit) amber `#9C6514`; danger (Emergency, over limit) coral `#B4472F` in light theme (both deepened from the first draft so text passes AA contrast) |
+| Typography (Latin) | *Plus Jakarta Sans* (variable font) for headings and body; decided 20 Dec 2026 to skip Inter and keep the app ~900 KB smaller |
 | Typography (Bangla) | *Hind Siliguri* (UI) with *Noto Sans Bengali* fallback; test conjuncts ক্ষ, ন্ত, স্ট |
 | Typography (Arabic) | *Amiri* or *Noto Naskh Arabic* for ayat and the bismillah |
 | Numerals | Large display style for timers and prayer times; tabular figures so countdowns don’t jitter |
@@ -129,15 +129,17 @@ app/                         // Application, MainActivity, navigation host
 core/
   designsystem/              // theme, colours, type, shapes, components, icons, patterns
   ui/                        // shared screen pieces (rule card, prayer strip, rings)
-  model/                     // Rule, Trigger, DisturbType, Strictness, PrayerTime, UsageSession…
+  model/                     // Rule, Trigger, DisturbType, Strictness, PrayerTime, UsageSession… (pure Kotlin)
   data/                      // repositories
   database/                  // Room entities, DAOs, migrations
   datastore/                 // settings
-  common/                    // clocks (elapsedRealtime), dispatchers, result types
+  common/                    // system clock (DmClock), dispatchers, result types
+  testing/                   // FakeClock and sample rules, for tests only (pure Kotlin)
   i18n/                      // digit formatting, Bangla plurals/time phrases, Hijri formatting
 feature/
   onboarding/  home/  prayer/  rules/  insights/  settings/
 engine/
+  rules/                     // RuleEngine, DisturbPlanner, DisturbDispatcher (pure Kotlin, fast tests)
   scheduler/                 // AlarmManager scheduling, boot/timezone receivers
   prayer/                    // Adhan wrapper, method by country, adjustments
   monitor/                   // foreground service, UsageStats polling, session tracking
@@ -165,7 +167,7 @@ engine/
 - [x] P0.10 Build variants: `debug`, `release` (R8 on), and a `staging` with debug menu
 - [~] P0.11 Release signing (Play App Signing), keystore stored safely outside the repo — Gradle reads `keystore.properties`; the upload key still needs creating (see README)
 - [ ] P0.12 Crash reporting that respects privacy (Firebase Crashlytics opt-in, or ACRA to email) — decide and document (waiting on decision)
-- [~] P0.13 Debug menu: fire any rule now, fake time, fake usage, show scheduled alarms — menu and build info done; each tool lands with its task
+- [~] P0.13 Debug menu: fire any rule now, fake time, fake usage, show scheduled alarms — menu, build info, component catalogue, seed/clear data and scheduled alarms (with resync) done; the rest land with their tasks
 - [x] P0.14 `CONTRIBUTING.md`: commit format with task IDs, PR template with DoD checklist
 
 **Exit criteria:** app installs, shows 4 empty tabs, CI is green, a signed AAB can be built.
@@ -178,31 +180,31 @@ engine/
 
 **Design (Figma)**
 
-- [ ] P1.1 Moodboard: calm Islamic UI references, geometric patterns, prayer sky gradients
-- [ ] P1.2 Figma tokens: colours (light/dark), type scale (Latin, Bangla, Arabic), spacing (4 dp grid), radii, elevation
-- [ ] P1.3 High-fidelity designs for the 6 signature screens (see above), light and dark, English and Bangla
-- [ ] P1.4 App icon (adaptive + monochrome themed icon) and splash screen
-- [ ] P1.5 Custom icon set: 5 waqt, mosque, crescent, hourglass, cover, alarm, lock, shield (strictness)
-- [ ] P1.6 Geometric pattern assets as vector drawables (tileable)
+- [ ] P1.1 Moodboard: calm Islamic UI references, geometric patterns, prayer sky gradients — optional now: the look was designed directly in code
+- [ ] P1.2 Figma tokens: colours (light/dark), type scale (Latin, Bangla, Arabic), spacing (4 dp grid), radii, elevation — the tokens exist in code (`core/designsystem/theme`); a Figma mirror is still to do
+- [~] P1.3 High-fidelity designs for the 6 signature screens (see above), light and dark, English and Bangla — Home done as a coded mock (plus Prayer, Rules, Insights); Cover, Alarm, Create rule, Onboarding and Check-in are designed in their own phases
+- [x] P1.4 App icon (adaptive + monochrome themed icon) and splash screen
+- [x] P1.5 Custom icon set: 5 waqt, mosque, crescent, hourglass, cover, alarm, lock, shield (strictness)
+- [x] P1.6 Geometric pattern assets as vector drawables (tileable) — drawn in code (`Modifier.geometricPattern`) instead, so it scales and tints freely
 - [ ] P1.7 Onboarding illustrations (5–6), consistent style
 
 **Code (`core/designsystem`)**
 
-- [ ] P1.8 `DisturbMeTheme`: colour schemes, dynamic colour off by default (brand look), optional toggle
-- [ ] P1.9 Typography with bundled fonts and per-locale font fallback (Bangla, Arabic)
-- [ ] P1.10 Prayer gradients + `TimeOfDaySky` composable that picks the gradient for the current waqt
-- [ ] P1.11 Components: `DmButton` (primary, tonal, text, danger), `DmCard`, `DmGlassCard`, `DmChip`, `DmSwitch`, `DmTopBar`, `DmBottomBar`
-- [ ] P1.12 `CountdownRing` (animated, tabular digits, Bangla/English digits)
-- [ ] P1.13 `UsageProgressBar` (app icon, used / limit, colour shifts green → amber → coral)
-- [ ] P1.14 `PrayerStrip` (5 dots with check-in states: upcoming, current, prayed on time, late, missed)
-- [ ] P1.15 `SelectableOptionCard` for the Create rule flow (icon, title, description, selected state)
-- [ ] P1.16 `StepProgress` header for multi-step flows
-- [ ] P1.17 `PermissionCard` (explanation, Grant button, granted state with check animation)
-- [ ] P1.18 `StrictnessBadge` (Easy / Normal / Strict with shield icon levels)
-- [ ] P1.19 Bottom sheets, dialogs, snackbars styled to match
-- [ ] P1.20 `AyahCard` (Arabic text, translation, reference) with Arabic font
-- [ ] P1.21 Motion spec: shared transitions, press-scale on cards, reduced-motion support
-- [ ] P1.22 Component catalog screen in the debug build + screenshot tests for every component (light/dark, EN/BN, 1x/2x font)
+- [x] P1.8 `DisturbMeTheme`: colour schemes, dynamic colour off by default (brand look), optional toggle
+- [x] P1.9 Typography with bundled fonts and per-locale font fallback (Bangla, Arabic)
+- [x] P1.10 Prayer gradients + `TimeOfDaySky` composable that picks the gradient for the current waqt
+- [x] P1.11 Components: `DmButton` (primary, tonal, text, danger), `DmCard`, `DmGlassCard`, `DmChip`, `DmSwitch`, `DmTopBar`, `DmBottomBar`
+- [x] P1.12 `CountdownRing` (animated, tabular digits, Bangla/English digits)
+- [x] P1.13 `UsageProgressBar` (app icon, used / limit, colour shifts green → amber → coral)
+- [x] P1.14 `PrayerStrip` (5 dots with check-in states: upcoming, current, prayed on time, late, missed)
+- [x] P1.15 `SelectableOptionCard` for the Create rule flow (icon, title, description, selected state)
+- [x] P1.16 `StepProgress` header for multi-step flows
+- [x] P1.17 `PermissionCard` (explanation, Grant button, granted state with check animation)
+- [x] P1.18 `StrictnessBadge` (Easy / Normal / Strict with shield icon levels)
+- [x] P1.19 Bottom sheets, dialogs, snackbars styled to match
+- [x] P1.20 `AyahCard` (Arabic text, translation, reference) with Arabic font
+- [~] P1.21 Motion spec: shared transitions, press-scale on cards, reduced-motion support — tokens, press-scale and reduced motion done; shared-element transitions arrive with the list → detail screens (P8.11)
+- [x] P1.22 Component catalog screen in the debug build + screenshot tests for every component (light/dark, EN/BN, 1x/2x font)
 
 **Exit criteria (M1):** a clickable shell where all 4 tabs show static mock data using real components, matching Figma in both themes and languages.
 
@@ -212,21 +214,21 @@ engine/
 
 **Goal:** one rule model that every rule type and disturb type plugs into.
 
-- [ ] P2.1 Domain models: `Rule`, `Trigger` (sealed: `Prayer`, `AppLimit`, `Schedule`, later others), `DisturbStep` (type + offset), `DisturbType` (Notification, Alarm, ScreenLock, CoverScreen), `Strictness`, `ActiveDays`, `ActiveHours`
-- [ ] P2.2 `CoverScreenConfig`: duration, message source (built-in / random ayah / custom), look, allowed apps, emergency on/off, end action (close / check-in)
-- [ ] P2.3 Room database: `rules`, `disturb_steps`, `prayer_checkins`, `usage_sessions`, `daily_usage`, `emergency_events`, `snooze_events`, `disturb_log`
-- [ ] P2.4 Type converters + schema export + migration tests from v1
-- [ ] P2.5 DataStore settings: language, digit style, theme, prayer method, madhab, location/city, adjustments, onboarding done, PIN hash
-- [ ] P2.6 Repositories with Flow APIs (`RuleRepository`, `PrayerRepository`, `UsageRepository`, `StatsRepository`, `SettingsRepository`)
-- [ ] P2.7 `Clock` abstraction using `elapsedRealtime` for running timers (time-change protection) and wall clock only for scheduling
-- [ ] P2.8 `RuleEngine.evaluate(rule, now)`: active day/hours, paused, smart-skip, cooldowns
-- [ ] P2.9 `DisturbDispatcher`: runs a list of disturb steps, supports escalation chain (Notification → +2 min Alarm → +5 min Cover)
-- [ ] P2.10 Pause system: “Pause all for 1 hour”, per-rule pause, private “pause for N days”
-- [ ] P2.11 Built-in content: Bangla/English messages, curated list of short ayat and hadith with references (reviewed)
-- [ ] P2.12 App presets list: Facebook, Facebook Lite, Messenger, YouTube, TikTok, Instagram, Snapchat, (others) with package names
-- [ ] P2.13 Disturb log writer (every fire, dismiss, snooze, emergency) for stats
-- [ ] P2.14 Unit tests for engine: days, hours, midnight crossing, DST/time-zone change, pauses, escalation
-- [ ] P2.15 Seed/fake data generator for the debug menu
+- [x] P2.1 Domain models: `Rule`, `Trigger` (sealed: `Prayer`, `AppLimit`, `Schedule`, later others), `DisturbStep` (type + offset), `DisturbType` (Notification, Alarm, ScreenLock, CoverScreen), `Strictness`, `ActiveDays`, `ActiveHours`
+- [x] P2.2 `CoverScreenConfig`: duration, message source (built-in / random ayah / custom), look, allowed apps, emergency on/off, end action (close / check-in)
+- [x] P2.3 Room database: `rules`, `disturb_steps`, `prayer_checkins`, `usage_sessions`, `daily_usage`, `emergency_events`, `snooze_events`, `disturb_log`
+- [x] P2.4 Type converters + schema export + migration tests from v1
+- [x] P2.5 DataStore settings: language, digit style, theme, prayer method, madhab, location/city, adjustments, onboarding done, PIN hash
+- [x] P2.6 Repositories with Flow APIs (`RuleRepository`, `PrayerRepository`, `UsageRepository`, `StatsRepository`, `SettingsRepository`)
+- [x] P2.7 `Clock` abstraction using `elapsedRealtime` for running timers (time-change protection) and wall clock only for scheduling
+- [x] P2.8 `RuleEngine.evaluate(rule, now)`: active day/hours, paused, smart-skip, cooldowns
+- [x] P2.9 `DisturbDispatcher`: runs a list of disturb steps, supports escalation chain (Notification → +2 min Alarm → +5 min Cover) — showing the disturb itself is P5 (`DisturbPerformer`), exact-alarm scheduling is P4.8 (`DisturbScheduler`)
+- [x] P2.10 Pause system: “Pause all for 1 hour”, per-rule pause, private “pause for N days” — stored and enforced by the engine; strictness limits arrive in P7, the switches in P8
+- [~] P2.11 Built-in content: Bangla/English messages, curated list of short ayat and hadith with references (reviewed) — 7 messages and 7 ayat drafted (`BuiltInContent`), all marked `reviewed = false` until P10.3; hadith left out until a qualified person supplies them with sources
+- [x] P2.12 App presets list: Facebook, Facebook Lite, Messenger, YouTube, TikTok, Instagram, Snapchat, (others) with package names
+- [x] P2.13 Disturb log writer (every fire, dismiss, snooze, emergency) for stats
+- [x] P2.14 Unit tests for engine: days, hours, midnight crossing, DST/time-zone change, pauses, escalation
+- [x] P2.15 Seed/fake data generator for the debug menu — Developer menu → Data: seed, clear, live rule list
 
 **Exit criteria:** engine is fully unit-tested; rules can be created and read from the debug menu.
 
@@ -236,22 +238,22 @@ engine/
 
 **Goal:** get users from install to their first working rule with the least drop-off, especially at Usage access.
 
-- [ ] P3.1 Welcome screen: language picker (বাংলা / English) first, big and friendly
-- [ ] P3.2 Goals screen: Prayer / Less social media / Focus (multi-select, drives later suggestions)
-- [ ] P3.3 Prayer setup: location (coarse) or pick city; auto-suggest method by country; Hanafi/Shafi Asr
-- [ ] P3.4 Permission hub screen: list of `PermissionCard`s, each explained in plain Bangla/English with an illustration/animation
-- [ ] P3.5 Notifications permission (Android 13+ runtime)
-- [ ] P3.6 Exact alarms (Android 12+/14+ user grant) with deep link to settings
-- [ ] P3.7 Usage access with deep link + short animation of what to tap; detect grant on return
-- [ ] P3.8 Display over other apps with deep link; detect grant on return
-- [ ] P3.9 Full-screen intent check (Android 14+) — needed later for Alarm; request when first used
-- [ ] P3.10 Battery optimisation exemption + brand-specific guide (Xiaomi, Samsung, Oppo, Vivo, Realme, Walton, Symphony)
-- [ ] P3.11 Ask only what the chosen goals need (Prayer-only users skip Usage access)
-- [ ] P3.12 “Create your first rule” suggestions based on goals (e.g. 5 waqt rule, Facebook 30 min)
-- [ ] P3.13 Permissions health check service: detect revoked permissions and show a persistent warning banner + notification
-- [ ] P3.14 Analytics-free funnel logging (local only) for debugging onboarding drop-off in testing
+- [x] P3.1 Welcome screen: language picker (বাংলা / English) first, big and friendly
+- [x] P3.2 Goals screen: Prayer / Less social media / Focus (multi-select, drives later suggestions)
+- [x] P3.3 Prayer setup: location (coarse) or pick city; auto-suggest method by country; Hanafi/Shafi Asr — 35-city starter list; the full offline list is P4.3
+- [x] P3.4 Permission hub screen: list of `PermissionCard`s, each explained in plain Bangla/English with an illustration/animation
+- [x] P3.5 Notifications permission (Android 13+ runtime)
+- [x] P3.6 Exact alarms (Android 12+/14+ user grant) with deep link to settings
+- [x] P3.7 Usage access with deep link + short animation of what to tap; detect grant on return
+- [x] P3.8 Display over other apps with deep link; detect grant on return
+- [-] P3.9 Full-screen intent check (Android 14+) — needed later for Alarm; request when first used — moved to P5.6 / P12.1, where the permission is declared and first used
+- [x] P3.10 Battery optimisation exemption + brand-specific guide (Xiaomi, Samsung, Oppo, Vivo, Realme, Walton, Symphony) — opens the system list (no restricted permission) plus a one-line tip per brand; the illustrated guide is P9.3
+- [x] P3.11 Ask only what the chosen goals need (Prayer-only users skip Usage access)
+- [x] P3.12 “Create your first rule” suggestions based on goals (e.g. 5 waqt rule, Facebook 30 min)
+- [x] P3.13 Permissions health check service: detect revoked permissions and show a persistent warning banner + notification — Home banner on every resume + WorkManager check every 6 h
+- [x] P3.14 Analytics-free funnel logging (local only) for debugging onboarding drop-off in testing — `files/funnel.log` (read with `adb shell run-as com.devzakaria.disturbme.debug cat files/funnel.log`)
 
-**Exit criteria:** fresh install → language → goals → permissions → first rule in under 2 minutes on a real device.
+**Exit criteria:** fresh install → language → goals → permissions → first rule in under 2 minutes on a real device. — 1 min 34 s on the Android 15 emulator (20 Dec 2026, from the funnel log); still to repeat on a physical phone.
 
 ---
 
@@ -259,24 +261,24 @@ engine/
 
 **Goal:** accurate, offline prayer times and reliable reminders at the exact minute.
 
-- [ ] P4.1 Integrate Adhan-Kotlin; wrapper in `engine/prayer`
-- [ ] P4.2 Calculation methods + default by country (Karachi + Hanafi for BD, ISNA, MWL, Umm al-Qura, Egyptian, etc.)
-- [ ] P4.3 Offline city database (BD districts/upazilas first + major world cities) for users who decline location
-- [ ] P4.4 Per-prayer +/- minute adjustment and direct jamaat time
-- [ ] P4.5 Jumu’ah option (Friday replaces Dhuhr)
-- [ ] P4.6 Hijri date calculation + Bangla/Arabic/English month names (with ± day adjustment for local moon sighting)
-- [ ] P4.7 Prayer rule config per waqt: on/off, disturb steps (e.g. Notification −15 min, Cover at time), disturb types
-- [ ] P4.8 Scheduler: schedule next 24–48 h of exact alarms; one source of truth for “what’s scheduled”
-- [ ] P4.9 Re-schedule on boot, time change, time-zone change, date change, location change, app update
-- [ ] P4.10 Fallback when exact alarm permission is missing (inexact + warning)
-- [ ] P4.11 Prayer check-in: “Did you pray?” (On time / Late / Not yet) from notification action, cover end, or Home strip
-- [ ] P4.12 Prayer log storage and streak calculation (on time / late / missed)
-- [ ] P4.13 Smart skip: private “pause for N days” switch (no label shown)
-- [ ] P4.14 Prayer tab UI: today’s list with times, jamaat, disturb chips, current waqt highlighted with its gradient
-- [ ] P4.15 Prayer settings UI: method, madhab, adjustments, location/city
-- [ ] P4.16 Tests: compare times against trusted sources for Dhaka, Chattogram, Sylhet, London, New York, Riyadh, Kuala Lumpur
+- [x] P4.1 Integrate Adhan-Kotlin; wrapper in `engine/prayer` — Adhan Java 1.2.1 (stable; adhan2 is still 0.0.x)
+- [x] P4.2 Calculation methods + default by country (Karachi + Hanafi for BD, ISNA, MWL, Umm al-Qura, Egyptian, etc.) — 11 methods; Turkey via Diyanet angles and offsets; Tehran dropped (needs a Maghrib angle the library lacks)
+- [x] P4.3 Offline city database (BD districts/upazilas first + major world cities) for users who decline location — 64 districts + 495 upazilas (nuhil/bangladesh-geocode, MIT) + 63 world cities, searchable in Bangla and English
+- [~] P4.4 Per-prayer +/- minute adjustment and direct jamaat time — ±30 min per prayer done; a fixed jamaat time is still to do
+- [x] P4.5 Jumu’ah option (Friday replaces Dhuhr)
+- [x] P4.6 Hijri date calculation + Bangla/Arabic/English month names (with ± day adjustment for local moon sighting)
+- [~] P4.7 Prayer rule config per waqt: on/off, disturb steps (e.g. Notification −15 min, Cover at time), disturb types — the model and scheduler support per-prayer steps; the editing UI comes with the rule editor (P8.10–P8.11)
+- [x] P4.8 Scheduler: schedule next 24–48 h of exact alarms; one source of truth for “what’s scheduled”
+- [x] P4.9 Re-schedule on boot, time change, time-zone change, date change, location change, app update
+- [x] P4.10 Fallback when exact alarm permission is missing (inexact + warning)
+- [~] P4.11 Prayer check-in: “Did you pray?” (On time / Late / Not yet) from notification action, cover end, or Home strip — notification “I prayed”, Home strip and Prayer tab done; cover end comes with the Cover screen (P5.15)
+- [x] P4.12 Prayer log storage and streak calculation (on time / late / missed) — plus a neutral “not marked” state so unanswered never counts as missed; the monthly calendar is P8.16
+- [x] P4.13 Smart skip: private “pause for N days” switch (no label shown)
+- [x] P4.14 Prayer tab UI: today’s list with times, jamaat, disturb chips, current waqt highlighted with its gradient
+- [x] P4.15 Prayer settings UI: method, madhab, adjustments, location/city
+- [x] P4.16 Tests: compare times against trusted sources for Dhaka, Chattogram, Sylhet, London, New York, Riyadh, Kuala Lumpur — all 84 times within 2 min of AlAdhan (winter + summer); a human check against Islamic Foundation Bangladesh timetables is still worth doing
 
-**Exit criteria:** times match trusted references within 1–2 min; reminders fire on time for 3 days in a row on Xiaomi and Samsung test phones.
+**Exit criteria:** times match trusted references within 1–2 min; reminders fire on time for 3 days in a row on Xiaomi and Samsung test phones. — Times: met (AlAdhan). Firing: verified on the Android 15 emulator (exact to the minute, rebuilt after reboot); the 3-day run on Xiaomi and Samsung phones is still to do.
 
 ---
 
@@ -286,27 +288,27 @@ engine/
 
 **Notification**
 
-- [ ] P5.1 Notification channels per purpose (Prayer reminders, App limit warnings, Service status) with sensible defaults
-- [ ] P5.2 Heads-up notification with actions: Okay, Snooze 5 min, Open rule (and “I prayed” for prayer rules)
+- [x] P5.1 Notification channels per purpose (Prayer reminders, App limit warnings, Service status) with sensible defaults
+- [x] P5.2 Heads-up notification with actions: Okay, Snooze 5 min, Open rule (and “I prayed” for prayer rules)
 - [ ] P5.3 Custom sounds and vibration patterns; respect DND choices clearly
-- [ ] P5.4 Bangla/English text built from full sentences per language (no word joining)
+- [x] P5.4 Bangla/English text built from full sentences per language (no word joining)
 
 **Cover screen**
 
-- [ ] P5.5 Overlay window service (`TYPE_APPLICATION_OVERLAY`) hosting a Compose UI
-- [ ] P5.6 Full-screen activity variant for prayer covers (works on lock screen via full-screen intent where allowed)
-- [ ] P5.7 Countdown using elapsed time (changing the clock does not end it); survives process death
-- [ ] P5.8 Cover UI: waqt gradient or chosen look (dark / light / image), geometric pattern, message/ayah, big `CountdownRing`
-- [ ] P5.9 Duration options: 5, 10, 15, 20, 30 min or custom
-- [ ] P5.10 Message options: built-in BN/EN, random ayah/hadith, custom text
-- [ ] P5.11 Always-available actions: Phone, SMS, emergency dialler; never block incoming calls
-- [ ] P5.12 Allowed apps during cover (user picks extra apps like a Quran app or Maps); cover re-appears when they leave those apps
-- [ ] P5.13 App-scoped cover: blocks only the limited app, rest of phone works
-- [ ] P5.14 Re-show cover if the user leaves to the home screen and returns to the blocked app
-- [ ] P5.15 End action: close, or check-in sheet (“Did you pray?”)
-- [ ] P5.16 Entry/exit animations; reduced-motion variant
-- [ ] P5.17 Edge cases: incoming call mid-cover, screen off/on, rotation, split screen, multiple rules firing at once (priority)
-- [ ] P5.18 Tests: instrumentation tests for overlay show/hide, timer correctness across clock change
+- [x] P5.5 Overlay window service (`TYPE_APPLICATION_OVERLAY`) hosting a Compose UI
+- [~] P5.6 Full-screen activity variant for prayer covers (works on lock screen via full-screen intent where allowed) — wakes the screen from sleep on the emulator; still to see it over a PIN/pattern lock on a phone
+- [x] P5.7 Countdown using elapsed time (changing the clock does not end it); survives process death
+- [x] P5.8 Cover UI: waqt gradient or chosen look (dark / light / image), geometric pattern, message/ayah, big `CountdownRing`
+- [~] P5.9 Duration options: 5, 10, 15, 20, 30 min or custom — the cover uses each rule's duration; choosing it is part of the rule editor (P8.10)
+- [x] P5.10 Message options: built-in BN/EN, random ayah/hadith, custom text
+- [x] P5.11 Always-available actions: Phone, SMS, emergency dialler; never block incoming calls
+- [x] P5.12 Allowed apps during cover (user picks extra apps like a Quran app or Maps); cover re-appears when they leave those apps (whole-phone covers step aside on allowed apps, dialer and SMS)
+- [x] P5.13 App-scoped cover: blocks only the limited app, rest of phone works (verified on emulator)
+- [x] P5.14 Re-show cover if the user leaves to the home screen and returns to the blocked app (verified on emulator)
+- [x] P5.15 End action: close, or check-in sheet (“Did you pray?”)
+- [~] P5.16 Entry/exit animations; reduced-motion variant — phase changes fade and slide; a polished entry/exit animation is still to do
+- [~] P5.17 Edge cases: incoming call mid-cover, screen off/on, rotation, split screen, multiple rules firing at once (priority) — steps aside during calls (ringing, phone, VoIP), later-ending cover wins, survives process death and force-stop; a real incoming call and split screen not yet tried on a device
+- [~] P5.18 Tests: instrumentation tests for overlay show/hide, timer correctness across clock change — unit tests for timing (clock change, reboot, priority) and screenshot tests done; overlay show/hide checked by hand on the emulator, no instrumentation test yet
 
 **Exit criteria (M2 with Phases 2–4):** a 5 waqt rule shows a notification 15 min before and a cover screen at prayer time, check-in is saved, and calls always get through.
 
@@ -316,21 +318,21 @@ engine/
 
 **Goal:** reliable continuous and daily limits for social/video apps without Accessibility.
 
-- [ ] P6.1 `specialUse` foreground service with a small, friendly persistent notification (today’s usage summary)
-- [ ] P6.2 Foreground app detection via `UsageStatsManager.queryEvents` polling (~1 s while screen on, paused when screen off)
-- [ ] P6.3 Session tracker: continuous session with a reset gap (default 5 min, configurable)
-- [ ] P6.4 Daily usage totals per app, reset at local midnight (time-zone safe)
-- [ ] P6.5 Continuous limit rule (“30 min at a time”)
-- [ ] P6.6 Daily limit rule (“1 h per day”)
-- [ ] P6.7 Warnings: Notification at 5 min and 1 min before limit
-- [ ] P6.8 On limit: run chosen disturb types; app-scoped cover for the cooldown time
-- [ ] P6.9 Active hours per rule (e.g. 9 AM–5 PM, after 11 PM), crossing midnight correctly
-- [ ] P6.10 App picker: one-tap presets (Facebook, FB Lite, Messenger, YouTube, TikTok, Instagram, Snapchat…) + searchable list of installed apps with icons
+- [x] P6.1 `specialUse` foreground service with a small, friendly persistent notification (today’s usage summary)
+- [x] P6.2 Foreground app detection via `UsageStatsManager.queryEvents` polling (~1 s while screen on, paused when screen off)
+- [x] P6.3 Session tracker: continuous session with a reset gap (default 5 min, configurable)
+- [x] P6.4 Daily usage totals per app, reset at local midnight (time-zone safe)
+- [x] P6.5 Continuous limit rule (“30 min at a time”)
+- [x] P6.6 Daily limit rule (“1 h per day”)
+- [x] P6.7 Warnings: Notification at 5 min and 1 min before limit
+- [x] P6.8 On limit: run chosen disturb types; app-scoped cover for the cooldown time
+- [x] P6.9 Active hours per rule (e.g. 9 AM–5 PM, after 11 PM), crossing midnight correctly
+- [ ] P6.10 App picker: one-tap presets (Facebook, FB Lite, Messenger, YouTube, TikTok, Instagram, Snapchat…) + searchable list of installed apps with icons — partial: presets and `InstalledApps.launchable()` exist; picker UI comes with the Rules editor (Phase 8)
 - [ ] P6.11 Battery budget: measure service drain; target < 2% per day
 - [ ] P6.12 Handle the ~1 s detection delay gracefully (cover fades in quickly; no flicker loops)
 - [ ] P6.13 Usage numbers cross-checked against Android Digital Wellbeing on test phones
-- [ ] P6.14 Restart the service on boot and after being killed
-- [ ] P6.15 Tests: session/gap logic, midnight rollover, multiple apps, multiple rules on the same app
+- [x] P6.14 Restart the service on boot and after being killed
+- [x] P6.15 Tests: session/gap logic, midnight rollover, multiple apps, multiple rules on the same app
 
 **Exit criteria:** Facebook 30-min continuous limit and YouTube 1-h daily limit trigger correctly over a full day of real use.
 
@@ -340,17 +342,17 @@ engine/
 
 **Goal:** honest, understandable strictness levels and a safe emergency exit.
 
-- [ ] P7.1 Strictness picker UI with plain-language explanation of each level (table from the feature plan)
-- [ ] P7.2 Easy: up to 3 snoozes of 5 min, Emergency opens immediately, edit/delete allowed
-- [ ] P7.3 Normal: 1 snooze, Emergency = hold 5 s then pick a reason, edit/delete waits 60 s, warning on stopping protection
-- [ ] P7.4 Emergency button on/off per rule
-- [ ] P7.5 Emergency hold interaction: filling ring + haptic, then reason sheet (Call, Navigation, Work, Other)
-- [ ] P7.6 Emergency unlock window (5 or 15 min) then the rule continues
-- [ ] P7.7 Emergency events logged with time and reason
-- [ ] P7.8 Snooze tracking per rule per occurrence
-- [ ] P7.9 “Edit while active” guard with countdown UI (Normal)
-- [ ] P7.10 Escalation option per rule (Notification → Alarm → Cover; Alarm step disabled until v1.1)
-- [ ] P7.11 Tests for each level’s limits and edge cases (snooze across midnight, emergency during escalation)
+- [x] P7.1 Strictness picker UI with plain-language explanation of each level (table from the feature plan)
+- [x] P7.2 Easy: up to 3 snoozes of 5 min, Emergency opens immediately, edit/delete allowed
+- [x] P7.3 Normal: 1 snooze, Emergency = hold 5 s then pick a reason, edit/delete waits 60 s, warning on stopping protection
+- [x] P7.4 Emergency button on/off per rule
+- [x] P7.5 Emergency hold interaction: filling ring + haptic, then reason sheet (Call, Navigation, Work, Other)
+- [x] P7.6 Emergency unlock window (5 or 15 min) then the rule continues
+- [x] P7.7 Emergency events logged with time and reason
+- [x] P7.8 Snooze tracking per rule per occurrence
+- [x] P7.9 “Edit while active” guard with countdown UI (Normal)
+- [x] P7.10 Escalation option per rule (Notification → Alarm → Cover; Alarm step disabled until v1.1)
+- [x] P7.11 Tests for each level’s limits and edge cases (snooze across midnight, emergency during escalation)
 
 **Exit criteria (M3):** both strictness levels behave exactly as the table says, and Emergency is never a dead end.
 
@@ -362,35 +364,35 @@ engine/
 
 **Home**
 
-- [ ] P8.1 Time-of-day sky hero: current/next prayer, countdown ring, Hijri + Gregorian date
-- [ ] P8.2 Next disturb card (“Asr in 42 min, Cover screen at 4:05 PM”)
-- [ ] P8.3 Prayer strip with tap-to-check-in
-- [ ] P8.4 Today’s usage bars for limited apps
-- [ ] P8.5 “Pause all for 1 hour” pill (respects strictness)
-- [ ] P8.6 Daily ayah/hadith card
-- [ ] P8.7 Permission warning banner when something is revoked
-- [ ] P8.8 Empty states with illustrations and a “Create first rule” call to action
+- [x] P8.1 Time-of-day sky hero: current/next prayer, countdown ring, Hijri + Gregorian date
+- [x] P8.2 Next disturb card (“Asr in 42 min, Cover screen at 4:05 PM”)
+- [x] P8.3 Prayer strip with tap-to-check-in
+- [x] P8.4 Today’s usage bars for limited apps
+- [x] P8.5 “Pause all for 1 hour” pill (respects strictness)
+- [ ] P8.6 Daily ayah/hadith card — the card exists with one fixed ayah; rotating daily waits for the verses to be reviewed (all are `reviewed=false`)
+- [x] P8.7 Permission warning banner when something is revoked
+- [x] P8.8 Empty states with illustrations and a “Create first rule” call to action — icons for now; illustrations come with the design pass
 
 **Rules**
 
-- [ ] P8.9 Rules list grouped by type, with on/off switch, strictness badge, disturb icons, next fire time
-- [ ] P8.10 Create rule flow (4 steps): Trigger → Disturb types → Strictness → Days, with live summary preview
-- [ ] P8.11 Rule detail/edit screen with the same sections; respects edit locks
-- [ ] P8.12 Delete/duplicate/pause rule; undo snackbar
-- [ ] P8.13 “Test this rule now” button (shows the disturb for 10 s)
+- [x] P8.9 Rules list grouped by type, with on/off switch, strictness badge, disturb icons, next fire time
+- [x] P8.10 Create rule flow (4 steps): Trigger → Disturb types → Strictness → Days, with live summary preview
+- [x] P8.11 Rule detail/edit screen with the same sections; respects edit locks
+- [x] P8.12 Delete/duplicate/pause rule; undo snackbar
+- [x] P8.13 “Test this rule now” button (shows the disturb for 10 s) — built (10-second preview, never logged); not yet tried on a device
 
 **Insights (basic for MVP)**
 
-- [ ] P8.14 Daily and weekly screen time per limited app, compared with last week
-- [ ] P8.15 Time saved estimate
-- [ ] P8.16 Prayer log: on time / late / missed, monthly calendar view
-- [ ] P8.17 Emergency uses per week
+- [x] P8.14 Daily and weekly screen time per limited app, compared with last week
+- [x] P8.15 Time saved estimate
+- [x] P8.16 Prayer log: on time / late / missed, monthly calendar view
+- [x] P8.17 Emergency uses per week
 
 **Settings**
 
-- [ ] P8.18 Language (per-app language API, no restart), digits (০১২৩ / 0123), theme (system/light/dark)
-- [ ] P8.19 Permissions health screen + battery guide entry
-- [ ] P8.20 About, privacy policy, open-source licences, feedback (email)
+- [x] P8.18 Language (per-app language API, no restart), digits (০১২৩ / 0123), theme (system/light/dark)
+- [x] P8.19 Permissions health screen + battery guide entry
+- [x] P8.20 About, privacy policy, open-source licences, feedback (email) — feedback goes to GitHub issues until there is a support email
 
 **Exit criteria:** all MVP screens match Figma in both languages and themes; usability test with 5 users (3 BD, 2 outside) completes key tasks without help.
 
@@ -565,7 +567,7 @@ engine/
 | Ads or ad-free | Ad-free + donations / tasteful ads / none | Phase 11 | _pending_ |
 | Crash reporting | Crashlytics (opt-in) / ACRA / none | Phase 0 | _pending_ |
 | Azan audio source | Licensed recordings / recorded with permission | Phase 12 | _pending_ |
-| Latin heading font | Plus Jakarta Sans / Manrope | Phase 1 | _pending_ |
+| Latin heading font | Plus Jakarta Sans / Manrope | Phase 1 | Plus Jakarta Sans for all Latin text (20 Dec 2026) |
 
 ---
 
@@ -575,3 +577,11 @@ engine/
 | --- | --- |
 | 19 Dec 2026 | Execution plan created from the feature plan |
 | 19 Dec 2026 | Phase 0: project scaffold, 20 modules, theme stub, 4-tab shell, debug menu, tests, CI, docs |
+| 20 Dec 2026 | Phase 1: design system (theme, fonts, 20 components, icons, app icon), component catalogue, mock screens for all 4 tabs, 15 new screenshot tests |
+| 20 Dec 2026 | Phase 2: rule model, Room database (v1), settings DataStore, repositories, rule engine with escalation, debug seeder; 42 new tests |
+| 20 Dec 2026 | Phase 3: onboarding (language, goals, prayer setup, permissions, first rules), permission checks and deep links, Home warning + 6-hourly health check, funnel log, Hilt UI tests; 25 new tests |
+| 20 Dec 2026 | Phase 4: offline prayer times (Adhan), 622-place offline list, Hijri dates, exact-alarm scheduler with reboot/time-change resync (DB v2), prayer notifications with “I prayed”, real Today and Prayer tabs, prayer settings and private pause, streaks; 28 new tests |
+| 20 Dec 2026 | Phase 5: Cover screen (overlay, lock-screen activity, foreground service), elapsed-time countdown surviving process death and force-stop, Call/SMS/Emergency with reasons and logging, steps aside during calls, end-of-cover check-in, Snooze/Open, debug “Fire now”; verified on the emulator; 12 new tests |
+| 20 Dec 2026 | Phase 6: usage monitor service (UsageStats polling, no Accessibility), continuous/daily limits with reset gap and midnight rollover, warnings, app-scoped cover that hides off the limited apps and returns on reopen, boot restart, real “Today’s usage” card, plural fixes in prayer settings; verified on the emulator; 14 new tests |
+| 20 Dec 2026 | Phase 7: strictness rules in one tested policy (snoozes, Emergency hold, edit guard, stop warning), hold-5-seconds Emergency with filling ring and haptics, Emergency cancels the rest of an escalation, snoozes across midnight still fire, real Rules tab with a 60-second guard and per-rule sheet (strictness, Emergency on/off, 5/15 min unlock, escalation, delete); verified on the emulator; 18 new tests |
+| 21 Dec 2026 | Phase 8: rule create flow (4 steps, live preview) and edit screen with test-now, pause, duplicate, delete with undo; app picker with icons and search; next fire time on rules; strictness-aware “Pause all”; empty states; real Insights (week chart vs last week, time saved, per-app, prayer calendar, Emergency reasons); Settings (language, digits, theme, clock, permissions, battery, privacy, licences, feedback); 15 new tests |

@@ -8,8 +8,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeRoute
 
-fun NavGraphBuilder.homeScreen() {
+fun NavGraphBuilder.homeScreen(
+    onFixPermissions: () -> Unit,
+    onOpenPrayerSettings: () -> Unit,
+    onCreateRule: () -> Unit = {},
+) {
     composable<HomeRoute> {
-        HomeScreen()
+        HomeRoute(
+            onFixPermissions = onFixPermissions,
+            onOpenPrayerSettings = onOpenPrayerSettings,
+            onCreateRule = onCreateRule,
+        )
     }
 }

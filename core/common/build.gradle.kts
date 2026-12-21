@@ -9,4 +9,6 @@ android {
 
 dependencies {
     api(libs.kotlinx.coroutines.android)
+    api(projects.core.model)
+    implementation(libs.androidx.core.ktx)
 }

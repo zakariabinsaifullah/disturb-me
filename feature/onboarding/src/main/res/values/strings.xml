@@ -1,4 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_onboarding_title">Welcome</string>
+
+    <string name="onb_continue">Continue</string>
+    <string name="onb_skip_for_now">Skip for now</string>
+    <string name="onb_start">Start using Disturb Me</string>
+    <string name="onb_back">Back</string>
+
+    <!-- Welcome -->
+    <string name="onb_tagline">Reminders you can\'t ignore, for the things that matter: Salah on time, less scrolling, more focus.</string>
+    <string name="onb_language_title">Choose your language</string>
+    <string name="onb_language_bangla_desc">Bangla</string>
+    <string name="onb_language_english_desc">English</string>
+    <string name="onb_language_change_later">You can change this later in Settings.</string>
+
+    <!-- Goals -->
+    <string name="onb_goals_title">What should Disturb Me help you with?</string>
+    <string name="onb_goals_subtitle">Pick one or more.</string>
+    <string name="onb_goal_prayer">Pray on time</string>
+    <string name="onb_goal_prayer_desc">Hard-to-ignore reminders for the 5 waqt Salah</string>
+    <string name="onb_goal_social">Less social media</string>
+    <string name="onb_goal_social_desc">A hard stop on Facebook, YouTube, TikTok and similar apps</string>
+    <string name="onb_goal_focus">Focus time</string>
+    <string name="onb_goal_focus_desc">Block distractions while you study, work or sleep</string>
+
+    <!-- Prayer setup -->
+    <string name="onb_prayer_title">Where do you pray?</string>
+    <string name="onb_prayer_subtitle">Prayer times are calculated on your phone, without internet.</string>
+    <string name="onb_use_location">Use my location</string>
+    <string name="onb_locating">Finding your location…</string>
+    <string name="onb_location_failed">Couldn\'t get your location. Choose a city instead.</string>
+    <string name="onb_choose_city">Choose a city</string>
+    <string name="onb_change_city">Change</string>
+    <string name="onb_my_location">My location</string>
+    <string name="onb_method">Calculation method</string>
+    <string name="onb_madhab">Asr time</string>
+    <string name="onb_search_city">Search for a city</string>
+    <string name="onb_no_city">No city found. The full list comes in a later update.</string>
+    <string name="onb_method_hint">Picked for your country. Most people don\'t need to change it.</string>
+
+    <!-- Permissions -->
+    <string name="onb_permissions_title">Allow a few things</string>
+    <string name="onb_permissions_subtitle">Disturb Me needs these to work. Nothing ever leaves your phone.</string>
+    <string name="onb_permissions_done">All set. Thank you!</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_desc">To remind you before prayer and warn you before a limit.</string>
+    <string name="perm_exact_alarms">Alarms at the exact time</string>
+    <string name="perm_exact_alarms_desc">So prayer reminders come at the right minute, not a few minutes late.</string>
+    <string name="perm_usage">Usage access</string>
+    <string name="perm_usage_desc">To see which app is open and for how long. This stays on your phone.</string>
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_overlay_desc">To show the Cover screen on top of Facebook, YouTube or any app.</string>
+    <string name="perm_battery">Run in the background</string>
+    <string name="perm_battery_desc">Turn off battery optimisation for Disturb Me so your phone doesn\'t stop reminders.</string>
+    <string name="perm_battery_tip_xiaomi">On Xiaomi, Redmi and POCO phones, also turn on Autostart for Disturb Me in the Security app.</string>
+    <string name="perm_battery_tip_samsung">On Samsung, also check that Disturb Me is not in Sleeping apps (Battery settings).</string>
+    <string name="perm_battery_tip_oppo">On Oppo, Realme and OnePlus, also allow Auto launch and Background activity.</string>
+    <string name="perm_battery_tip_vivo">On Vivo and iQOO, also allow High background power use and Auto start.</string>
+    <string name="perm_battery_tip_generic">Some phones (like Walton and Symphony) have their own battery saver. If reminders stop, allow Disturb Me there too.</string>
+    <string name="perm_howto_title">In the next screen</string>
+    <string name="perm_howto_body">Find Disturb Me and turn the switch on, then come back.</string>
+
+    <!-- First rules -->
+    <string name="onb_rules_title">Your first rules</string>
+    <string name="onb_rules_subtitle">Ready-made for your goals. You can change them any time.</string>
+    <string name="starter_prayer_name">5 waqt Salah</string>
+    <string name="starter_prayer_desc">Notification 10 min before, then a 10-minute Cover screen and \"Did you pray?\"</string>
+    <string name="starter_social_name">Social media limit</string>
+    <string name="starter_social_desc">30 minutes at a time, 1 hour a day, across Facebook, YouTube, TikTok and others</string>
+    <string name="starter_focus_name">Study time</string>
+    <string name="starter_focus_desc">8 PM to 10 PM, Saturday to Thursday: social and video apps are covered</string>
+
+    <!-- Standalone permission screen (from the Home warning) -->
+    <string name="perm_hub_title">Permissions</string>
 </resources>

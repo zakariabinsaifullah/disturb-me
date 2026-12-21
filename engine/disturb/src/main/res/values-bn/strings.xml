@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_prayer">নামাজের রিমাইন্ডার</string>
+    <string name="channel_prayer_desc">প্রতি ওয়াক্তের আগে ও ঠিক সময়ে রিমাইন্ডার।</string>
+    <string name="channel_focus">ফোকাস ও লিমিট</string>
+    <string name="channel_focus_desc">ফোকাসের সময়, অ্যাপ লিমিটের সতর্কতা আর লিমিট শেষ হলে।</string>
+
+    <string name="jumuah">জুমা</string>
+    <plurals name="notif_prayer_before">
+        <item quantity="one">%1$s %2$d মিনিট পর</item>
+        <item quantity="other">%1$s %2$d মিনিট পর</item>
+    </plurals>
+    <string name="notif_prayer_before_body">হাতের কাজ শেষ করে অজুর প্রস্তুতি নিন।</string>
+    <string name="notif_prayer_now">%1$s-এর সময় হয়েছে</string>
+    <string name="notif_prayer_now_body">ফোন রেখে নামাজে দাঁড়ান।</string>
+    <string name="notif_schedule_title">%1$s শুরু হয়েছে</string>
+    <string name="notif_schedule_body">মনোযোগের সময়। ফোন অপেক্ষা করতে পারে।</string>
+
+    <string name="notif_limit_title">%1$s-এর সময় শেষ</string>
+    <string name="notif_limit_body">আপনার ঠিক করা লিমিট শেষ। একটু বিরতি নিন।</string>
+
+    <string name="action_ok">ঠিক আছে</string>
+    <string name="action_prayed">নামাজ পড়েছি</string>
+
+    <string name="cover_prayer_title">%1$s-এর সময় হয়েছে</string>
+    <string name="cover_prayer_body">ফোন রেখে নামাজে দাঁড়ান।</string>
+    <string name="cover_focus_body">ফোন অপেক্ষা করতে পারে। এই সময়টা জরুরি কাজের জন্য।</string>
+    <string name="cover_left">বাকি</string>
+    <string name="cover_call">কল</string>
+    <string name="cover_sms">মেসেজ</string>
+    <string name="cover_emergency">ইমার্জেন্সি</string>
+    <string name="cover_emergency_title">কী কাজে ফোন দরকার?</string>
+    <plurals name="cover_emergency_body">
+        <item quantity="one">কভার স্ক্রিন %d মিনিটের জন্য সরে যাবে, তারপর আবার আসবে।</item>
+        <item quantity="other">কভার স্ক্রিন %d মিনিটের জন্য সরে যাবে, তারপর আবার আসবে।</item>
+    </plurals>
+    <string name="cover_reason_call">কল</string>
+    <string name="cover_reason_navigation">রাস্তা দেখা</string>
+    <string name="cover_reason_work">কাজ</string>
+    <string name="cover_reason_other">অন্য কিছু</string>
+    <string name="cover_cancel">বাতিল</string>
+    <string name="cover_checkin_title">আপনি কি %1$s পড়েছেন?</string>
+    <string name="cover_checkin_body">শুধু আপনি দেখবেন। এটি আপনার ব্যক্তিগত নামাজের হিসাব।</string>
+    <string name="cover_checkin_on_time">হ্যাঁ, সময়মতো</string>
+    <string name="cover_checkin_late">হ্যাঁ, তবে দেরিতে</string>
+    <string name="cover_checkin_not">এবার পড়া হয়নি</string>
+    <string name="cover_done">শেষ</string>
+    <string name="cover_finished_title">সময় শেষ</string>
+    <string name="cover_service_title">কভার স্ক্রিন চালু আছে</string>
+    <string name="cover_service_body">%1$s · %2$s পর্যন্ত</string>
+    <string name="channel_cover">কভার স্ক্রিন</string>
+    <string name="channel_cover_desc">কভার স্ক্রিন চালু থাকার সময় দেখায়, আর লক স্ক্রিনের ওপর কভার দেখাতে।</string>
+    <string name="channel_cover_quiet">কভার স্ক্রিন চলছে</string>
+    <string name="channel_cover_quiet_desc">ফোন ব্যবহারের সময় কভার স্ক্রিন চালু থাকলে একটি নীরব নোট।</string>
+    <string name="action_snooze">%1$d মিনিট স্নুজ</string>
+    <string name="action_open">খুলুন</string>
+    <string name="cover_emergency_keep_holding">চেপে ধরে রাখুন…</string>
+    <plurals name="cover_emergency_hold">
+        <item quantity="one">%d সেকেন্ড চেপে ধরুন</item>
+        <item quantity="other">%d সেকেন্ড চেপে ধরুন</item>
+    </plurals>
+    <plurals name="cover_emergency_hold_a11y">
+        <item quantity="one">ইমার্জেন্সি। %d সেকেন্ড চেপে ধরে রাখুন।</item>
+        <item quantity="other">ইমার্জেন্সি। %d সেকেন্ড চেপে ধরে রাখুন।</item>
+    </plurals>
+</resources>

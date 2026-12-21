@@ -1,4 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_home_title">আজ</string>
+    <string name="home_next_prayer">পরের নামাজ</string>
+    <string name="home_prayer_at">%1$s-এ</string>
+    <string name="home_time_left">বাকি</string>
+    <string name="home_cover_at">%1$s-এ কভার স্ক্রিন</string>
+    <string name="home_next_disturb">পরের ডিস্টার্ব</string>
+    <string name="home_prayers_title">আজকের নামাজ</string>
+    <string name="home_usage_title">আজকের ব্যবহার</string>
+    <string name="home_usage_value">%2$d মিনিটের %1$d মিনিট</string>
+    <string name="home_pause_all">সব ১ ঘণ্টার জন্য থামান</string>
+    <string name="home_ayah_title">আজকের আয়াত</string>
+    <string name="home_ayah_translation">নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের জন্য ফরজ।</string>
+    <string name="home_ayah_reference">সূরা আন-নিসা ৪:১০৩</string>
+    <string name="home_perm_title">কিছু রিমাইন্ডার কাজ করছে না</string>
+    <plurals name="home_perm_body">
+        <item quantity="one">আপনার রুলের দরকারি %dটি অনুমতি বন্ধ আছে।</item>
+        <item quantity="other">আপনার রুলের দরকারি %dটি অনুমতি বন্ধ আছে।</item>
+    </plurals>
+    <string name="home_perm_fix">এখনই ঠিক করুন</string>
+    <string name="home_prayers_answered">%2$d ওয়াক্তের %1$d ওয়াক্তে চেক-ইন</string>
+    <string name="home_no_location_title">কোথায় নামাজ পড়েন তা ঠিক করুন</string>
+    <string name="home_no_location_body">নামাজের সময় আর রিমাইন্ডার পেতে আপনার জেলা বা শহর বেছে নিন।</string>
+    <string name="home_choose_place">জায়গা বেছে নিন</string>
+    <string name="home_next_disturb_at">%1$s · %2$s</string>
+    <string name="home_nothing_scheduled">কিছু নির্ধারিত নেই</string>
+    <string name="home_nothing_scheduled_body">পরের রিমাইন্ডার এখানে দেখাবে।</string>
+    <string name="disturb_notification">নোটিফিকেশন</string>
+    <string name="disturb_alarm">অ্যালার্ম</string>
+    <string name="disturb_screen_lock">স্ক্রিন লক</string>
+    <string name="disturb_cover">কভার স্ক্রিন</string>
+    <string name="jumuah">জুমা</string>
+    <string name="home_usage_empty">এখনো কোনো অ্যাপ লিমিট নেই। রুলে একটি যোগ করলে এখানে সময় দেখাবে।</string>
+    <string name="home_usage_minutes">%1$d মিনিট</string>
+    <string name="home_paused_until">%1$s পর্যন্ত থামানো</string>
+    <string name="home_resume">এখনই চালু করুন</string>
+    <string name="home_pause_title">সব রুল ১ ঘণ্টার জন্য থামাবেন?</string>
+    <string name="home_pause_body">এক ঘণ্টা রিমাইন্ডার, কভার আর অ্যাপ লিমিট বন্ধ থাকবে, তারপর নিজে থেকেই আবার চালু হবে।</string>
+    <string name="home_pause_wait">একটি নরমাল রুল এখন চালু। একটু থামুন: %1$s পরে থামাতে পারবেন।</string>
+    <string name="home_pause_locked">একটি কঠোর রুল এখন চালু, তাই তার সময় শেষ না হওয়া পর্যন্ত থামানো যাবে না।</string>
+    <string name="home_pause_confirm">থামান</string>
+    <string name="home_pause_keep">চালু রাখুন</string>
+    <string name="home_empty_title">প্রথম রুলটি ঠিক করুন</string>
+    <string name="home_empty_body">কখন ডিস্টার্ব মি থামাবে বেছে নিন: নামাজের সময়, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
+    <string name="home_create_rule">রুল তৈরি করুন</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_monitor">অ্যাপ লিমিট চালু</string>
+    <string name="channel_monitor_desc">অ্যাপ লিমিট দেখা হচ্ছে, আজকের ব্যবহারসহ একটি নীরব নোট।</string>
+    <string name="monitor_title">অ্যাপ লিমিট চালু আছে</string>
+    <string name="monitor_body_empty">আজ এখনো কিছু ব্যবহার হয়নি</string>
+    <string name="monitor_app_minutes">%1$s %2$d মিনিট</string>
+    <plurals name="limit_warning_title">
+        <item quantity="one">%1$s: %2$d মিনিট বাকি</item>
+        <item quantity="other">%1$s: %2$d মিনিট বাকি</item>
+    </plurals>
+    <string name="limit_warning_body">গুছিয়ে নিন।</string>
+</resources>

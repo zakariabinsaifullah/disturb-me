@@ -5,3 +5,8 @@ plugins {
 android {
     namespace = "com.devzakaria.disturbme.feature.settings"
 }
+
+dependencies {
+    implementation(projects.core.data)
+    implementation(projects.core.common)
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_action_back">পেছনে</string>
+    <string name="dm_permission_allow">অনুমতি দিন</string>
+    <string name="dm_permission_granted">অনুমতি দেওয়া হয়েছে</string>
+    <string name="dm_step_of">ধাপ %1$d / %2$d</string>
+    <string name="dm_selected">বাছাই করা হয়েছে</string>
+</resources>

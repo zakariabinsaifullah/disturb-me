@@ -5,8 +5,18 @@
     <string name="tab_rules">রুল</string>
     <string name="tab_insights">পরিসংখ্যান</string>
 
-    <string name="action_back">পেছনে</string>
     <string name="action_settings">সেটিংস</string>
+
+    <string name="prayer_settings_title">নামাজের সেটিংস</string>
+    <string name="permissions_title">অনুমতি</string>
+
+    <string name="channel_status">অ্যাপের অবস্থা</string>
+    <string name="channel_status_desc">কোনো অনুমতি বন্ধ হয়ে যাওয়ার মতো কারণে Disturb Me কাজ না করলে জানাবে।</string>
+    <string name="health_title">কিছু রিমাইন্ডার কাজ করছে না</string>
+    <plurals name="health_body">
+        <item quantity="one">আপনার রুলের দরকারি %dটি অনুমতি বন্ধ। ঠিক করতে ট্যাপ করুন।</item>
+        <item quantity="other">আপনার রুলের দরকারি %dটি অনুমতি বন্ধ। ঠিক করতে ট্যাপ করুন।</item>
+    </plurals>
 
     <string name="debug_menu_title">ডেভেলপার মেনু</string>
     <string name="debug_section_build">বিল্ড</string>
@@ -16,10 +26,20 @@
     <string name="debug_build_app_id">অ্যাপ আইডি: %1$s</string>
     <string name="debug_build_android">অ্যান্ড্রয়েড %1$s (API %2$d)</string>
     <string name="debug_build_device">ডিভাইস: %1$s %2$s</string>
-    <string name="debug_tool_fire_rule">যেকোনো রুল এখনই চালু করুন</string>
-    <string name="debug_tool_scheduled_alarms">সেট করা অ্যালার্মগুলো দেখুন</string>
+    <string name="debug_section_data">ডেটা</string>
+    <string name="debug_data_counts">%1$dটি রুল · %2$dটি লগ</string>
+    <string name="debug_data_rule_on">● %1$s · %2$s · %3$s</string>
+    <string name="debug_data_rule_off">○ %1$s · %2$s · %3$s (বন্ধ)</string>
+    <string name="debug_fire_now">এখনই চালান</string>
+    <string name="debug_add_test_limit">২ মিনিটের পরীক্ষামূলক লিমিট যোগ করুন (ইউটিউব + ক্রোম)</string>
+    <string name="debug_data_seed">নমুনা ডেটা যোগ করুন</string>
+    <string name="debug_data_clear">সব ডেটা মুছুন</string>
+    <string name="debug_section_schedule">নির্ধারিত অ্যালার্ম</string>
+    <string name="debug_schedule_count">%1$dটি অ্যালার্ম · %2$dটি আনুমানিক</string>
+    <string name="debug_schedule_resync">এখনই আবার সাজান</string>
     <string name="debug_tool_fake_time">নকল সময় সেট করুন</string>
     <string name="debug_tool_fake_usage">নকল অ্যাপ ব্যবহার</string>
     <string name="debug_tool_components">কম্পোনেন্ট ক্যাটালগ</string>
+    <string name="debug_tool_components_desc">ডিজাইন সিস্টেমের সব কম্পোনেন্ট এক পেজে</string>
     <string name="debug_tool_coming">%1$s টাস্কে আসবে</string>
 </resources>

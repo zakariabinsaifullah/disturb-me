@@ -1,4 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_prayer_title">নামাজ</string>
+
+    <string name="prayer_now">এখন</string>
+    <string name="prayer_times_title">আজকের সময়সূচি</string>
+    <string name="prayer_sunrise">সূর্যোদয় %1$s</string>
+    <string name="prayer_my_location">আমার লোকেশন</string>
+    <string name="prayer_settings">নামাজের সেটিংস</string>
+    <string name="prayer_no_location_title">আপনি কোথায় নামাজ পড়েন?</string>
+    <string name="prayer_no_location_body">নামাজের সময় দেখতে আপনার জেলা, উপজেলা বা শহর বেছে নিন। সময় আপনার ফোনেই হিসাব হয়, ইন্টারনেট লাগে না।</string>
+    <string name="prayer_set_location">জায়গা বেছে নিন</string>
+    <string name="jumuah">জুমা</string>
+    <plurals name="prayer_disturb_before">
+        <item quantity="one">%d মিনিট আগে</item>
+        <item quantity="other">%d মিনিট আগে</item>
+    </plurals>
+    <string name="prayer_disturb_at_time">ঠিক সময়ে</string>
+    <string name="prayer_no_disturb">কোনো রিমাইন্ডার নেই</string>
+    <plurals name="prayer_streak_on_time">
+        <item quantity="one">টানা %d দিন ৫ ওয়াক্তই সময়মতো</item>
+        <item quantity="other">টানা %d দিন ৫ ওয়াক্তই সময়মতো</item>
+    </plurals>
+    <plurals name="prayer_streak_prayed">
+        <item quantity="one">টানা %d দিন ৫ ওয়াক্ত</item>
+        <item quantity="other">টানা %d দিন ৫ ওয়াক্ত</item>
+    </plurals>
+    <string name="prayer_streak_start">প্রতি নামাজের পর চেক-ইন করে ধারাবাহিকতা শুরু করুন।</string>
+    <string name="prayer_paused">%1$s পর্যন্ত নামাজের রিমাইন্ডার বন্ধ আছে।</string>
+    <string name="prayer_status_now">এখন</string>
+    <string name="prayer_status_on_time">সময়মতো</string>
+    <string name="prayer_status_late">দেরিতে</string>
+    <string name="prayer_status_missed">পড়া হয়নি</string>
+    <string name="prayer_status_unmarked">চিহ্নিত নয়</string>
+
+    <string name="ps_location">লোকেশন</string>
+    <string name="ps_change">বদলান</string>
+    <string name="ps_method">হিসাবের পদ্ধতি</string>
+    <string name="ps_madhab">আসরের সময়</string>
+    <string name="ps_adjust_title">মসজিদের সাথে মিলিয়ে নিন</string>
+    <string name="ps_adjust_body">আপনার এলাকার মসজিদের সাথে মেলাতে কোনো ওয়াক্ত কয়েক মিনিট আগে বা পরে সরান।</string>
+    <string name="ps_minutes">%1$s মিনিট</string>
+    <string name="ps_earlier">আগে</string>
+    <string name="ps_later">পরে</string>
+    <string name="ps_hijri_title">হিজরি তারিখ</string>
+    <string name="ps_hijri_body">আপনার এলাকায় চাঁদ দেখা ভিন্ন হলে এক দিন সরান।</string>
+    <plurals name="ps_days">
+        <item quantity="one">%1$s দিন</item>
+        <item quantity="other">%1$s দিন</item>
+    </plurals>
+    <string name="ps_pause_title">নামাজের রিমাইন্ডার থামান</string>
+    <string name="ps_pause_body">শুধু নামাজের রিমাইন্ডার বন্ধ হবে। আর কেউ এটি দেখতে পাবে না।</string>
+    <plurals name="ps_pause_days">
+        <item quantity="one">%1$s দিন</item>
+        <item quantity="other">%1$s দিন</item>
+    </plurals>
+    <string name="ps_paused_until">%1$s পর্যন্ত বন্ধ</string>
+    <string name="ps_resume">এখনই চালু করুন</string>
 </resources>

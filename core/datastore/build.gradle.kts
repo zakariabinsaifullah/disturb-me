@@ -11,3 +11,7 @@ dependencies {
     implementation(projects.core.model)
     implementation(libs.androidx.datastore.preferences)
 }
+
+dependencies {
+    testImplementation(projects.core.testing)
+}

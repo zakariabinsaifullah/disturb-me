@@ -8,5 +8,6 @@ android {
 
 dependencies {
     api(projects.core.designsystem)
-    implementation(projects.core.model)
+    api(projects.core.model)
+    implementation(libs.androidx.appcompat)
 }

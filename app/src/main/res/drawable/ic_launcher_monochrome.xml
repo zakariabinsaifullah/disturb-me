@@ -1,15 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome (themed icon) version of the app mark. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- arch -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="4"
-        android:pathData="M36,78 L36,50 C36,38 44,30 54,26 C64,30 72,38 72,50 L72,78 Z" />
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M38,80 L38,54 C38,42 45,33 54,27 C63,33 70,42 70,54 L70,80 Z" />
+    <!-- ground line -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M31,80 L77,80" />
+    <!-- crescent -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M58,44 A12,12 0 1,0 58,68 A9.5,9.5 0 1,1 58,44 Z" />
+        android:pathData="M52.54,49.01 A10,10 0 1,0 62.30,62.67 A8.4,8.4 0 0,1 52.54,49.01 Z" />
+    <!-- star -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M60.50,41.10 L61.09,43.07 L62.90,42.10 L61.93,43.91 L63.90,44.50 L61.93,45.09 L62.90,46.90 L61.09,45.93 L60.50,47.90 L59.91,45.93 L58.10,46.90 L59.07,45.09 L57.10,44.50 L59.07,43.91 L58.10,42.10 L59.91,43.07 Z" />
 </vector>

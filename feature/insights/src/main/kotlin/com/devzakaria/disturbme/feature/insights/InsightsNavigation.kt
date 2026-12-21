@@ -10,6 +10,6 @@ data object InsightsRoute
 
 fun NavGraphBuilder.insightsScreen() {
     composable<InsightsRoute> {
-        InsightsScreen()
+        InsightsRoute()
     }
 }

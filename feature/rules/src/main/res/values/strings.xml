@@ -1,4 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_rules_title">Rules</string>
+    <plurals name="rules_count">
+        <item quantity="one">%d rule</item>
+        <item quantity="other">%d rules</item>
+    </plurals>
+    <string name="rules_on_count">%1$s · %2$d on</string>
+    <string name="rules_new">New rule</string>
+    <string name="rules_group_prayer">Prayer</string>
+    <string name="rules_group_limits">App limits</string>
+    <string name="rules_group_focus">Focus</string>
+    <string name="rules_empty_title">No rules yet</string>
+    <string name="rules_empty_body">Rules decide when Disturb Me interrupts you: a prayer reminder, an app limit, or a focus time.</string>
+    <string name="rules_active_now">On now</string>
+
+    <!-- What a rule does, in one line -->
+    <string name="rules_all_prayers">All 5 prayers</string>
+    <plurals name="rules_reminder_before">
+        <item quantity="one">reminder %d min before</item>
+        <item quantity="other">reminder %d min before</item>
+    </plurals>
+    <string name="rules_at_a_time">%1$s at a time</string>
+    <string name="rules_per_day">%1$s a day</string>
+    <string name="rules_window">%1$s to %2$s</string>
+    <string name="rules_whole_phone">whole phone</string>
+    <string name="rules_and_more">%1$s +%2$d</string>
+
+    <!-- The strictness guard (P7.3, P7.9) -->
+    <string name="guard_off_title">Turn off “%1$s”?</string>
+    <string name="guard_edit_title">Change “%1$s”?</string>
+    <string name="guard_off_body">Its reminders and covers stop until you turn it on again.</string>
+    <string name="guard_edit_body">You set this rule to Normal, so changes take a moment while it is on.</string>
+    <string name="guard_wait">This rule is on right now. Take a breath: you can continue in %1$s.</string>
+    <string name="guard_locked">This Strict rule is locked until its time ends.</string>
+    <string name="guard_keep_on">Keep it on</string>
+    <string name="guard_turn_off">Turn off</string>
+    <string name="guard_continue">Continue</string>
+    <string name="guard_cancel">Cancel</string>
+
+    <!-- Rule settings sheet (P7.1, P7.4, P7.6, P7.10) -->
+    <string name="settings_strictness">How strict</string>
+    <string name="strictness_easy_points">3 snoozes of 5 min\nEmergency opens right away\nChange or turn off any time</string>
+    <string name="strictness_normal_points">1 snooze of 5 min\nHold Emergency for 5 seconds, then say why\nWait 60 seconds to change it while it is on</string>
+    <string name="strictness_strict_points">Coming in a later update</string>
+    <string name="settings_emergency">Emergency button</string>
+    <string name="settings_emergency_body">Lets you step past the cover for a real need. Calls and messages always work, even when this is off.</string>
+    <string name="settings_unlock">An Emergency unlock lasts</string>
+    <string name="settings_escalation">If I ignore the reminder</string>
+    <string name="escalation_none">Nothing more</string>
+    <string name="escalation_cover">Cover the screen 5 min later</string>
+    <string name="escalation_alarm">Alarm 2 min later, then cover (coming soon)</string>
+    <string name="settings_delete">Delete rule</string>
+    <string name="delete_title">Delete “%1$s”?</string>
+    <string name="delete_body">Its history stays in your stats. This can’t be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="settings_done">Done</string>
+    <!-- Rule editor (P8.10 – P8.13) -->
+    <string name="editor_new_title">New rule</string>
+    <string name="editor_edit_title">Edit rule</string>
+    <string name="kind_title">What should this rule do?</string>
+    <string name="kind_prayer">Remind me to pray</string>
+    <string name="kind_prayer_body">A reminder before each prayer, then a calm cover at the time.</string>
+    <string name="kind_limit">Limit an app</string>
+    <string name="kind_limit_body">Stop endless scrolling on Facebook, YouTube, TikTok and others.</string>
+    <string name="kind_focus">Focus time</string>
+    <string name="kind_focus_body">Keep the phone or some apps away at set hours, like study or sleep.</string>
+    <string name="default_name_prayer">Salah reminder</string>
+    <string name="default_name_limit">App limit</string>
+    <string name="default_name_focus">Focus time</string>
+    <string name="step_of">Step %1$d of %2$d</string>
+    <string name="step_trigger">When</string>
+    <string name="step_disturb">How it disturbs</string>
+    <string name="step_strictness">How strict</string>
+    <string name="step_days">Days and name</string>
+    <string name="editor_next">Next</string>
+    <string name="editor_back">Back</string>
+    <string name="editor_create">Create rule</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_preview">Preview</string>
+    <string name="editor_prayers">Which prayers</string>
+    <string name="editor_apps">Apps</string>
+    <string name="editor_choose_apps">Choose apps</string>
+    <string name="editor_continuous">At a time</string>
+    <string name="editor_daily">Per day</string>
+    <string name="editor_cooldown">Cover the app for</string>
+    <string name="editor_off">Off</string>
+    <string name="editor_from">From</string>
+    <string name="editor_to">To</string>
+    <string name="editor_scope_phone">Whole phone</string>
+    <string name="editor_scope_apps">Only some apps</string>
+    <string name="editor_notification">Notification</string>
+    <string name="editor_notification_body_prayer">A gentle reminder you can snooze.</string>
+    <string name="editor_notification_body_limit">Warnings 5 and 1 minutes before the limit.</string>
+    <string name="editor_notification_body_focus">A notification when the time starts.</string>
+    <string name="editor_remind_before">Remind me</string>
+    <string name="editor_at_time">At the time</string>
+    <string name="editor_cover">Cover screen</string>
+    <string name="editor_cover_body">A full-screen pause with a countdown. Calls and messages still work.</string>
+    <string name="editor_cover_length">Cover for</string>
+    <string name="editor_alarm">Alarm</string>
+    <string name="editor_screen_lock">Screen lock</string>
+    <string name="editor_coming_later">Coming in a later update</string>
+    <string name="editor_days">Days</string>
+    <string name="editor_name">Name</string>
+    <string name="problem_no_prayers">Pick at least one prayer.</string>
+    <string name="problem_no_apps">Choose at least one app.</string>
+    <string name="problem_no_limit">Set a limit at a time, per day, or both.</string>
+    <string name="problem_no_disturb">Turn on a notification or a cover screen.</string>
+    <string name="problem_no_days">Pick at least one day.</string>
+    <string name="problem_no_name">Give the rule a name.</string>
+    <string name="action_test">Test now</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_pause">Pause 1 hour</string>
+    <string name="action_resume">Resume</string>
+    <string name="paused_until">Paused until %1$s</string>
+    <string name="copy_name">%1$s (copy)</string>
+    <string name="test_needs_overlay">To test the cover, allow Disturb Me to show over other apps.</string>
+    <string name="deleted_snackbar">“%1$s” deleted</string>
+    <string name="undo">Undo</string>
+    <string name="picker_title">Choose apps</string>
+    <string name="picker_search">Search apps</string>
+    <string name="picker_popular">Popular</string>
+    <string name="picker_all">All apps</string>
+    <string name="picker_none">No app found.</string>
+    <string name="rules_next_fire">Next: %1$s</string>
+    <string name="rules_create_first">Create your first rule</string>
 </resources>

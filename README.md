@@ -62,6 +62,14 @@ gradle/libs.versions.toml   every dependency version
 
 Kotlin 2.4 · Jetpack Compose (Material 3) · Hilt · Navigation Compose (type-safe routes) · Coroutines and Flow · Room · DataStore · WorkManager · AlarmManager · Adhan (offline prayer times). Tests: JUnit 4, Truth, Turbine, MockK, Robolectric, Roborazzi. min SDK 26, target and compile SDK 37.
 
+Fonts (bundled, SIL Open Font License, texts in `core/designsystem/licenses/`): Plus Jakarta Sans (Latin), Hind Siliguri (Bangla), Amiri (Arabic).
+
+Prayer times: [Adhan](https://github.com/batoulapps/adhan-java) (MIT), calculated offline. Bangladesh districts and upazilas: [bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) (MIT, see `core/data/licenses/`).
+
+## Design system
+
+Everything visual lives in `core/designsystem` (theme, tokens, components, icons) and `core/ui` (prayer and rule pieces). Open **Developer menu → Component catalogue** in a debug build to see every component; `core/ui/src/test/screenshots/` holds the same page in light, dark, Bangla and 200% text.
+
 ## Network note
 
 `settings.gradle.kts` lists Google's mirror of Maven Central before Maven Central itself, because on some networks Maven Central answers 403 to Java clients over IPv6. It's harmless elsewhere.

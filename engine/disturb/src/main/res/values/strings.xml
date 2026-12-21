@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_prayer">Prayer reminders</string>
+    <string name="channel_prayer_desc">Reminders before and at each prayer time.</string>
+    <string name="channel_focus">Focus and limits</string>
+    <string name="channel_focus_desc">Focus blocks, app limit warnings and when a limit is reached.</string>
+
+    <string name="jumuah">Jumu\'ah</string>
+    <plurals name="notif_prayer_before">
+        <item quantity="one">%1$s in %2$d minute</item>
+        <item quantity="other">%1$s in %2$d minutes</item>
+    </plurals>
+    <string name="notif_prayer_before_body">Finish what you\'re doing and get ready for wudu.</string>
+    <string name="notif_prayer_now">It\'s time for %1$s</string>
+    <string name="notif_prayer_now_body">Put the phone down and stand for prayer.</string>
+    <string name="notif_schedule_title">%1$s has started</string>
+    <string name="notif_schedule_body">Time to focus. Your phone can wait.</string>
+
+    <string name="notif_limit_title">Time\'s up for %1$s</string>
+    <string name="notif_limit_body">You\'ve reached the limit you set. Take a break.</string>
+
+    <string name="action_ok">Okay</string>
+    <string name="action_prayed">I prayed</string>
+
+    <!-- Cover screen -->
+    <string name="cover_prayer_title">It\'s time for %1$s</string>
+    <string name="cover_prayer_body">Put the phone down and stand for prayer.</string>
+    <string name="cover_focus_body">Your phone can wait. This time is for what matters.</string>
+    <string name="cover_left">left</string>
+    <string name="cover_call">Call</string>
+    <string name="cover_sms">Message</string>
+    <string name="cover_emergency">Emergency</string>
+    <string name="cover_emergency_title">What do you need the phone for?</string>
+    <plurals name="cover_emergency_body">
+        <item quantity="one">The cover steps aside for %d minute, then comes back.</item>
+        <item quantity="other">The cover steps aside for %d minutes, then comes back.</item>
+    </plurals>
+    <string name="cover_reason_call">A call</string>
+    <string name="cover_reason_navigation">Directions</string>
+    <string name="cover_reason_work">Work</string>
+    <string name="cover_reason_other">Something else</string>
+    <string name="cover_cancel">Cancel</string>
+    <string name="cover_checkin_title">Did you pray %1$s?</string>
+    <string name="cover_checkin_body">Only you see this. It builds your private prayer log.</string>
+    <string name="cover_checkin_on_time">Yes, on time</string>
+    <string name="cover_checkin_late">Yes, but late</string>
+    <string name="cover_checkin_not">Not this time</string>
+    <string name="cover_done">Done</string>
+    <string name="cover_finished_title">Time\'s up</string>
+    <string name="cover_service_title">Cover screen is on</string>
+    <string name="cover_service_body">%1$s · until %2$s</string>
+    <string name="channel_cover">Cover screen</string>
+    <string name="channel_cover_desc">Shown while a Cover screen is on, and to show it over the lock screen.</string>
+    <string name="channel_cover_quiet">Cover screen running</string>
+    <string name="channel_cover_quiet_desc">A quiet note while a Cover screen is on and the phone is in use.</string>
+    <string name="action_snooze">Snooze %1$d min</string>
+    <string name="action_open">Open</string>
+    <string name="cover_emergency_keep_holding">Keep holding…</string>
+    <plurals name="cover_emergency_hold">
+        <item quantity="one">Hold %d second</item>
+        <item quantity="other">Hold %d seconds</item>
+    </plurals>
+    <plurals name="cover_emergency_hold_a11y">
+        <item quantity="one">Emergency. Press and hold for %d second.</item>
+        <item quantity="other">Emergency. Press and hold for %d seconds.</item>
+    </plurals>
+</resources>

@@ -1,4 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_prayer_title">Prayer</string>
+
+    <string name="prayer_now">Now</string>
+    <string name="prayer_times_title">Today\'s times</string>
+    <string name="prayer_sunrise">Sunrise %1$s</string>
+    <string name="prayer_my_location">My location</string>
+    <string name="prayer_settings">Prayer settings</string>
+    <string name="prayer_no_location_title">Where do you pray?</string>
+    <string name="prayer_no_location_body">Choose your district, upazila or city to see prayer times. They are calculated on your phone, without internet.</string>
+    <string name="prayer_set_location">Choose a place</string>
+    <string name="jumuah">Jumu\'ah</string>
+    <plurals name="prayer_disturb_before">
+        <item quantity="one">%d min before</item>
+        <item quantity="other">%d min before</item>
+    </plurals>
+    <string name="prayer_disturb_at_time">At the time</string>
+    <string name="prayer_no_disturb">No reminder</string>
+    <plurals name="prayer_streak_on_time">
+        <item quantity="one">%d day of all 5 prayers on time</item>
+        <item quantity="other">%d days of all 5 prayers on time</item>
+    </plurals>
+    <plurals name="prayer_streak_prayed">
+        <item quantity="one">%d day of all 5 prayers</item>
+        <item quantity="other">%d days in a row of all 5 prayers</item>
+    </plurals>
+    <string name="prayer_streak_start">Check in after each prayer to start a streak.</string>
+    <string name="prayer_paused">Prayer reminders are paused until %1$s.</string>
+    <string name="prayer_status_now">Now</string>
+    <string name="prayer_status_on_time">On time</string>
+    <string name="prayer_status_late">Late</string>
+    <string name="prayer_status_missed">Not prayed</string>
+    <string name="prayer_status_unmarked">Not marked</string>
+
+    <!-- Prayer settings -->
+    <string name="ps_location">Location</string>
+    <string name="ps_change">Change</string>
+    <string name="ps_method">Calculation method</string>
+    <string name="ps_madhab">Asr time</string>
+    <string name="ps_adjust_title">Adjust to your mosque</string>
+    <string name="ps_adjust_body">Move a prayer a few minutes earlier or later to match your local mosque.</string>
+    <string name="ps_minutes">%1$s min</string>
+    <string name="ps_earlier">Earlier</string>
+    <string name="ps_later">Later</string>
+    <string name="ps_hijri_title">Hijri date</string>
+    <string name="ps_hijri_body">Shift by a day if your local moon sighting differs.</string>
+    <plurals name="ps_days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <string name="ps_pause_title">Pause prayer reminders</string>
+    <string name="ps_pause_body">Stops only prayer reminders. Nobody else can see this.</string>
+    <plurals name="ps_pause_days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <string name="ps_paused_until">Paused until %1$s</string>
+    <string name="ps_resume">Resume now</string>
 </resources>

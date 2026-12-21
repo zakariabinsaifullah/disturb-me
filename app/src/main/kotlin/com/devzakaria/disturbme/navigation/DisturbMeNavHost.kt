@@ -2,33 +2,75 @@ package com.devzakaria.disturbme.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.devzakaria.disturbme.core.ui.catalog.ComponentCatalog
 import com.devzakaria.disturbme.feature.home.HomeRoute
 import com.devzakaria.disturbme.feature.home.homeScreen
 import com.devzakaria.disturbme.feature.insights.insightsScreen
+import com.devzakaria.disturbme.feature.onboarding.OnboardingRoute
+import com.devzakaria.disturbme.feature.onboarding.PermissionsRoute
 import com.devzakaria.disturbme.feature.onboarding.onboardingScreen
+import com.devzakaria.disturbme.feature.onboarding.permissionsScreen
+import com.devzakaria.disturbme.feature.prayer.PrayerSettingsRoute
 import com.devzakaria.disturbme.feature.prayer.prayerScreen
+import com.devzakaria.disturbme.feature.prayer.prayerSettingsScreen
+import com.devzakaria.disturbme.feature.rules.RulesRoute
+import com.devzakaria.disturbme.feature.rules.ruleEditorScreen
 import com.devzakaria.disturbme.feature.rules.rulesScreen
+import com.devzakaria.disturbme.feature.settings.LicencesRoute
+import com.devzakaria.disturbme.feature.settings.PrivacyRoute
+import com.devzakaria.disturbme.feature.settings.SettingsLinks
 import com.devzakaria.disturbme.feature.settings.settingsScreen
+import com.devzakaria.disturbme.ui.debug.CatalogRoute
 import com.devzakaria.disturbme.ui.debug.DebugMenuRoute
-import com.devzakaria.disturbme.ui.debug.DebugMenuScreen
 
 @Composable
-fun DisturbMeNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+fun DisturbMeNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+    startWithOnboarding: Boolean = false,
+) {
     NavHost(
         navController = navController,
-        startDestination = HomeRoute,
+        startDestination = if (startWithOnboarding) OnboardingRoute else HomeRoute,
         modifier = modifier,
     ) {
-        homeScreen()
-        prayerScreen()
-        rulesScreen()
+        homeScreen(
+            onFixPermissions = { navController.navigate(PermissionsRoute) },
+            onOpenPrayerSettings = { navController.navigate(PrayerSettingsRoute) },
+            onCreateRule = {
+                navController.navigate(RulesRoute) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+        )
+        prayerScreen(onOpenSettings = { navController.navigate(PrayerSettingsRoute) })
+        prayerSettingsScreen()
+        rulesScreen(onOpenEditor = { navController.navigate(it) })
+        ruleEditorScreen(onDone = { navController.popBackStack() })
         insightsScreen()
-        settingsScreen()
-        // Shown on first launch once Phase 3 adds the "onboarding done" setting.
-        onboardingScreen()
-        composable<DebugMenuRoute> { DebugMenuScreen() }
+        settingsScreen(
+            SettingsLinks(
+                onPrayerSettings = { navController.navigate(PrayerSettingsRoute) },
+                onPermissions = { navController.navigate(PermissionsRoute) },
+                onPrivacy = { navController.navigate(PrivacyRoute) },
+                onLicences = { navController.navigate(LicencesRoute) },
+            ),
+        )
+        onboardingScreen(
+            onFinished = {
+                navController.navigate(HomeRoute) { popUpTo(OnboardingRoute) { inclusive = true } }
+            },
+        )
+        permissionsScreen()
+        composable<DebugMenuRoute> {
+            DebugMenuRoute(onOpenCatalog = { navController.navigate(CatalogRoute) })
+        }
+        composable<CatalogRoute> { ComponentCatalog() }
     }
 }

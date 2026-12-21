@@ -15,9 +15,21 @@ complexity:
     ignoreAnnotated: ['Composable']
   TooManyFunctions:
     ignoreAnnotatedFunctions: ['Preview']
+    # A Room DAO is a list of queries, and a ViewModel has one function per user action.
+    ignoreAnnotated: ['Dao', 'HiltViewModel']
 
 style:
   MagicNumber:
+    # Design tokens (type scale, colours, gradients), sample/mock data and tests are numbers by nature.
+    excludes:
+      - '**/designsystem/theme/**'
+      - '**/catalog/**'
+      - '**/*MockData.kt'
+      - '**/HomeFormat.kt'
+      - '**/core/testing/**'
+      - '**/debug/**'
+      - '**/test/**'
+      - '**/androidTest/**'
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotated: ['Composable', 'Preview']

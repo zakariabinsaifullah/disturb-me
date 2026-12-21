@@ -8,8 +8,22 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object SettingsRoute
 
-fun NavGraphBuilder.settingsScreen() {
-    composable<SettingsRoute> {
-        SettingsScreen()
-    }
+@Serializable
+data object PrivacyRoute
+
+@Serializable
+data object LicencesRoute
+
+/** Where Settings links out to screens owned by other features. */
+data class SettingsLinks(
+    val onPrayerSettings: () -> Unit = {},
+    val onPermissions: () -> Unit = {},
+    val onPrivacy: () -> Unit = {},
+    val onLicences: () -> Unit = {},
+)
+
+fun NavGraphBuilder.settingsScreen(links: SettingsLinks) {
+    composable<SettingsRoute> { SettingsRoute(links) }
+    composable<PrivacyRoute> { PrivacyScreen() }
+    composable<LicencesRoute> { LicencesScreen() }
 }

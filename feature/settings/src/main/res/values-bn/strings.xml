@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_settings_title">সেটিংস</string>
+    <string name="settings_appearance">ভাষা আর চেহারা</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_language_system">ফোনের ভাষা</string>
+    <string name="settings_digits">সংখ্যা</string>
+    <string name="settings_digits_auto">ভাষা অনুযায়ী</string>
+    <string name="settings_theme">থিম</string>
+    <string name="settings_theme_system">ফোনের মতো</string>
+    <string name="settings_theme_light">হালকা</string>
+    <string name="settings_theme_dark">গাঢ়</string>
+    <string name="settings_24h">২৪ ঘণ্টার ঘড়ি</string>
+    <string name="settings_24h_body">বিকেল ৪:৩০ এর বদলে ১৬:৩০ দেখাবে।</string>
+    <string name="settings_prayer">নামাজ</string>
+    <string name="settings_prayer_times">নামাজের সময় আর জায়গা</string>
+    <string name="settings_prayer_times_body">জায়গা, হিসাবের পদ্ধতি, আসরের সময়, সমন্বয়</string>
+    <string name="settings_protection">ডিস্টার্ব মি চালু রাখুন</string>
+    <string name="settings_permissions">অনুমতি</string>
+    <string name="settings_permissions_ok">আপনার রুলের সব অনুমতি দেওয়া আছে</string>
+    <plurals name="settings_permissions_missing">
+        <item quantity="one">%dটি অনুমতি দেখা দরকার</item>
+        <item quantity="other">%dটি অনুমতি দেখা দরকার</item>
+    </plurals>
+    <string name="settings_battery">ব্যাটারি গাইড</string>
+    <string name="settings_battery_body">ব্যাটারি বাঁচাতে ফোন যেন ডিস্টার্ব মি বন্ধ না করে</string>
+    <string name="settings_about">অ্যাপ সম্পর্কে</string>
+    <string name="settings_version">ভার্সন %1$s</string>
+    <string name="settings_privacy">গোপনীয়তা</string>
+    <string name="settings_privacy_body">ডিস্টার্ব মি কী রাখে, আর কোথায়</string>
+    <string name="settings_licences">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="settings_feedback">মতামত পাঠান</string>
+    <string name="settings_feedback_body">গিটহাবে সমস্যা জানান বা নতুন আইডিয়া দিন</string>
+
+    <string name="privacy_title">গোপনীয়তা</string>
+    <string name="privacy_body">ডিস্টার্ব মি যা জানে, সব এই ফোনেই থাকে।\n\n• আপনার রুল, নামাজের চেক-ইন, অ্যাপ ব্যবহারের সময় আর ইমার্জেন্সির কারণ শুধু অ্যাপের নিজস্ব স্টোরেজে রাখা হয়।\n\n• ডিস্টার্ব মি ইন্টারনেটের অনুমতি চায় না, তাই কোথাও কিছু পাঠাতে পারে না। কোনো বিজ্ঞাপন, অ্যাকাউন্ট বা অ্যানালিটিক্স নেই।\n\n• ইউসেজ অ্যাক্সেস শুধু সামনে কোন অ্যাপ খোলা তা দেখতে ব্যবহার হয়, যাতে লিমিট দেওয়া অ্যাপের সময় গোনা যায়।\n\n• আপনি লোকেশনের অনুমতি দিলে আপনার আনুমানিক অবস্থান (কয়েক কিলোমিটারের মধ্যে) একবার পড়ে নামাজের সময় হিসাবের জন্য এই ফোনে রাখা হয়। এটা কখনো ফোনের বাইরে যায় না।\n\n• অ্যাপ আনইনস্টল করলে সব মুছে যায়।</string>
+    <string name="licences_title">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="licences_intro">ডিস্টার্ব মি এই ওপেন-সোর্স কাজগুলো দিয়ে তৈরি। এদের নির্মাতাদের ধন্যবাদ।</string>
 </resources>

@@ -1,4 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_insights_title">Insights</string>
+    <string name="insights_week">This week</string>
+    <string name="insights_time_saved">Time saved vs last week</string>
+    <string name="insights_time_saved_none">After your first full week</string>
+    <string name="insights_on_time">Prayers on time</string>
+    <string name="insights_no_answers">No check-ins yet</string>
+    <plurals name="insights_streak_title">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
+    <string name="insights_streak_body">All 5 prayers on time, day after day. Keep going!</string>
+    <string name="insights_streak_start_title">Start a streak</string>
+    <string name="insights_streak_start_body">Check in all 5 prayers on time today to begin.</string>
+    <string name="insights_screen_time">Time on limited apps</string>
+    <string name="insights_total">%1$s this week</string>
+    <string name="insights_less">%1$d%% less than last week</string>
+    <string name="insights_more">%1$d%% more than last week</string>
+    <string name="insights_same">About the same as last week</string>
+    <string name="insights_first_week">Your first week: next week you can compare.</string>
+    <string name="insights_apps">By app</string>
+    <string name="insights_app_line">Today %1$s · this week %2$s</string>
+    <string name="insights_no_usage">No time on limited apps yet this week.</string>
+    <string name="insights_prayer_log">Prayer log</string>
+    <string name="insights_prev_month">Previous month</string>
+    <string name="insights_next_month">Next month</string>
+    <string name="insights_legend_on_time">On time</string>
+    <string name="insights_legend_late">Late</string>
+    <string name="insights_legend_missed">Missed</string>
+    <string name="insights_emergency">Emergency uses</string>
+    <string name="insights_emergency_none">None this week.</string>
+    <plurals name="insights_emergency_count">
+        <item quantity="one">%d this week</item>
+        <item quantity="other">%d this week</item>
+    </plurals>
+    <string name="insights_reason_call">calls</string>
+    <string name="insights_reason_navigation">directions</string>
+    <string name="insights_reason_work">work</string>
+    <string name="insights_reason_other">other</string>
+    <string name="insights_reason_count">%1$d for %2$s</string>
+    <string name="insights_day_a11y">%1$s: %2$s</string>
 </resources>

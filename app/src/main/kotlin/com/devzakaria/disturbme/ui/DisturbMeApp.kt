@@ -2,20 +2,12 @@ package com.devzakaria.disturbme.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,10 +20,23 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.devzakaria.disturbme.R
+import com.devzakaria.disturbme.core.designsystem.component.DmBottomBar
+import com.devzakaria.disturbme.core.designsystem.component.DmBottomBarItem
+import com.devzakaria.disturbme.core.designsystem.component.DmTopBar
+import com.devzakaria.disturbme.feature.onboarding.OnboardingRoute
+import com.devzakaria.disturbme.feature.onboarding.PermissionsRoute
+import com.devzakaria.disturbme.feature.prayer.PrayerSettingsRoute
+import com.devzakaria.disturbme.feature.rules.R as RulesR
+import com.devzakaria.disturbme.feature.rules.RuleEditorRoute
+import com.devzakaria.disturbme.feature.settings.LicencesRoute
+import com.devzakaria.disturbme.feature.settings.PrivacyRoute
+import com.devzakaria.disturbme.feature.settings.R as SettingsR
 import com.devzakaria.disturbme.feature.settings.SettingsRoute
 import com.devzakaria.disturbme.navigation.DisturbMeNavHost
 import com.devzakaria.disturbme.navigation.TopLevelDestination
+import com.devzakaria.disturbme.ui.debug.CatalogRoute
 import com.devzakaria.disturbme.ui.debug.DebugMenuRoute
 
 /** The app shell: top bar, the four bottom tabs and the navigation host. */
@@ -39,24 +44,40 @@ import com.devzakaria.disturbme.ui.debug.DebugMenuRoute
 fun DisturbMeApp(
     showDebugMenu: Boolean,
     modifier: Modifier = Modifier,
+    startWithOnboarding: Boolean = false,
     navController: NavHostController = rememberNavController(),
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
     val currentTab = TopLevelDestination.entries.firstOrNull { destination.isOn(it) }
+    // Onboarding draws its own header and has no tabs.
+    val inOnboarding = destination?.hasRoute(OnboardingRoute::class) == true ||
+        (destination == null && startWithOnboarding)
 
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            DisturbMeTopBar(
-                title = stringResource(destination.titleRes(currentTab)),
-                isTopLevel = currentTab != null,
-                showDebugMenu = showDebugMenu,
-                onBack = { navController.navigateUp() },
-                onOpenDebugMenu = { navController.navigate(DebugMenuRoute) },
-                onOpenSettings = { navController.navigate(SettingsRoute) },
-            )
+            if (!inOnboarding) {
+                DisturbMeTopBar(
+                    title = stringResource(
+                        if (destination?.hasRoute(RuleEditorRoute::class) == true) {
+                            if (backStackEntry?.toRoute<RuleEditorRoute>()?.isNew == true) {
+                                RulesR.string.editor_new_title
+                            } else {
+                                RulesR.string.editor_edit_title
+                            }
+                        } else {
+                            destination.titleRes(currentTab)
+                        },
+                    ),
+                    isTopLevel = currentTab != null,
+                    showDebugMenu = showDebugMenu,
+                    onBack = { navController.navigateUp() },
+                    onOpenDebugMenu = { navController.navigate(DebugMenuRoute) },
+                    onOpenSettings = { navController.navigate(SettingsRoute) },
+                )
+            }
         },
         bottomBar = {
             if (currentTab != null) {
@@ -69,12 +90,12 @@ fun DisturbMeApp(
     ) { padding ->
         DisturbMeNavHost(
             navController = navController,
-            modifier = Modifier.padding(padding),
+            startWithOnboarding = startWithOnboarding,
+            modifier = if (inOnboarding) Modifier else Modifier.padding(padding),
         )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DisturbMeTopBar(
     title: String,
@@ -84,18 +105,9 @@ private fun DisturbMeTopBar(
     onOpenDebugMenu: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    CenterAlignedTopAppBar(
-        title = { Text(text = title) },
-        navigationIcon = {
-            if (!isTopLevel) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.action_back),
-                    )
-                }
-            }
-        },
+    DmTopBar(
+        title = title,
+        onBack = if (isTopLevel) null else onBack,
         actions = {
             if (isTopLevel) {
                 if (showDebugMenu) {
@@ -114,32 +126,19 @@ private fun DisturbMeTopBar(
                 }
             }
         },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.background,
-        ),
     )
 }
 
 @Composable
 private fun DisturbMeBottomBar(currentTab: TopLevelDestination, onTabSelected: (TopLevelDestination) -> Unit) {
-    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+    DmBottomBar {
         TopLevelDestination.entries.forEach { tab ->
-            val selected = tab == currentTab
-            NavigationBarItem(
-                selected = selected,
+            DmBottomBarItem(
+                label = stringResource(tab.label),
+                selected = tab == currentTab,
                 onClick = { onTabSelected(tab) },
-                icon = {
-                    Icon(
-                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                        contentDescription = null,
-                    )
-                },
-                label = { Text(stringResource(tab.label)) },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                ),
+                selectedIcon = tab.selectedIcon,
+                unselectedIcon = tab.unselectedIcon,
                 modifier = Modifier.testTag("tab_${tab.name.lowercase()}"),
             )
         }
@@ -152,7 +151,12 @@ private fun NavDestination?.isOn(tab: TopLevelDestination): Boolean =
 private fun NavDestination?.titleRes(tab: TopLevelDestination?): Int = when {
     tab != null -> tab.label
     this?.hasRoute(SettingsRoute::class) == true -> R.string.action_settings
+    this?.hasRoute(PrivacyRoute::class) == true -> SettingsR.string.privacy_title
+    this?.hasRoute(LicencesRoute::class) == true -> SettingsR.string.licences_title
     this?.hasRoute(DebugMenuRoute::class) == true -> R.string.debug_menu_title
+    this?.hasRoute(CatalogRoute::class) == true -> R.string.debug_tool_components
+    this?.hasRoute(PermissionsRoute::class) == true -> R.string.permissions_title
+    this?.hasRoute(PrayerSettingsRoute::class) == true -> R.string.prayer_settings_title
     else -> R.string.app_name
 }
 

@@ -1,4 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="core_ui_placeholder_coming">This screen is being built in Phase %1$d.</string>
+
+    <string name="waqt_fajr">Fajr</string>
+    <string name="waqt_dhuhr">Dhuhr</string>
+    <string name="waqt_asr">Asr</string>
+    <string name="waqt_maghrib">Maghrib</string>
+    <string name="waqt_isha">Isha</string>
+
+    <string name="prayer_status_upcoming">upcoming</string>
+    <string name="prayer_status_current">now</string>
+    <string name="prayer_status_on_time">prayed on time</string>
+    <string name="prayer_status_late">prayed late</string>
+    <string name="prayer_status_missed">missed</string>
+
+    <string name="prayer_status_unmarked">not marked</string>
+
+    <string name="strictness_easy">Easy</string>
+    <string name="strictness_normal">Normal</string>
+    <string name="strictness_strict">Strict</string>
+
+    <string name="catalog_title">Component catalogue</string>
+
+    <string name="method_karachi">University of Islamic Sciences, Karachi</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_north_america">ISNA (North America)</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
+    <string name="method_egyptian">Egyptian General Authority</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_singapore">Singapore (MUIS)</string>
+    <string name="method_turkey">Turkey (Diyanet)</string>
+    <string name="method_moonsighting">Moonsighting Committee</string>
+    <string name="place_search">Search a district, upazila or city</string>
+    <string name="place_none">No place found. Try the nearest district.</string>
+    <string name="checkin_question">Did you pray %1$s?</string>
+    <string name="checkin_private">Only you see this. It builds your private prayer log.</string>
+    <string name="checkin_on_time">Yes, on time</string>
+    <string name="checkin_late">Yes, but late</string>
+    <string name="checkin_missed">Not this time</string>
+    <string name="checkin_clear">Clear answer</string>
+    <string name="madhab_hanafi">Hanafi</string>
+    <string name="madhab_shafi">Shafi, Maliki, Hanbali</string>
+
+    <!-- Component catalogue sample text (debug builds only) -->
+    <string name="catalog_section_buttons">Buttons</string>
+    <string name="catalog_section_cards">Cards and sky</string>
+    <string name="catalog_section_timers">Timers and progress</string>
+    <string name="catalog_section_choices">Choices</string>
+    <string name="catalog_section_prayer">Prayer</string>
+    <string name="catalog_section_content">Content</string>
+    <string name="catalog_section_icons">Icons</string>
+    <string name="catalog_primary">Create rule</string>
+    <string name="catalog_tonal">Snooze 5 min</string>
+    <string name="catalog_outline">Edit</string>
+    <string name="catalog_text">Skip</string>
+    <string name="catalog_danger">Emergency</string>
+    <string name="catalog_card_title">Next disturb</string>
+    <string name="catalog_card_body">Asr in 42 min · Cover screen at 4:05 PM</string>
+    <string name="catalog_sky_label">Next prayer</string>
+    <string name="catalog_time_left">left</string>
+    <string name="catalog_usage_value_ok">20 min of 30 min</string>
+    <string name="catalog_usage_value_warn">48 min of 1 h</string>
+    <string name="catalog_usage_value_over">35 min of 30 min</string>
+    <string name="catalog_step_title">How should it disturb you?</string>
+    <string name="catalog_option_cover">Cover screen</string>
+    <string name="catalog_option_cover_desc">A full-screen page with a timer covers the app</string>
+    <string name="catalog_option_notification">Notification</string>
+    <string name="catalog_option_notification_desc">A gentle reminder you can swipe away</string>
+    <string name="catalog_chip_daily">Every day</string>
+    <string name="catalog_chip_weekdays">Weekdays</string>
+    <string name="catalog_chip_friday">Friday</string>
+    <string name="catalog_switch">Rule is on</string>
+    <string name="catalog_permission_title">Usage access</string>
+    <string name="catalog_permission_desc">Lets Disturb Me see how long you spend in Facebook or YouTube. It never leaves your phone.</string>
+    <string name="catalog_permission_alarm_title">Exact alarms</string>
+    <string name="catalog_permission_alarm_desc">So prayer reminders arrive at the exact minute.</string>
+    <string name="catalog_ayah_title">Ayah of the day</string>
+    <string name="catalog_ayah_translation">Indeed, prayer has been decreed upon the believers at specified times.</string>
+    <string name="catalog_ayah_reference">An-Nisa 4:103</string>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d h</item>
+        <item quantity="other">%d h</item>
+    </plurals>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
 </resources>

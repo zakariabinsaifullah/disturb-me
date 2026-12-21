@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Disturbs are notifications (runtime prompt on Android 13+, checked before every notify). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The Cover screen over other apps (Settings toggle, checked before every show). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Keeps the app alive while a cover is on. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Opens the cover over the lock screen at prayer time (declared as alarm-style use in Play Console). -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <application>
+        <receiver
+            android:name=".DisturbActionReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".cover.CoverService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <!-- Play Console reason: shows a user-scheduled full-screen Cover screen (prayer time / focus block)
+                 over other apps for a set number of minutes, and keeps its countdown running. -->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="user_scheduled_cover_screen" />
+        </service>
+
+        <activity
+            android:name=".cover.CoverActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.DisturbMe.Cover"
+            android:turnScreenOn="true"
+            tools:targetApi="27" />
+    </application>
+</manifest>

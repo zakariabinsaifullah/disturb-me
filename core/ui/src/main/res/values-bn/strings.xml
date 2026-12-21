@@ -1,4 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="core_ui_placeholder_coming">এই স্ক্রিনটি ফেজ %1$d-এ তৈরি হচ্ছে।</string>
+
+    <string name="waqt_fajr">ফজর</string>
+    <string name="waqt_dhuhr">যোহর</string>
+    <string name="waqt_asr">আসর</string>
+    <string name="waqt_maghrib">মাগরিব</string>
+    <string name="waqt_isha">এশা</string>
+
+    <string name="prayer_status_upcoming">আসছে</string>
+    <string name="prayer_status_current">এখন</string>
+    <string name="prayer_status_on_time">সময়মতো পড়া হয়েছে</string>
+    <string name="prayer_status_late">দেরিতে পড়া হয়েছে</string>
+    <string name="prayer_status_missed">ছুটে গেছে</string>
+
+    <string name="prayer_status_unmarked">চিহ্নিত নয়</string>
+
+    <string name="strictness_easy">সহজ</string>
+    <string name="strictness_normal">নরমাল</string>
+    <string name="strictness_strict">কঠোর</string>
+
+    <string name="catalog_title">কম্পোনেন্ট ক্যাটালগ</string>
+
+    <string name="method_karachi">ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি</string>
+    <string name="method_mwl">মুসলিম ওয়ার্ল্ড লীগ</string>
+    <string name="method_north_america">ইসনা (উত্তর আমেরিকা)</string>
+    <string name="method_umm_al_qura">উম্মুল কুরা, মক্কা</string>
+    <string name="method_egyptian">মিশরীয় সাধারণ কর্তৃপক্ষ</string>
+    <string name="method_dubai">দুবাই</string>
+    <string name="method_qatar">কাতার</string>
+    <string name="method_kuwait">কুয়েত</string>
+    <string name="method_singapore">সিঙ্গাপুর (মুইস)</string>
+    <string name="method_turkey">তুরস্ক (দিয়ানেত)</string>
+    <string name="method_moonsighting">মুনসাইটিং কমিটি</string>
+    <string name="place_search">জেলা, উপজেলা বা শহর খুঁজুন</string>
+    <string name="place_none">কোনো জায়গা পাওয়া যায়নি। কাছের জেলা খুঁজে দেখুন।</string>
+    <string name="checkin_question">আপনি কি %1$s পড়েছেন?</string>
+    <string name="checkin_private">শুধু আপনি দেখবেন। এটি আপনার ব্যক্তিগত নামাজের হিসাব।</string>
+    <string name="checkin_on_time">হ্যাঁ, সময়মতো</string>
+    <string name="checkin_late">হ্যাঁ, তবে দেরিতে</string>
+    <string name="checkin_missed">এবার পড়া হয়নি</string>
+    <string name="checkin_clear">উত্তর মুছুন</string>
+    <string name="madhab_hanafi">হানাফি</string>
+    <string name="madhab_shafi">শাফেয়ি, মালিকি, হাম্বলি</string>
+
+    <!-- কম্পোনেন্ট ক্যাটালগের নমুনা লেখা (শুধু ডিবাগ বিল্ডে) -->
+    <string name="catalog_section_buttons">বাটন</string>
+    <string name="catalog_section_cards">কার্ড ও আকাশ</string>
+    <string name="catalog_section_timers">টাইমার ও অগ্রগতি</string>
+    <string name="catalog_section_choices">পছন্দ</string>
+    <string name="catalog_section_prayer">নামাজ</string>
+    <string name="catalog_section_content">কনটেন্ট</string>
+    <string name="catalog_section_icons">আইকন</string>
+    <string name="catalog_primary">রুল তৈরি করুন</string>
+    <string name="catalog_tonal">৫ মিনিট স্নুজ</string>
+    <string name="catalog_outline">এডিট</string>
+    <string name="catalog_text">বাদ দিন</string>
+    <string name="catalog_danger">ইমার্জেন্সি</string>
+    <string name="catalog_card_title">পরের ডিস্টার্ব</string>
+    <string name="catalog_card_body">আসর ৪২ মিনিট পর · বিকেল ৪:০৫-এ কভার স্ক্রিন</string>
+    <string name="catalog_sky_label">পরের নামাজ</string>
+    <string name="catalog_time_left">বাকি</string>
+    <string name="catalog_usage_value_ok">৩০ মিনিটের ২০ মিনিট</string>
+    <string name="catalog_usage_value_warn">১ ঘণ্টার ৪৮ মিনিট</string>
+    <string name="catalog_usage_value_over">৩০ মিনিটের ৩৫ মিনিট</string>
+    <string name="catalog_step_title">কীভাবে ডিস্টার্ব করবে?</string>
+    <string name="catalog_option_cover">কভার স্ক্রিন</string>
+    <string name="catalog_option_cover_desc">টাইমারসহ একটি পূর্ণ পেজ অ্যাপটি ঢেকে দেবে</string>
+    <string name="catalog_option_notification">নোটিফিকেশন</string>
+    <string name="catalog_option_notification_desc">হালকা একটি রিমাইন্ডার, সরিয়ে দেওয়া যায়</string>
+    <string name="catalog_chip_daily">প্রতিদিন</string>
+    <string name="catalog_chip_weekdays">কর্মদিবস</string>
+    <string name="catalog_chip_friday">শুক্রবার</string>
+    <string name="catalog_switch">রুল চালু আছে</string>
+    <string name="catalog_permission_title">ইউসেজ অ্যাক্সেস</string>
+    <string name="catalog_permission_desc">ফেসবুক বা ইউটিউবে কতক্ষণ থাকছেন তা Disturb Me দেখতে পারবে। এই তথ্য ফোনের বাইরে যায় না।</string>
+    <string name="catalog_permission_alarm_title">সঠিক সময়ের অ্যালার্ম</string>
+    <string name="catalog_permission_alarm_desc">যাতে নামাজের রিমাইন্ডার ঠিক সময়ে আসে।</string>
+    <string name="catalog_ayah_title">আজকের আয়াত</string>
+    <string name="catalog_ayah_translation">নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের জন্য ফরজ।</string>
+    <string name="catalog_ayah_reference">সূরা আন-নিসা ৪:১০৩</string>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d ঘণ্টা</item>
+        <item quantity="other">%d ঘণ্টা</item>
+    </plurals>
+    <string name="duration_hours_minutes">%1$d ঘণ্টা %2$d মিনিট</string>
 </resources>

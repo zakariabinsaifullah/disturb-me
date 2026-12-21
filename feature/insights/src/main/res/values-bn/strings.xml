@@ -1,4 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_insights_title">পরিসংখ্যান</string>
+    <string name="insights_week">এই সপ্তাহ</string>
+    <string name="insights_time_saved">গত সপ্তাহের চেয়ে বাঁচানো সময়</string>
+    <string name="insights_time_saved_none">প্রথম পুরো সপ্তাহের পরে</string>
+    <string name="insights_on_time">সময়মতো নামাজ</string>
+    <string name="insights_no_answers">এখনো কোনো চেক-ইন নেই</string>
+    <plurals name="insights_streak_title">
+        <item quantity="one">টানা %d দিন</item>
+        <item quantity="other">টানা %d দিন</item>
+    </plurals>
+    <string name="insights_streak_body">প্রতিদিন পাঁচ ওয়াক্তই সময়মতো। এভাবেই চালিয়ে যান!</string>
+    <string name="insights_streak_start_title">ধারাবাহিকতা শুরু করুন</string>
+    <string name="insights_streak_start_body">আজ পাঁচ ওয়াক্তই সময়মতো চেক-ইন করে শুরু করুন।</string>
+    <string name="insights_screen_time">লিমিট দেওয়া অ্যাপে সময়</string>
+    <string name="insights_total">এই সপ্তাহে %1$s</string>
+    <string name="insights_less">গত সপ্তাহের চেয়ে %1$d%% কম</string>
+    <string name="insights_more">গত সপ্তাহের চেয়ে %1$d%% বেশি</string>
+    <string name="insights_same">গত সপ্তাহের প্রায় সমান</string>
+    <string name="insights_first_week">প্রথম সপ্তাহ: পরের সপ্তাহে তুলনা দেখতে পাবেন।</string>
+    <string name="insights_apps">অ্যাপ অনুযায়ী</string>
+    <string name="insights_app_line">আজ %1$s · এই সপ্তাহে %2$s</string>
+    <string name="insights_no_usage">এই সপ্তাহে লিমিট দেওয়া অ্যাপে এখনো সময় কাটেনি।</string>
+    <string name="insights_prayer_log">নামাজের হিসাব</string>
+    <string name="insights_prev_month">আগের মাস</string>
+    <string name="insights_next_month">পরের মাস</string>
+    <string name="insights_legend_on_time">সময়মতো</string>
+    <string name="insights_legend_late">দেরিতে</string>
+    <string name="insights_legend_missed">বাদ পড়েছে</string>
+    <string name="insights_emergency">ইমার্জেন্সি ব্যবহার</string>
+    <string name="insights_emergency_none">এই সপ্তাহে একবারও না।</string>
+    <plurals name="insights_emergency_count">
+        <item quantity="one">এই সপ্তাহে %d বার</item>
+        <item quantity="other">এই সপ্তাহে %d বার</item>
+    </plurals>
+    <string name="insights_reason_call">কল</string>
+    <string name="insights_reason_navigation">রাস্তা দেখা</string>
+    <string name="insights_reason_work">কাজ</string>
+    <string name="insights_reason_other">অন্য কিছু</string>
+    <string name="insights_reason_count">%2$s: %1$d বার</string>
+    <string name="insights_day_a11y">%1$s: %2$s</string>
 </resources>

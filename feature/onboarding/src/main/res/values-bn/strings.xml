@@ -1,4 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_onboarding_title">স্বাগতম</string>
+
+    <string name="onb_continue">চালিয়ে যান</string>
+    <string name="onb_skip_for_now">এখন বাদ দিন</string>
+    <string name="onb_start">Disturb Me শুরু করুন</string>
+    <string name="onb_back">পেছনে</string>
+
+    <string name="onb_tagline">যে রিমাইন্ডার এড়িয়ে যাওয়া কঠিন, জরুরি কাজের জন্য: সময়মতো নামাজ, কম স্ক্রলিং, বেশি মনোযোগ।</string>
+    <string name="onb_language_title">ভাষা বেছে নিন</string>
+    <string name="onb_language_bangla_desc">বাংলা</string>
+    <string name="onb_language_english_desc">ইংরেজি</string>
+    <string name="onb_language_change_later">পরে সেটিংসে গিয়ে বদলাতে পারবেন।</string>
+
+    <string name="onb_goals_title">Disturb Me কোন কাজে সাহায্য করবে?</string>
+    <string name="onb_goals_subtitle">এক বা একাধিক বেছে নিন।</string>
+    <string name="onb_goal_prayer">সময়মতো নামাজ</string>
+    <string name="onb_goal_prayer_desc">৫ ওয়াক্ত নামাজের জন্য এমন রিমাইন্ডার, যা এড়ানো কঠিন</string>
+    <string name="onb_goal_social">কম সোশ্যাল মিডিয়া</string>
+    <string name="onb_goal_social_desc">ফেসবুক, ইউটিউব, টিকটকের মতো অ্যাপে নির্দিষ্ট সময় পর থামিয়ে দেবে</string>
+    <string name="onb_goal_focus">ফোকাসের সময়</string>
+    <string name="onb_goal_focus_desc">পড়া, কাজ বা ঘুমের সময় মনোযোগ নষ্ট করা অ্যাপ বন্ধ রাখবে</string>
+
+    <string name="onb_prayer_title">আপনি কোথায় নামাজ পড়েন?</string>
+    <string name="onb_prayer_subtitle">নামাজের সময় আপনার ফোনেই হিসাব হয়, ইন্টারনেট লাগে না।</string>
+    <string name="onb_use_location">আমার লোকেশন ব্যবহার করুন</string>
+    <string name="onb_locating">আপনার লোকেশন খোঁজা হচ্ছে…</string>
+    <string name="onb_location_failed">লোকেশন পাওয়া যায়নি। একটি শহর বেছে নিন।</string>
+    <string name="onb_choose_city">শহর বেছে নিন</string>
+    <string name="onb_change_city">বদলান</string>
+    <string name="onb_my_location">আমার লোকেশন</string>
+    <string name="onb_method">হিসাবের পদ্ধতি</string>
+    <string name="onb_madhab">আসরের সময়</string>
+    <string name="onb_search_city">শহর খুঁজুন</string>
+    <string name="onb_no_city">কোনো শহর পাওয়া যায়নি। পুরো তালিকা পরের আপডেটে আসবে।</string>
+    <string name="onb_method_hint">আপনার দেশ অনুযায়ী বাছাই করা। বেশিরভাগ মানুষের বদলানোর দরকার নেই।</string>
+
+    <string name="onb_permissions_title">কয়েকটি অনুমতি দিন</string>
+    <string name="onb_permissions_subtitle">Disturb Me কাজ করতে এগুলো দরকার। কোনো তথ্য আপনার ফোনের বাইরে যায় না।</string>
+    <string name="onb_permissions_done">সব ঠিক আছে। ধন্যবাদ!</string>
+    <string name="perm_notifications">নোটিফিকেশন</string>
+    <string name="perm_notifications_desc">নামাজের আগে মনে করাতে আর লিমিট শেষ হওয়ার আগে সতর্ক করতে।</string>
+    <string name="perm_exact_alarms">ঠিক সময়ে অ্যালার্ম</string>
+    <string name="perm_exact_alarms_desc">যাতে নামাজের রিমাইন্ডার কয়েক মিনিট দেরিতে নয়, ঠিক মিনিটে আসে।</string>
+    <string name="perm_usage">ইউসেজ অ্যাক্সেস</string>
+    <string name="perm_usage_desc">কোন অ্যাপ খোলা আছে আর কতক্ষণ, তা জানতে। এই তথ্য ফোনেই থাকে।</string>
+    <string name="perm_overlay">অন্য অ্যাপের ওপর দেখানো</string>
+    <string name="perm_overlay_desc">ফেসবুক, ইউটিউব বা যেকোনো অ্যাপের ওপর কভার স্ক্রিন দেখাতে।</string>
+    <string name="perm_battery">ব্যাকগ্রাউন্ডে চালু রাখা</string>
+    <string name="perm_battery_desc">Disturb Me-এর ব্যাটারি অপটিমাইজেশন বন্ধ করুন, যাতে ফোন রিমাইন্ডার থামিয়ে না দেয়।</string>
+    <string name="perm_battery_tip_xiaomi">শাওমি, রেডমি ও পোকো ফোনে Security অ্যাপে গিয়ে Disturb Me-এর Autostart চালু করুন।</string>
+    <string name="perm_battery_tip_samsung">স্যামসাংয়ে দেখুন Disturb Me যেন Sleeping apps তালিকায় না থাকে (ব্যাটারি সেটিংস)।</string>
+    <string name="perm_battery_tip_oppo">অপো, রিয়েলমি ও ওয়ানপ্লাসে Auto launch আর Background activity চালু করুন।</string>
+    <string name="perm_battery_tip_vivo">ভিভো ও আইকিউওতে High background power use আর Auto start চালু করুন।</string>
+    <string name="perm_battery_tip_generic">কিছু ফোনে (যেমন ওয়ালটন, সিম্ফনি) আলাদা ব্যাটারি সেভার থাকে। রিমাইন্ডার বন্ধ হয়ে গেলে সেখানেও Disturb Me-কে অনুমতি দিন।</string>
+    <string name="perm_howto_title">পরের স্ক্রিনে</string>
+    <string name="perm_howto_body">Disturb Me খুঁজে সুইচটি চালু করুন, তারপর ফিরে আসুন।</string>
+
+    <string name="onb_rules_title">আপনার প্রথম রুল</string>
+    <string name="onb_rules_subtitle">আপনার লক্ষ্য অনুযায়ী তৈরি। যেকোনো সময় বদলাতে পারবেন।</string>
+    <string name="starter_prayer_name">৫ ওয়াক্ত নামাজ</string>
+    <string name="starter_prayer_desc">১০ মিনিট আগে নোটিফিকেশন, তারপর ১০ মিনিটের কভার স্ক্রিন আর \"নামাজ পড়েছেন?\"</string>
+    <string name="starter_social_name">সোশ্যাল মিডিয়া লিমিট</string>
+    <string name="starter_social_desc">একটানা ৩০ মিনিট, দিনে ১ ঘণ্টা: ফেসবুক, ইউটিউব, টিকটক সব মিলিয়ে</string>
+    <string name="starter_focus_name">পড়ার সময়</string>
+    <string name="starter_focus_desc">রাত ৮টা থেকে ১০টা, শনি থেকে বৃহস্পতি: সোশ্যাল ও ভিডিও অ্যাপ ঢাকা থাকবে</string>
+
+    <string name="perm_hub_title">অনুমতি</string>
 </resources>

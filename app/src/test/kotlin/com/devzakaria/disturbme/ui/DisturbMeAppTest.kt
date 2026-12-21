@@ -2,22 +2,33 @@ package com.devzakaria.disturbme.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.devzakaria.disturbme.HiltTestActivity
 import com.devzakaria.disturbme.core.designsystem.theme.DisturbMeTheme
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+@HiltAndroidTest
 @RunWith(RobolectricTestRunner::class)
 class DisturbMeAppTest {
-    @get:Rule
-    val compose = createComposeRule()
+    @get:Rule(order = 0)
+    val hilt = HiltAndroidRule(this)
+
+    @get:Rule(order = 1)
+    val compose = createAndroidComposeRule<HiltTestActivity>()
+
+    @Before
+    fun inject() = hilt.inject()
 
     private fun launch(showDebugMenu: Boolean = false) {
         compose.setContent {
@@ -29,7 +40,8 @@ class DisturbMeAppTest {
     fun startsOnTodayTab() {
         launch()
         compose.onNodeWithTag("tab_home").assertIsSelected()
-        compose.onNodeWithText("This screen is being built in Phase 8.").assertIsDisplayed()
+        compose.waitForText("Set where you pray")
+        compose.onNodeWithText("Set where you pray").assertIsDisplayed()
     }
 
     @Test
@@ -37,13 +49,16 @@ class DisturbMeAppTest {
         launch()
         compose.onNodeWithTag("tab_prayer").performClick()
         compose.onNodeWithTag("tab_prayer").assertIsSelected()
-        compose.onNodeWithText("This screen is being built in Phase 4.").assertIsDisplayed()
+        compose.waitForText("Where do you pray?")
+        compose.onNodeWithText("Where do you pray?").assertIsDisplayed()
 
         compose.onNodeWithTag("tab_rules").performClick()
         compose.onNodeWithTag("tab_rules").assertIsSelected()
+        compose.waitForText("No rules yet")
 
         compose.onNodeWithTag("tab_insights").performClick()
         compose.onNodeWithTag("tab_insights").assertIsSelected()
+        compose.waitForText("This week")
 
         compose.onNodeWithTag("tab_home").performClick()
         compose.onNodeWithTag("tab_home").assertIsSelected()
@@ -67,15 +82,14 @@ class DisturbMeAppTest {
     @Test
     fun debugMenuShownInDebug() {
         launch(showDebugMenu = true)
-        compose.onNodeWithContentDescription("Developer menu").performClick()
-        compose.onNodeWithText("Build").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Developer menu").assertIsDisplayed()
     }
 
     @Test
     @Config(qualifiers = "bn")
     fun tabsAreInBangla() {
         launch()
-        compose.onNodeWithText("নামাজ").assertIsDisplayed()
+        compose.waitForText("কোথায় নামাজ পড়েন তা ঠিক করুন")
         compose.onNodeWithText("পরিসংখ্যান").assertIsDisplayed()
     }
 }

@@ -1,4 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="feature_home_title">Today</string>
+    <string name="home_next_prayer">Next prayer</string>
+    <string name="home_prayer_at">at %1$s</string>
+    <string name="home_time_left">left</string>
+    <string name="home_cover_at">Cover screen at %1$s</string>
+    <string name="home_next_disturb">Next disturb</string>
+    <string name="home_prayers_title">Today\'s prayers</string>
+    <string name="home_usage_title">Today\'s usage</string>
+    <string name="home_usage_value">%1$d min of %2$d min</string>
+    <string name="home_pause_all">Pause all for 1 hour</string>
+    <string name="home_ayah_title">Ayah of the day</string>
+    <string name="home_ayah_translation">Indeed, prayer has been decreed upon the believers at specified times.</string>
+    <string name="home_ayah_reference">An-Nisa 4:103</string>
+    <string name="home_perm_title">Some reminders can\'t work</string>
+    <plurals name="home_perm_body">
+        <item quantity="one">%d permission your rules need is turned off.</item>
+        <item quantity="other">%d permissions your rules need are turned off.</item>
+    </plurals>
+    <string name="home_perm_fix">Fix now</string>
+    <!-- "2 of 5 checked in" keeps the same form for every number, so it is not a plural. -->
+    <string name="home_prayers_answered" tools:ignore="PluralsCandidate">%1$d of %2$d checked in</string>
+    <string name="home_no_location_title">Set where you pray</string>
+    <string name="home_no_location_body">Choose your district or city to see prayer times and get reminders.</string>
+    <string name="home_choose_place">Choose a place</string>
+    <string name="home_next_disturb_at">%1$s · %2$s</string>
+    <string name="home_nothing_scheduled">Nothing scheduled</string>
+    <string name="home_nothing_scheduled_body">Your next reminder will show here.</string>
+    <string name="disturb_notification">Notification</string>
+    <string name="disturb_alarm">Alarm</string>
+    <string name="disturb_screen_lock">Screen lock</string>
+    <string name="disturb_cover">Cover screen</string>
+    <string name="jumuah">Jumu\'ah</string>
+    <string name="home_usage_empty">No app limits yet. Add one in Rules to see your time here.</string>
+    <string name="home_usage_minutes">%1$d min</string>
+    <string name="home_paused_until">Paused until %1$s</string>
+    <string name="home_resume">Resume now</string>
+    <string name="home_pause_title">Pause all rules for 1 hour?</string>
+    <string name="home_pause_body">Reminders, covers and app limits stop for an hour, then start again by themselves.</string>
+    <string name="home_pause_wait">A Normal rule is on right now. Take a breath: you can pause in %1$s.</string>
+    <string name="home_pause_locked">A Strict rule is on right now, so pausing is locked until it ends.</string>
+    <string name="home_pause_confirm">Pause</string>
+    <string name="home_pause_keep">Keep going</string>
+    <string name="home_empty_title">Set up your first rule</string>
+    <string name="home_empty_body">Choose when Disturb Me should step in: prayer times, an app limit, or focus hours.</string>
+    <string name="home_create_rule">Create a rule</string>
 </resources>
