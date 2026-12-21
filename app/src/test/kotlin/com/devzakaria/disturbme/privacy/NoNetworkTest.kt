@@ -40,4 +40,14 @@ class NoNetworkTest {
         val flags = context.packageManager.getApplicationInfo(context.packageName, 0).flags
         assertThat(flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isEqualTo(0)
     }
+
+    /** P11.6: v1.0 limits apps with Usage access only; an Accessibility service would need its own Play review. */
+    @Test
+    fun noAccessibilityService() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val services = context.packageManager
+            .getPackageInfo(context.packageName, PackageManager.GET_SERVICES).services.orEmpty()
+        assertThat(services).isNotEmpty() // the cover and monitor services are there, so the list is real
+        assertThat(services.map { it.permission }).doesNotContain(Manifest.permission.BIND_ACCESSIBILITY_SERVICE)
+    }
 }

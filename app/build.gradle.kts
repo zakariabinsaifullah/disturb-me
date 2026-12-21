@@ -22,7 +22,7 @@ android {
     defaultConfig {
         applicationId = "com.devzakaria.disturbme"
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "SHOW_DEBUG_MENU", "false")

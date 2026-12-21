@@ -7,3 +7,6 @@
     public static int v(...);
     public static int d(...);
 }
+
+# Play in-app review (review-ktx) refers to a compile-time-only annotation from Play services that isn't shipped.
+-dontwarn com.google.android.gms.common.annotation.NoNullnessRewrite

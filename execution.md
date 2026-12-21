@@ -46,7 +46,7 @@ Created: 19 Dec 2026 · Platform: Android (Kotlin + Jetpack Compose) · Package 
 | 8 | Home, Rules UI and basic stats | MVP | In progress (Figma check, usability test) | 19 / 20 |
 | 9 | Reliability and anti-kill | MVP | In progress (needs real phones) | 7 / 11 |
 | 10 | Localisation polish, QA and accessibility | MVP | In progress (reviews, closed test) | 7 / 14 |
-| 11 | Play Store launch (v1.0) | MVP | Not started | 0 / 15 |
+| 11 | Play Store launch (v1.0) | MVP | In progress (Play Console steps) | 7 / 15 |
 | 12 | v1.1: stronger and wider | v1.1 | Not started | 0 / 24 |
 | 13 | v2: power users | v2 | Not started | 0 / 20 |
 
@@ -450,21 +450,21 @@ engine/
 
 ## Phase 11: Play Store launch (v1.0)
 
-- [ ] P11.1 Privacy policy (hosted page) covering usage data staying on device
-- [ ] P11.2 Data safety form in Play Console
-- [ ] P11.3 Foreground service `specialUse` declaration and justification text
-- [ ] P11.4 Exact alarm and full-screen intent declarations
+- [ ] P11.1 Privacy policy (hosted page) covering usage data staying on device — written (docs/privacy-policy.html, EN/BN); goes live once GitHub Pages is turned on
+- [ ] P11.2 Data safety form in Play Console — answers drafted in docs/play/console-answers.md (collects nothing); enter in Play Console
+- [ ] P11.3 Foreground service `specialUse` declaration and justification text — justification drafted in docs/play/console-answers.md
+- [ ] P11.4 Exact alarm and full-screen intent declarations — drafted (full-screen intent as Alarm; exact alarms need no declaration)
 - [x] P11.5 Usage access and overlay in-app disclosures (prominent, before the system screen) — dialog before each system screen, explicit “Continue” (DisclosureTest)
-- [ ] P11.6 Confirm no Accessibility service in the MVP build
-- [ ] P11.7 Content rating questionnaire; target audience (not for children)
-- [ ] P11.8 Store listing in English and Bangla: title, short and full description, keywords
-- [ ] P11.9 Screenshots (phone, both languages, light/dark), feature graphic, promo video (optional)
-- [ ] P11.10 App bundle size check; R8/proguard rules verified in release build
-- [ ] P11.11 Staged rollout plan: 10% → 50% → 100%, with crash/ANR thresholds to halt
-- [ ] P11.12 In-app feedback + Play in-app review prompt after a positive moment (e.g. a 7-day streak)
-- [ ] P11.13 Decide ads vs fully ad-free (open decision) — record the decision in the feature plan
-- [ ] P11.14 Launch checklist sign-off
-- [ ] P11.15 Post-launch: monitor vitals, reviews and onboarding drop-off for 2 weeks; hotfix plan ready
+- [x] P11.6 Confirm no Accessibility service in the MVP build — no Accessibility service, enforced by a test
+- [ ] P11.7 Content rating questionnaire; target audience (not for children) — drafted: Everyone, target audience 18+
+- [ ] P11.8 Store listing in English and Bangla: title, short and full description, keywords — drafted in docs/play/store-listing.md (EN/BN, lengths checked)
+- [x] P11.9 Screenshots (phone, both languages, light/dark), feature graphic, promo video (optional) — generated from the app by StoreAssetsTest: 6 phone screenshots (EN/BN, light/dark), 512 icon, feature graphic EN/BN in docs/play/graphics
+- [x] P11.10 App bundle size check; R8/proguard rules verified in release build — release APK 3.7 MB, bundle 7.2 MB; minified staging build starts cleanly; one R8 rule for the review library
+- [x] P11.11 Staged rollout plan: 10% → 50% → 100%, with crash/ANR thresholds to halt — docs/play/launch-plan.md: 10% → 50% → 100% with crash/ANR halt thresholds
+- [x] P11.12 In-app feedback + Play in-app review prompt after a positive moment (e.g. a 7-day streak) — feedback by email with version and phone filled in; one-time Play review prompt after a 7-day on-time streak (adds no internet permission)
+- [x] P11.13 Decide ads vs fully ad-free (open decision) — record the decision in the feature plan — ad-free v1.0, ads possibly later; recorded in the feature plan
+- [ ] P11.14 Launch checklist sign-off — checklist in docs/play/launch-plan.md
+- [ ] P11.15 Post-launch: monitor vitals, reviews and onboarding drop-off for 2 weeks; hotfix plan ready — plan in docs/play/launch-plan.md
 
 **Exit criteria (M5):** v1.0 is live at 100% rollout with crash-free users ≥ 99.5% and no policy warnings.
 
@@ -589,3 +589,4 @@ engine/
 | 21 Dec 2026 | Phase 10: Bangla strings test (glossary, placeholders, plurals), app name kept in English, digit choice carried in the locale, TalkBack label test with fixes, 200% text screenshots with fixes, WCAG contrast test with darker skies, regression checklist; 17 new tests |
 | 21 Dec 2026 | Review fixes before release: backup off (nothing leaves the phone), escalations and snoozes survive alarm rebuilds, app start heals instead of rebuilding, cover service start guarded (no crash, no stuck cover), Home ayah gated on review and partial verses marked, Play disclosures before usage access and overlay, Emergency always on covers over an hour; 7 new tests |
 | 21 Dec 2026 | Review follow-ups. Reliability: daylight-saving schedule times, no cooldown restart on returning to a limited app, calls never covered (also at check-in), stale check-ins and post-reboot pauses dropped, unique limit keys. Performance: Home date follows midnight and does no per-second PackageManager work, incremental usage polling, no duplicate start-up resync, pulse in the draw phase, Rules/Reliability tick only when needed, lazy picker icons, Insights limited to watched apps, scheduling off the main thread, old logs pruned. UI: Create a rule opens the editor, Discard changes?, problems shown after trying, Delete moved out of the Save bar, Reliability fix buttons (place, exact alarms, full-screen), unlock icon instead of SOS, Strict hidden, starter names follow language, clearer Home and Insights empty states, permission card emphasis, Settings insets; 6 new tests |
+| 21 Dec 2026 | Phase 11 prep: ad-free v1.0 decided, version 1.0.0, feedback by email, one-time review prompt, usage stored only for limited apps, privacy policy page (EN/BN), store listing (EN/BN), Play Console answers, store graphics from the app, launch and rollout plan; no-Accessibility test; 11 new tests (9 are store-graphic captures) |

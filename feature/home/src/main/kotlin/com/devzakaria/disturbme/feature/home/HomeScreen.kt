@@ -95,6 +95,7 @@ internal fun HomeRoute(
         pause = PauseActions(viewModel::requestPauseAll, viewModel::resume, onCreateRule),
     )
     state.pauseGuard?.let { PauseGuardDialog(it, viewModel::confirmPause, viewModel::dismissPause) }
+    ReviewPromptEffect(state.onTimeStreak)
 }
 
 /** "Pause all" and the empty-state call to action. */

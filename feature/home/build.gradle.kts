@@ -11,4 +11,5 @@ dependencies {
     implementation(projects.core.common)
     implementation(projects.engine.prayer)
     implementation(projects.engine.rules)
+    implementation(libs.play.review.ktx)
 }

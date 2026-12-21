@@ -46,7 +46,8 @@ import com.devzakaria.disturbme.core.model.DigitPreference
 import com.devzakaria.disturbme.core.model.ThemePreference
 import com.devzakaria.disturbme.core.ui.SectionHeader
 
-private const val FEEDBACK_URL = "https://github.com/zakariabinsaifullah/disturb-me/issues"
+/** The support address on the Play listing and in the privacy policy (P11.8, P11.1). */
+private const val SUPPORT_EMAIL = "zbinsaifullah@gmail.com"
 
 @Composable
 internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = hiltViewModel()) {
@@ -68,7 +69,7 @@ internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = 
             onTheme = viewModel::setTheme,
             on24Hour = viewModel::set24Hour,
             onBattery = { context.open(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
-            onFeedback = { context.open(Intent(Intent.ACTION_VIEW, Uri.parse(FEEDBACK_URL))) },
+            onFeedback = { context.open(feedbackEmail(version)) },
         ),
         links = links,
     )
@@ -268,3 +269,21 @@ private val ThemePreference.labelRes: Int
     }
 
 private val ROW_INSET = 20.dp
+
+/**
+ * An email to support with the app version and phone filled in (the details a bug report needs). The user
+ * sees and sends it themselves; nothing is sent automatically.
+ */
+private fun feedbackEmail(version: String): Intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+    putExtra(Intent.EXTRA_EMAIL, arrayOf(SUPPORT_EMAIL))
+    putExtra(Intent.EXTRA_SUBJECT, "Disturb Me $version feedback")
+    putExtra(
+        Intent.EXTRA_TEXT,
+        buildString {
+            append(System.lineSeparator().repeat(2))
+            append("---").append(System.lineSeparator())
+            append("App $version · Android ${android.os.Build.VERSION.RELEASE} · ")
+            append("${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
+        },
+    )
+}

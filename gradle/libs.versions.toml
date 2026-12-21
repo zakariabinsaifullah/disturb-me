@@ -1,6 +1,7 @@
 # Latest stable versions as of Dec 2026. Update one group at a time and run the full check after each bump:
 #   ./gradlew check
 [versions]
+playReview = "2.0.2"
 agp = "9.5.3"
 # Kotlin 2.5 exists, but Hilt 2.61 reads Kotlin metadata only up to 2.4.
 kotlin = "2.4.21"
@@ -47,6 +48,7 @@ androidxTestRunner = "1.7.0"
 espresso = "3.7.0"
 
 [libraries]
+play-review-ktx = { group = "com.google.android.play", name = "review-ktx", version.ref = "playReview" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }

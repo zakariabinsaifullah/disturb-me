@@ -19,6 +19,7 @@ import com.devzakaria.disturbme.core.model.DisturbType
 import com.devzakaria.disturbme.core.model.EditGate
 import com.devzakaria.disturbme.core.model.PermissionRequirements
 import com.devzakaria.disturbme.core.model.PrayerStatus
+import com.devzakaria.disturbme.core.model.PrayerStreaks
 import com.devzakaria.disturbme.core.model.Strictness
 import com.devzakaria.disturbme.core.model.StrictnessPolicy
 import com.devzakaria.disturbme.core.model.Trigger
@@ -80,6 +81,8 @@ data class HomeUiState(
     val pausedUntil: Instant? = null,
     /** The strictness pause before "Pause all" (P8.5); null when not asking. */
     val pauseGuard: PauseGuard? = null,
+    /** Days in a row with all five prayers on time (for the one-time review prompt). */
+    val onTimeStreak: Int = 0,
 )
 
 /** "Pause all" follows the strictest rule that is on right now: Easy pauses at once, Normal waits 60 s. */
@@ -127,6 +130,10 @@ class HomeViewModel @Inject constructor(
         }
     }.distinctUntilChanged()
 
+    private val streak = dates.flatMapLatest { date ->
+        prayerLog.observeCheckIns(date.minusDays(STREAK_WINDOW_DAYS), date).map { PrayerStreaks.onTime(it, date) }
+    }
+
     private val granted = MutableStateFlow(checker.granted())
     private val today get() = clock.zonedNow().toLocalDate()
 
@@ -153,8 +160,8 @@ class HomeViewModel @Inject constructor(
         prayerTimes.observeDay(),
         dates.flatMapLatest { date -> prayerLog.observeCheckIns(date, date) },
         schedule.observeNext(clock.now()),
-        combine(settings.settings, usageRows, pauseGuard) { s, u, g -> Triple(s, u, g) },
-    ) { (allRules, missing), day, checkIns, next, (s, usage, guard) ->
+        combine(settings.settings, usageRows, pauseGuard, streak) { s, u, g, k -> Extras(s, u, g, k) },
+    ) { (allRules, missing), day, checkIns, next, (s, usage, guard, streakDays) ->
         val nextRule = next?.let { n -> allRules.firstOrNull { it.id == n.disturb.ruleId } }
         HomeUiState(
             loading = false,
@@ -184,6 +191,7 @@ class HomeViewModel @Inject constructor(
             hasRules = allRules.isNotEmpty(),
             pausedUntil = s.pauseAllUntil?.takeIf { it.isAfter(clock.now()) },
             pauseGuard = guard,
+            onTimeStreak = streakDays,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), HomeUiState())
 
@@ -256,6 +264,14 @@ class HomeViewModel @Inject constructor(
         const val ICON_PX = 96
         const val TICK_MS = 1_000L
         const val MINUTE_MS = 60_000L
+        const val STREAK_WINDOW_DAYS = 30L
         const val MILLIS_PER_SECOND = 1_000L
     }
 }
+
+private data class Extras(
+    val settings: com.devzakaria.disturbme.core.model.UserSettings,
+    val usage: List<AppUsageRow>,
+    val guard: PauseGuard?,
+    val streak: Int,
+)

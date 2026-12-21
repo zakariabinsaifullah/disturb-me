@@ -230,4 +230,4 @@ Decided on 19 Dec 2026:
 - **MVP app presets:** Facebook, Facebook Lite, Messenger, YouTube, TikTok, Instagram and similar apps.
 - **Parent mode:** not planned for now.
 
-Still open: whether to show ads or keep the app fully ad-free, since a free app needs a way to cover costs (donations are one option).
+Decided (21 Dec 2026, P11.13): v1.0 is fully ad-free, with no internet access, so nothing leaves the phone. Ads may be considered in a later version; that would need internet access and a new privacy policy and Data safety form before release.

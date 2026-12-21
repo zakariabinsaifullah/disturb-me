@@ -34,10 +34,10 @@
     <string name="settings_privacy_body">What Disturb Me keeps, and where</string>
     <string name="settings_licences">Open-source licences</string>
     <string name="settings_feedback">Send feedback</string>
-    <string name="settings_feedback_body">Report a problem or suggest an idea on GitHub</string>
+    <string name="settings_feedback_body">Email us about a problem or an idea</string>
 
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_body">Everything Disturb Me knows stays on this phone.\n\n• Your rules, prayer check-ins, app usage times and Emergency notes are stored only in the app’s private storage.\n\n• Disturb Me does not ask for internet access, so it cannot send anything anywhere. There are no ads, no accounts and no analytics.\n\n• Usage access is used only to see which app is in front, to count time on the apps you limited.\n\n• If you allow location, your approximate position (to within a few kilometres) is read once and saved on this phone to calculate prayer times. It never leaves the phone.\n\n• Uninstalling the app deletes everything.</string>
+    <string name="privacy_body">Everything Disturb Me knows stays on this phone.\n\n• Your rules, prayer check-ins, time spent in the apps you limit (kept 30 days; other apps are never stored) and Emergency reasons are stored only in the app’s private storage, and are left out of phone backups.\n\n• Disturb Me does not ask for internet access, so it cannot send anything anywhere. There are no ads, no accounts and no analytics.\n\n• Usage access is used only to see which app is in front, to count time on the apps you limited.\n\n• If you allow location, your approximate position (to within a few kilometres) is read once and saved on this phone to calculate prayer times. It never leaves the phone.\n\n• Uninstalling the app deletes everything.</string>
     <string name="licences_title">Open-source licences</string>
     <string name="licences_intro">Disturb Me is built with these open-source works. Thank you to their authors.</string>
     <!-- Reliability check (P9.5) and brand guides (P9.3) -->

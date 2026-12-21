@@ -139,7 +139,10 @@ class MonitorService : Service() {
 
     private suspend fun handle(event: LimitEvent, limitRules: List<Rule>, pauses: PauseState) {
         when (event) {
-            is LimitEvent.SessionEnded -> usage.recordSession(UsageSession(event.packageName, event.start, event.end))
+            // Data minimisation (privacy policy): only the apps the user chose to limit are ever stored.
+            is LimitEvent.SessionEnded -> if (limitRules.watches(event.packageName)) {
+                usage.recordSession(UsageSession(event.packageName, event.start, event.end))
+            }
 
             is LimitEvent.Warning -> limitRules.firstOrNull {
                 it.id == event.ruleId
@@ -209,3 +212,6 @@ object MonitorStatus {
     @Volatile
     var running: Boolean = false
 }
+
+private fun List<Rule>.watches(packageName: String): Boolean =
+    any { (it.trigger as? Trigger.AppLimit)?.packages?.contains(packageName) == true }
