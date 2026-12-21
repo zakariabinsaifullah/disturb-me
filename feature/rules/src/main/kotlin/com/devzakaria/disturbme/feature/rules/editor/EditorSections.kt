@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -169,7 +170,6 @@ private fun AppsField(state: EditorUiState, onPickApps: () -> Unit) {
     Labeled(R.string.editor_apps) {
         Chips {
             d.packages.forEach { pkg ->
-                val app = (state.popular + state.apps).firstOrNull { it.packageName == pkg }
                 Row(
                     Modifier
                         .clip(MaterialTheme.shapes.small)
@@ -177,12 +177,20 @@ private fun AppsField(state: EditorUiState, onPickApps: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    app?.icon?.let { Image(it, contentDescription = null, modifier = Modifier.size(24.dp)) }
+                    AppIcon(pkg, 24.dp)
                     Text(state.label(pkg), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
-        DmButton(stringResource(R.string.editor_choose_apps), onPickApps, style = DmButtonStyle.Tonal)
+        DmButton(
+            if (d.packages.isEmpty()) {
+                stringResource(R.string.editor_choose_apps)
+            } else {
+                pluralStringResource(R.plurals.editor_apps_chosen, d.packages.size, d.packages.size)
+            },
+            onPickApps,
+            style = DmButtonStyle.Tonal,
+        )
     }
 }
 

@@ -43,6 +43,7 @@ import com.devzakaria.disturbme.core.model.City
 import com.devzakaria.disturbme.core.model.Goal
 import com.devzakaria.disturbme.core.model.Madhab
 import com.devzakaria.disturbme.core.ui.LanguageController
+import com.devzakaria.disturbme.core.ui.R as UiR
 import com.devzakaria.disturbme.feature.onboarding.permission.rememberPermissionRequester
 import com.devzakaria.disturbme.feature.onboarding.steps.FirstRulesStep
 import com.devzakaria.disturbme.feature.onboarding.steps.GoalsStep
@@ -68,9 +69,9 @@ internal fun OnboardingRoute(onFinished: () -> Unit, viewModel: OnboardingViewMo
         viewModel.useMyLocation()
     }
     val names = StarterRuleNames(
-        prayer = stringResource(R.string.starter_prayer_name),
-        lessSocial = stringResource(R.string.starter_social_name),
-        focus = stringResource(R.string.starter_focus_name),
+        prayer = stringResource(UiR.string.starter_prayer_name),
+        lessSocial = stringResource(UiR.string.starter_social_name),
+        focus = stringResource(UiR.string.starter_focus_name),
     )
     OnboardingScreen(
         state = state,

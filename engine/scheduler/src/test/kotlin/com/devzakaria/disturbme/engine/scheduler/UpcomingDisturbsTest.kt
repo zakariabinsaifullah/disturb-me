@@ -59,6 +59,21 @@ class UpcomingDisturbsTest {
     }
 
     @Test
+    fun scheduleKeepsItsClockTimeOnADaylightSavingDay() {
+        // London springs forward on 29 March 2026: 01:00 becomes 02:00.
+        val london = ZoneId.of("Europe/London")
+        val morning = SampleRules.study().copy(
+            trigger = com.devzakaria.disturbme.core.model.Trigger.Schedule(
+                com.devzakaria.disturbme.core.model.ActiveHours(8 * 60, 8 * 60 + 30),
+            ),
+            activeDays = com.devzakaria.disturbme.core.model.ActiveDays.EVERY_DAY,
+        )
+        val before = LocalDateTime.parse("2026-03-28T20:00").atZone(london)
+        val plan = upcoming.plan(listOf(morning), before, timesFor)
+        assertThat(plan.map { it.at.atZone(london).toLocalDateTime().toString() }).contains("2026-03-29T08:00")
+    }
+
+    @Test
     fun disabledRulesAndAppLimitsPlanNothing() {
         val off = SampleRules.prayer().copy(enabled = false)
         assertThat(upcoming.plan(listOf(off, SampleRules.facebook()), now, timesFor)).isEmpty()

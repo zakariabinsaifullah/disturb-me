@@ -73,4 +73,20 @@ class CoverTimingTest {
         assertThat(CoverTiming.isPaused(s, 1_999_999)).isTrue()
         assertThat(CoverTiming.isPaused(s, 2_000_000)).isFalse()
     }
+
+    @Test
+    fun aPauseFromBeforeARebootIsOver() {
+        // Paused until elapsed 5,300,000 on the old boot; after a reboot the clock reads 40,000.
+        val s = session().copy(pausedUntilElapsed = 5_300_000)
+        assertThat(CoverTiming.isPaused(s, 40_000)).isFalse()
+        assertThat(CoverTiming.isPaused(s, 5_000_000)).isTrue()
+    }
+
+    @Test
+    fun oldUnansweredCheckInIsDropped() {
+        val s = session().copy(awaitingCheckIn = true)
+        assertThat(CoverTiming.checkInExpired(s, start.plusSeconds(30 * 60))).isFalse()
+        assertThat(CoverTiming.checkInExpired(s, start.plusSeconds(24 * 60 * 60))).isTrue()
+        assertThat(CoverTiming.checkInExpired(session(), start.plusSeconds(24 * 60 * 60))).isFalse()
+    }
 }

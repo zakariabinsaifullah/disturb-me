@@ -7,8 +7,13 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import com.devzakaria.disturbme.HiltTestActivity
 import com.devzakaria.disturbme.core.designsystem.theme.DisturbMeTheme
+import com.devzakaria.disturbme.ui.debug.CatalogRoute
+import com.devzakaria.disturbme.ui.debug.DebugMenuRoute
+import com.google.common.truth.Truth.assertThat
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -77,6 +82,30 @@ class DisturbMeAppTest {
     fun debugMenuHiddenInRelease() {
         launch(showDebugMenu = false)
         compose.onNodeWithContentDescription("Developer menu").assertDoesNotExist()
+    }
+
+    /** Not just hidden: in release the developer screens (with "clear all data") aren't in navigation at all. */
+    @Test
+    fun debugScreensAreNotRoutableInRelease() {
+        lateinit var nav: NavHostController
+        compose.setContent {
+            nav = rememberNavController()
+            DisturbMeTheme { DisturbMeApp(showDebugMenu = false, navController = nav) }
+        }
+        compose.waitForIdle()
+        assertThat(nav.graph.findNode<DebugMenuRoute>()).isNull()
+        assertThat(nav.graph.findNode<CatalogRoute>()).isNull()
+    }
+
+    @Test
+    fun debugScreensAreRoutableInDebug() {
+        lateinit var nav: NavHostController
+        compose.setContent {
+            nav = rememberNavController()
+            DisturbMeTheme { DisturbMeApp(showDebugMenu = true, navController = nav) }
+        }
+        compose.waitForIdle()
+        assertThat(nav.graph.findNode<DebugMenuRoute>()).isNotNull()
     }
 
     @Test

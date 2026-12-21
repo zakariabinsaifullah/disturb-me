@@ -19,6 +19,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -34,9 +35,12 @@ class ScheduleKeeper @Inject constructor(
     @OptIn(FlowPreview::class)
     fun start(context: Context, scope: CoroutineScope) {
         // A force-stop (Settings → Force stop) deletes every alarm but not our record of them, and the app only
-        // runs again when the user opens it. So the first sync after each start rebuilds everything.
-        scope.launch { sync.resync(alarmsWereCleared = true) }
+        // runs again when the user opens it. Every process start (an alarm, a button, the watchdog) passes here,
+        // so check what Android really holds and rebuild only if something is missing.
+        scope.launch { sync.heal() }
+        // Only real changes: the first value is the current state, which heal() above already handled.
         combine(rules.observeRules(), settings.settings.map { it.prayer }.distinctUntilChanged()) { _, _ -> }
+            .drop(1)
             .debounce(DEBOUNCE_MS)
             .onEach { sync.resync() }
             .launchIn(scope)

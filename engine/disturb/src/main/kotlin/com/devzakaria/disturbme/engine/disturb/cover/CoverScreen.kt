@@ -27,8 +27,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Sms
-import androidx.compose.material.icons.rounded.Sos
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -66,6 +66,7 @@ import com.devzakaria.disturbme.core.ui.currentDigitStyle
 import com.devzakaria.disturbme.core.ui.isBangla
 import com.devzakaria.disturbme.core.ui.labelRes
 import com.devzakaria.disturbme.core.ui.skyPhase
+import com.devzakaria.disturbme.core.ui.verseReference
 import com.devzakaria.disturbme.engine.disturb.R
 
 /** What the Cover screen can ask the app to do. */
@@ -249,7 +250,7 @@ private fun MessagePanel(text: CoverText, colors: CoverColors) {
                         color = colors.content,
                     )
                     Text(
-                        verseReference(text, bangla, currentDigitStyle()),
+                        verseReference(text.verse, bangla),
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.muted,
                     )
@@ -284,7 +285,7 @@ private fun BottomActions(state: CoverUiState, colors: CoverColors, actions: Cov
             HoldEmergencyAction(state.emergencyHoldSeconds, colors, actions.onEmergency)
         } else if (state.emergencyEnabled) {
             RoundAction(
-                Icons.Rounded.Sos,
+                Icons.Rounded.LockOpen,
                 stringResource(R.string.cover_emergency),
                 colors,
                 actions.onEmergency,

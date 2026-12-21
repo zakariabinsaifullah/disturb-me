@@ -59,12 +59,15 @@
 
     <string name="onb_rules_title">আপনার প্রথম রুল</string>
     <string name="onb_rules_subtitle">আপনার লক্ষ্য অনুযায়ী তৈরি। যেকোনো সময় বদলাতে পারবেন।</string>
-    <string name="starter_prayer_name">৫ ওয়াক্ত নামাজ</string>
     <string name="starter_prayer_desc">১০ মিনিট আগে নোটিফিকেশন, তারপর ১০ মিনিটের কভার স্ক্রিন আর \"নামাজ পড়েছেন?\"</string>
-    <string name="starter_social_name">সোশ্যাল মিডিয়া লিমিট</string>
     <string name="starter_social_desc">একটানা ৩০ মিনিট, দিনে ১ ঘণ্টা: ফেসবুক, ইউটিউব, টিকটক সব মিলিয়ে</string>
-    <string name="starter_focus_name">পড়ার সময়</string>
     <string name="starter_focus_desc">রাত ৮টা থেকে ১০টা, শনি থেকে বৃহস্পতি: সোশ্যাল ও ভিডিও অ্যাপ ঢাকা থাকবে</string>
 
     <string name="perm_hub_title">অনুমতি</string>
+    <string name="disclosure_usage_title">ইউসেজ অ্যাক্সেস দেবেন?</string>
+    <string name="disclosure_usage_body">Disturb Me দেখবে আপনার স্ক্রিনে কোন অ্যাপ খোলা আর কতক্ষণ।\n\nএটা শুধু আপনার বেছে নেওয়া লিমিট দেওয়া অ্যাপের সময় গুনতে আর লিমিট শেষ হলে কভার স্ক্রিন দেখাতে ব্যবহার হয়।\n\nএই তথ্য আপনার ফোনেই থাকে। কখনো কারও সাথে শেয়ার হয় না, কোথাও পাঠানো হয় না: Disturb Me-র ইন্টারনেট অ্যাক্সেসই নেই।\n\nপরের স্ক্রিনে Disturb Me খুঁজে চালু করুন।</string>
+    <string name="disclosure_overlay_title">Disturb Me-কে অন্য অ্যাপের উপরে দেখাতে দেবেন?</string>
+    <string name="disclosure_overlay_body">নামাজের সময়, ফোকাস টাইমে বা অ্যাপ লিমিট শেষ হলে Disturb Me অন্য অ্যাপের উপরে কভার স্ক্রিন দেখাবে, যাতে আপনি একটু থামেন।\n\nকল আর মেসেজ সবসময় খোলা থাকে। এক ঘণ্টার বেশি লম্বা কভারে সবসময় ইমার্জেন্সি বাটন থাকে।\n\nঅন্য অ্যাপে কী দেখাচ্ছে Disturb Me তা পড়ে না বা রেকর্ড করে না।\n\nপরের স্ক্রিনে “অন্য অ্যাপের উপরে দেখানোর অনুমতি” চালু করুন।</string>
+    <string name="disclosure_continue">এগিয়ে যান</string>
+    <string name="disclosure_not_now">এখন না</string>
 </resources>

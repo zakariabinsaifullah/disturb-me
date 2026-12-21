@@ -4,6 +4,7 @@ import com.devzakaria.disturbme.core.data.repository.RuleRepository
 import com.devzakaria.disturbme.core.data.repository.ScheduleRepository
 import com.devzakaria.disturbme.core.data.repository.ScheduledAlarm
 import com.devzakaria.disturbme.core.data.repository.SettingsRepository
+import com.devzakaria.disturbme.core.model.DisturbType
 import com.devzakaria.disturbme.core.model.PrayerLocation
 import com.devzakaria.disturbme.core.model.PrayerSettings
 import com.devzakaria.disturbme.core.model.UserSettings
@@ -11,7 +12,9 @@ import com.devzakaria.disturbme.core.testing.FakeClock
 import com.devzakaria.disturbme.core.testing.SampleRules
 import com.devzakaria.disturbme.engine.prayer.PrayerTimesCalculator
 import com.devzakaria.disturbme.engine.rules.DisturbPlanner
+import com.devzakaria.disturbme.engine.rules.PlannedDisturb
 import com.devzakaria.disturbme.engine.rules.RuleEngine
+import com.devzakaria.disturbme.engine.rules.SNOOZE_LEVEL
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.every
@@ -83,6 +86,35 @@ class ScheduleSyncTest {
         val result = sync.resync(alarmsWereCleared = true)
         assertThat(result.added).isEqualTo(before.size)
         assertThat(androidAlarms).isEqualTo(before)
+    }
+
+    @Test
+    fun escalationSurvivesARebuildAndCanStillBeCancelled() = runTest {
+        sync.resync()
+        val key = "2026-12-20/ASR"
+        val escalation =
+            PlannedDisturb(1, DisturbType.COVER_SCREEN, clock.now().plusSeconds(300), key, escalationLevel = 1)
+        sync.schedule(listOf(escalation))
+        val code = escalation.requestCode()
+        androidAlarms.clear() // reboot, or a process start that rebuilds
+
+        sync.resync(alarmsWereCleared = true)
+        assertThat(record.keys).contains(code)
+        assertThat(androidAlarms).contains(code)
+
+        // The user taps "Okay": the escalation is found and cancelled.
+        sync.cancelEscalation(1, key)
+        assertThat(record.keys).doesNotContain(code)
+        assertThat(androidAlarms).doesNotContain(code)
+    }
+
+    @Test
+    fun followUpsThatWereDueDuringTheRebootAreDropped() = runTest {
+        val late =
+            PlannedDisturb(1, DisturbType.NOTIFICATION, clock.now().minusSeconds(60), "2026-12-20/ASR", SNOOZE_LEVEL)
+        sync.schedule(listOf(late))
+        sync.resync(alarmsWereCleared = true)
+        assertThat(record.keys).doesNotContain(late.requestCode())
     }
 
     @Test

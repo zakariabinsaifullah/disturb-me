@@ -26,6 +26,8 @@ data class Verse(
     val surahNameEnglish: String,
     val surahNameBangla: String,
     val reviewed: Boolean = false,
+    /** Only part of the ayah is quoted; the reference says so ("13:28 (part)"). */
+    val partial: Boolean = false,
 )
 
 object BuiltInContent {
@@ -125,6 +127,7 @@ object BuiltInContent {
             bangla = "জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্ত হয়।",
             surah = 13,
             ayah = "28",
+            partial = true,
             surahNameEnglish = "Ar-Ra'd",
             surahNameBangla = "আর-রাদ",
         ),

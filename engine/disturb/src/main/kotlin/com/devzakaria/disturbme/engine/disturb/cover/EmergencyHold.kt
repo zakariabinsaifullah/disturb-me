@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Sos
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -136,7 +136,7 @@ private fun HoldRing(progress: Float, colors: CoverColors) {
             )
         }
         Box(Modifier.size(56.dp).clip(CircleShape).background(danger), contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.Sos, contentDescription = null, tint = Color.White)
+            Icon(Icons.Rounded.LockOpen, contentDescription = null, tint = Color.White)
         }
     }
 }

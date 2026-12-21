@@ -1,6 +1,12 @@
 package com.devzakaria.disturbme.ui
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Settings
@@ -10,9 +16,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -24,6 +34,7 @@ import androidx.navigation.toRoute
 import com.devzakaria.disturbme.R
 import com.devzakaria.disturbme.core.designsystem.component.DmBottomBar
 import com.devzakaria.disturbme.core.designsystem.component.DmBottomBarItem
+import com.devzakaria.disturbme.core.designsystem.component.DmBrandTopBar
 import com.devzakaria.disturbme.core.designsystem.component.DmTopBar
 import com.devzakaria.disturbme.feature.onboarding.OnboardingRoute
 import com.devzakaria.disturbme.feature.onboarding.PermissionsRoute
@@ -49,6 +60,7 @@ fun DisturbMeApp(
     navController: NavHostController = rememberNavController(),
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val destination = backStackEntry?.destination
     val currentTab = TopLevelDestination.entries.firstOrNull { destination.isOn(it) }
     // Onboarding draws its own header and has no tabs.
@@ -74,7 +86,9 @@ fun DisturbMeApp(
                     ),
                     isTopLevel = currentTab != null,
                     showDebugMenu = showDebugMenu,
-                    onBack = { navController.navigateUp() },
+                    // Through the back dispatcher, so screens with a BackHandler (the rule editor's "Discard
+                    // changes?") see the top-bar arrow too.
+                    onBack = { backDispatcher?.onBackPressed() ?: navController.navigateUp() },
                     onOpenDebugMenu = { navController.navigate(DebugMenuRoute) },
                     onOpenSettings = { navController.navigate(SettingsRoute) },
                 )
@@ -93,6 +107,7 @@ fun DisturbMeApp(
             navController = navController,
             startWithOnboarding = startWithOnboarding,
             modifier = if (inOnboarding) Modifier else Modifier.padding(padding),
+            showDebugMenu = showDebugMenu,
         )
     }
 }
@@ -106,29 +121,46 @@ private fun DisturbMeTopBar(
     onOpenDebugMenu: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    DmTopBar(
-        title = title,
-        onBack = if (isTopLevel) null else onBack,
+    if (!isTopLevel) {
+        DmTopBar(title = title, onBack = onBack)
+        return
+    }
+    // The main tabs show the brand: logo and name on the left, settings (and the debug menu) on the right.
+    DmBrandTopBar(
+        name = stringResource(R.string.app_name),
+        logo = { AppLogo() },
         actions = {
-            if (isTopLevel) {
-                if (showDebugMenu) {
-                    IconButton(onClick = onOpenDebugMenu) {
-                        Icon(
-                            imageVector = Icons.Rounded.BugReport,
-                            contentDescription = stringResource(R.string.debug_menu_title),
-                        )
-                    }
-                }
-                IconButton(onClick = onOpenSettings) {
+            if (showDebugMenu) {
+                IconButton(onClick = onOpenDebugMenu) {
                     Icon(
-                        imageVector = Icons.Rounded.Settings,
-                        contentDescription = stringResource(R.string.action_settings),
+                        imageVector = Icons.Rounded.BugReport,
+                        contentDescription = stringResource(R.string.debug_menu_title),
                     )
                 }
+            }
+            IconButton(onClick = onOpenSettings) {
+                Icon(
+                    imageVector = Icons.Rounded.Settings,
+                    contentDescription = stringResource(R.string.action_settings),
+                )
             }
         },
     )
 }
+
+/**
+ * The launcher icon as a small badge. The icon's art lives in the central 66 of its 108 units (the adaptive
+ * safe zone), so it is drawn larger than the badge and clipped, the way a launcher shows it.
+ */
+@Composable
+private fun AppLogo() {
+    Box(Modifier.size(32.dp).clip(RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+        Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(LOGO_ART))
+        Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(LOGO_ART))
+    }
+}
+
+private val LOGO_ART = 50.dp
 
 @Composable
 private fun DisturbMeBottomBar(currentTab: TopLevelDestination, onTabSelected: (TopLevelDestination) -> Unit) {

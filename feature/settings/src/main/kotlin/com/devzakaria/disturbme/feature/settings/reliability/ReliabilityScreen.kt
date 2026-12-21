@@ -3,11 +3,15 @@ package com.devzakaria.disturbme.feature.settings.reliability
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +33,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.devzakaria.disturbme.core.common.device.AutostartSettings
 import com.devzakaria.disturbme.core.common.device.DeviceBrand
@@ -44,9 +49,18 @@ import com.devzakaria.disturbme.engine.scheduler.TestOutcome
 import com.devzakaria.disturbme.feature.settings.R
 
 @Composable
-internal fun ReliabilityRoute(onFixPermissions: () -> Unit, viewModel: ReliabilityViewModel = hiltViewModel()) {
+internal fun ReliabilityRoute(
+    onFixPermissions: () -> Unit,
+    onSetLocation: () -> Unit,
+    viewModel: ReliabilityViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    // Back from a system settings screen: read permissions and alarms again.
+    LifecycleResumeEffect(Unit) {
+        viewModel.refresh()
+        onPauseOrDispose { }
+    }
     val autostart = remember(state.brand) { AutostartSettings.intent(context, state.brand) }
     ReliabilityScreen(
         state = state,
@@ -56,6 +70,9 @@ internal fun ReliabilityRoute(onFixPermissions: () -> Unit, viewModel: Reliabili
             onTest = viewModel::startTest,
             onAutostart = autostart?.let { { context.open(it) } },
             onAppSettings = { context.open(AutostartSettings.appDetails(context)) },
+            onSetLocation = onSetLocation,
+            onAllowExact = { context.open(exactAlarmSettings(context)) },
+            onAllowFullScreen = { context.open(fullScreenSettings(context)) },
         ),
     )
 }
@@ -67,6 +84,9 @@ data class ReliabilityActions(
     /** Null when this phone has no maker autostart screen we know. */
     val onAutostart: (() -> Unit)? = null,
     val onAppSettings: () -> Unit = {},
+    val onSetLocation: () -> Unit = {},
+    val onAllowExact: () -> Unit = {},
+    val onAllowFullScreen: () -> Unit = {},
 )
 
 @Composable
@@ -101,18 +121,7 @@ private fun StatusCard(state: ReliabilityUiState, actions: ReliabilityActions) {
                 },
                 action = if (permsOk) null else stringResource(R.string.rel_fix) to actions.onFixPermissions,
             )
-            StatusLine(
-                ok = state.alarmsMissing == 0 && state.canBeExact,
-                text = buildList {
-                    add(pluralStringResource(R.plurals.rel_alarms, state.alarmsSet, state.alarmsSet))
-                    if (state.alarmsMissing > 0) {
-                        val n = state.alarmsMissing
-                        add(pluralStringResource(R.plurals.rel_alarms_missing, n, n))
-                    }
-                    if (!state.canBeExact) add(stringResource(R.string.rel_alarms_inexact))
-                }.joinToString(". "),
-                action = stringResource(R.string.rel_check_now) to actions.onCheckNow,
-            )
+            AlarmStatus(state, actions)
             state.healed?.let {
                 Text(
                     if (it == 0) {
@@ -132,6 +141,13 @@ private fun StatusCard(state: ReliabilityUiState, actions: ReliabilityActions) {
                     ),
                 )
             }
+            if (!state.fullScreenAllowed) {
+                StatusLine(
+                    ok = false,
+                    text = stringResource(R.string.rel_full_screen_off),
+                    action = stringResource(R.string.rel_allow) to actions.onAllowFullScreen,
+                )
+            }
             val last = state.record.lastWatchdogAt
             StatusLine(
                 ok = last != null,
@@ -140,6 +156,37 @@ private fun StatusCard(state: ReliabilityUiState, actions: ReliabilityActions) {
                     ?: stringResource(R.string.rel_watchdog_never),
             )
         }
+    }
+}
+
+/** How many reminders are set, and the one thing to fix if they can't be (no place, no exact alarms, lost). */
+@Composable
+private fun AlarmStatus(state: ReliabilityUiState, actions: ReliabilityActions) {
+    when {
+        state.needsLocation -> StatusLine(
+            ok = false,
+            text = stringResource(R.string.rel_needs_location),
+            action = stringResource(R.string.rel_set_place) to actions.onSetLocation,
+        )
+
+        !state.canBeExact -> StatusLine(
+            ok = false,
+            text = pluralStringResource(R.plurals.rel_alarms, state.alarmsSet, state.alarmsSet) + ". " +
+                stringResource(R.string.rel_alarms_inexact),
+            action = stringResource(R.string.rel_allow_exact) to actions.onAllowExact,
+        )
+
+        else -> StatusLine(
+            ok = state.alarmsMissing == 0,
+            text = buildList {
+                add(pluralStringResource(R.plurals.rel_alarms, state.alarmsSet, state.alarmsSet))
+                if (state.alarmsMissing > 0) {
+                    val n = state.alarmsMissing
+                    add(pluralStringResource(R.plurals.rel_alarms_missing, n, n))
+                }
+            }.joinToString(". "),
+            action = stringResource(R.string.rel_check_now) to actions.onCheckNow,
+        )
     }
 }
 
@@ -226,7 +273,10 @@ private fun StatusLine(ok: Boolean, text: String, neutral: Boolean = false, acti
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
         Column(Modifier.weight(1f)) {
             Text(text, style = MaterialTheme.typography.bodyMedium)
-            action?.let { (label, onClick) -> DmButton(label, onClick, style = DmButtonStyle.Text) }
+            // Text buttons have inner padding; pull this one back so its label lines up with the text above.
+            action?.let { (label, onClick) ->
+                DmButton(label, onClick, Modifier.offset(x = (-12).dp), style = DmButtonStyle.Text)
+            }
         }
     }
 }
@@ -268,3 +318,16 @@ private val DeviceBrand.guideRes: Int
     }
 
 private const val MILLIS_PER_SECOND = 1_000L
+
+private fun exactAlarmSettings(context: Context): Intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.fromParts("package", context.packageName, null))
+} else {
+    AutostartSettings.appDetails(context)
+}
+
+private fun fullScreenSettings(context: Context): Intent =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.fromParts("package", context.packageName, null))
+    } else {
+        AutostartSettings.appDetails(context)
+    }

@@ -41,10 +41,11 @@ fun PermissionCard(
     val type = MaterialTheme.typography
     DmCard(
         modifier = modifier,
+        // The ones still to do stand out; done ones go quiet (their green check says enough).
         containerColor = if (granted) {
-            DmTheme.colors.successContainer
-        } else {
             colors.surfaceContainerLowest
+        } else {
+            colors.primaryContainer
         },
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
@@ -52,7 +53,7 @@ fun PermissionCard(
                 Modifier
                     .size(44.dp)
                     .clip(MaterialTheme.shapes.medium)
-                    .background(if (granted) success.copy(alpha = 0.18f) else colors.primaryContainer),
+                    .background(if (granted) success.copy(alpha = 0.18f) else colors.surface),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(icon, contentDescription = null, tint = if (granted) success else colors.primary)

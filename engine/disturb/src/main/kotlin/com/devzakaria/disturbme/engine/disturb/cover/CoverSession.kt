@@ -54,7 +54,20 @@ object CoverTiming {
         return (session.durationMillis - used).coerceAtLeast(0)
     }
 
-    fun isPaused(session: CoverSession, nowElapsed: Long): Boolean = nowElapsed < session.pausedUntilElapsed
+    /**
+     * Paused by Emergency or a call/SMS grace period. No pause lasts longer than [MAX_PAUSE_MS]; one that seems
+     * to is measured against a previous boot's clock (the phone restarted), so it is over.
+     */
+    fun isPaused(session: CoverSession, nowElapsed: Long): Boolean =
+        nowElapsed < session.pausedUntilElapsed && session.pausedUntilElapsed - nowElapsed <= MAX_PAUSE_MS
+
+    /** An unanswered check-in older than this is dropped instead of covering the phone again (e.g. next day). */
+    fun checkInExpired(session: CoverSession, nowWall: Instant): Boolean = session.awaitingCheckIn &&
+        nowWall.isAfter(session.startWall.plusMillis(session.durationMillis + CHECK_IN_KEEP_MS))
+
+    /** The longest Emergency unlock (15 min) plus a little slack. */
+    const val MAX_PAUSE_MS = 20 * 60_000L
+    private const val CHECK_IN_KEEP_MS = 3 * 60 * 60_000L
 
     /**
      * When two covers overlap, keep one: the one that ends later wins, so a short app-limit cover never cuts a

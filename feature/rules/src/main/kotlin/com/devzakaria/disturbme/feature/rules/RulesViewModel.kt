@@ -19,11 +19,13 @@ import com.devzakaria.disturbme.feature.rules.editor.RecentlyDeleted
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
 import javax.inject.Inject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -56,6 +58,7 @@ data class RulesUiState(
 private data class GuardRequest(val ruleId: Long, val action: GuardAction, val startedElapsed: Long)
 
 /** Lists the user's rules and applies Easy/Normal strictness to turning them off and changing them. */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class RulesViewModel @Inject constructor(
     private val rules: RuleRepository,
@@ -71,10 +74,14 @@ class RulesViewModel @Inject constructor(
     private val editingId = MutableStateFlow<Long?>(null)
     private val labels = mutableMapOf<String, String>()
 
-    private val ticker = flow {
-        while (true) {
-            emit(Unit)
-            delay(TICK_MS)
+    /** Every second while a guard countdown is open; otherwise every 30 s (enough for "On now" and "Next"). */
+    private val ticker = guardRequest.flatMapLatest { guard ->
+        val period = if (guard != null) TICK_MS else IDLE_TICK_MS
+        flow {
+            while (true) {
+                emit(Unit)
+                delay(period)
+            }
         }
     }
 
@@ -182,6 +189,7 @@ class RulesViewModel @Inject constructor(
 
     private companion object {
         const val TICK_MS = 1_000L
+        const val IDLE_TICK_MS = 30_000L
         const val STOP_MS = 5_000L
         const val MILLIS_PER_SECOND = 1_000L
     }

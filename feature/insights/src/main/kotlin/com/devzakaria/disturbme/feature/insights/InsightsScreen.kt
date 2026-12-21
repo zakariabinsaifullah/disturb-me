@@ -20,8 +20,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Savings
-import androidx.compose.material.icons.rounded.Sos
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -88,21 +88,34 @@ private fun TopStats(week: WeekStats) {
     val digits = currentDigitStyle()
     // Equal heights that grow with large text (P10.9) instead of a fixed 176 dp that clipped it.
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(DmTheme.spacing.md)) {
+        // Centred like the prayer card beside it, with its title always shown (not only once there's data).
         DmCard(Modifier.weight(1f).fillMaxHeight().heightIn(min = 176.dp)) {
-            Icon(Icons.Rounded.Savings, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Box(Modifier.weight(1f))
-            Text(
-                week.timeSavedMillis?.let { durationText(it) } ?: "—",
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                stringResource(
-                    if (week.hasPreviousWeek) R.string.insights_time_saved else R.string.insights_time_saved_none,
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Column(
+                Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(Icons.Rounded.Savings, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Text(
+                    week.timeSavedMillis?.let { durationText(it) } ?: "—",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    stringResource(R.string.insights_time_saved),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                if (!week.hasPreviousWeek) {
+                    Text(
+                        stringResource(R.string.insights_time_saved_none),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
         }
         DmCard(Modifier.weight(1f).fillMaxHeight().heightIn(min = 176.dp)) {
             Column(
@@ -189,6 +202,8 @@ private fun WeeklyChartCard(state: InsightsUiState) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         ChangeText(week.changeVsLastWeek)
+        // No time yet: say so in a line instead of seven empty bars.
+        if (week.totalMillis == 0L) return@DmCard
         Row(
             Modifier
                 .fillMaxWidth()
@@ -276,7 +291,7 @@ private fun EmergencyCard(week: WeekStats) {
                     .background(DmTheme.colors.dangerContainer),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Sos, contentDescription = null, tint = DmTheme.colors.danger)
+                Icon(Icons.Rounded.LockOpen, contentDescription = null, tint = DmTheme.colors.danger)
             }
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.insights_emergency), style = MaterialTheme.typography.titleMedium)

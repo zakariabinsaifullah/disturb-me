@@ -11,8 +11,6 @@
     <string name="home_usage_value">%1$d min of %2$d min</string>
     <string name="home_pause_all">Pause all for 1 hour</string>
     <string name="home_ayah_title">Ayah of the day</string>
-    <string name="home_ayah_translation">Indeed, prayer has been decreed upon the believers at specified times.</string>
-    <string name="home_ayah_reference">An-Nisa 4:103</string>
     <string name="home_perm_title">Some reminders can\'t work</string>
     <plurals name="home_perm_body">
         <item quantity="one">%d permission your rules need is turned off.</item>
@@ -45,4 +43,5 @@
     <string name="home_empty_title">Set up your first rule</string>
     <string name="home_empty_body">Choose when Disturb Me should step in: prayer times, an app limit, or focus hours.</string>
     <string name="home_create_rule">Create a rule</string>
+    <string name="home_add_limit">Add an app limit</string>
 </resources>

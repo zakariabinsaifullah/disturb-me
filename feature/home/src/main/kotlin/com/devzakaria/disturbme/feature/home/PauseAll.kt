@@ -58,8 +58,11 @@ internal fun PauseAllButton(state: HomeUiState, pause: PauseActions) {
 
 /** P8.8: no rules yet, so the "next disturb" card becomes an invitation to make one. */
 @Composable
-internal fun EmptyRulesCard(onCreateRule: () -> Unit) {
-    DmCard(Modifier.fillMaxWidth(), containerColor = MaterialTheme.colorScheme.primaryContainer) {
+internal fun EmptyRulesCard(onCreateRule: () -> Unit, primary: Boolean = true) {
+    // Secondary to "Choose a place": a plain card, so its tonal button still stands out.
+    val colors = MaterialTheme.colorScheme
+    val container = if (primary) colors.primaryContainer else colors.surfaceContainerLowest
+    DmCard(Modifier.fillMaxWidth(), containerColor = container) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(DmIcons.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Text(stringResource(R.string.home_empty_title), style = MaterialTheme.typography.titleLarge)
@@ -68,7 +71,12 @@ internal fun EmptyRulesCard(onCreateRule: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
-            DmButton(stringResource(R.string.home_create_rule), onCreateRule, leadingIcon = Icons.Rounded.Add)
+            DmButton(
+                stringResource(R.string.home_create_rule),
+                onCreateRule,
+                style = if (primary) DmButtonStyle.Primary else DmButtonStyle.Tonal,
+                leadingIcon = Icons.Rounded.Add,
+            )
         }
     }
 }

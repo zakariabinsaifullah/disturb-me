@@ -209,12 +209,13 @@ private data class Link(
 private fun LinkCard(links: List<Link>) {
     DmCard(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
         links.forEachIndexed { i, link ->
-            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = ROW_INSET))
             Row(
                 Modifier
                     .fillMaxWidth()
                     .clickable(onClick = link.onClick)
-                    .padding(16.dp),
+                    // The same 20 dp inset as every other card, so text lines up down the page.
+                    .padding(horizontal = ROW_INSET, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -265,3 +266,5 @@ private val ThemePreference.labelRes: Int
         ThemePreference.LIGHT -> R.string.settings_theme_light
         ThemePreference.DARK -> R.string.settings_theme_dark
     }
+
+private val ROW_INSET = 20.dp

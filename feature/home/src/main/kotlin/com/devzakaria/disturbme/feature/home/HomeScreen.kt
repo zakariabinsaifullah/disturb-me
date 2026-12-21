@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -15,12 +16,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.PauseCircle
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -28,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -55,11 +59,13 @@ import com.devzakaria.disturbme.core.ui.PrayerStrip
 import com.devzakaria.disturbme.core.ui.PrayerStripItem
 import com.devzakaria.disturbme.core.ui.SectionHeader
 import com.devzakaria.disturbme.core.ui.StrictnessBadge
+import com.devzakaria.disturbme.core.ui.VerseReview
 import com.devzakaria.disturbme.core.ui.currentDigitStyle
 import com.devzakaria.disturbme.core.ui.formatTime
 import com.devzakaria.disturbme.core.ui.isBangla
 import com.devzakaria.disturbme.core.ui.labelRes
 import com.devzakaria.disturbme.core.ui.skyPhase
+import com.devzakaria.disturbme.core.ui.verseReference
 import com.devzakaria.disturbme.engine.prayer.PrayerDay
 import java.time.DayOfWeek
 import java.time.Duration
@@ -67,8 +73,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
-
-private const val AYAH_4_103 = "إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا"
 
 @Composable
 internal fun HomeRoute(
@@ -107,7 +111,10 @@ internal fun HomeScreen(
     modifier: Modifier = Modifier,
     pause: PauseActions = PauseActions(),
 ) {
-    if (state.loading) return
+    if (state.loading) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        return
+    }
     var checkInFor by rememberSaveable { mutableStateOf<Waqt?>(null) }
     LazyColumn(
         modifier = modifier,
@@ -119,18 +126,18 @@ internal fun HomeScreen(
         }
         item { DateHeader(state) }
         item { if (state.day != null) NextPrayerHero(state) else NoLocationCard(onOpenPrayerSettings) }
-        item { if (state.hasRules) NextDisturbCard(state) else EmptyRulesCard(pause.onCreateRule) }
-        if (state.day != null) item { PrayersCard(state, onTap = { checkInFor = it }) }
-        item { UsageCard(state) }
-        if (state.hasRules) item { PauseAllButton(state, pause) }
         item {
-            AyahCard(
-                title = stringResource(R.string.home_ayah_title),
-                arabic = AYAH_4_103,
-                translation = stringResource(R.string.home_ayah_translation),
-                reference = stringResource(R.string.home_ayah_reference),
-            )
+            if (state.hasRules) {
+                NextDisturbCard(state)
+            } else {
+                // With no place set yet, "Choose a place" above stays the main step; this one is secondary.
+                EmptyRulesCard(pause.onCreateRule, primary = state.day != null)
+            }
         }
+        if (state.day != null) item { PrayersCard(state, onTap = { checkInFor = it }) }
+        item { UsageCard(state, pause.onCreateRule) }
+        if (state.hasRules) item { PauseAllButton(state, pause) }
+        item { DailyAyah() }
     }
     checkInFor?.let { waqt ->
         CheckInSheet(
@@ -182,7 +189,7 @@ private fun NextPrayerHero(state: HomeUiState) {
     TimeOfDaySky(
         (day.moment.current ?: next).skyPhase,
         Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = MaterialTheme.shapes.large,
     ) {
         Row(Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -307,7 +314,11 @@ private fun PrayersCard(state: HomeUiState, onTap: (Waqt) -> Unit) {
         DmCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(8.dp)) {
             PrayerStrip(
                 items = Waqt.entries.map { waqt ->
-                    PrayerStripItem(waqt, shortTime(day, waqt, state), state.statuses[waqt] ?: PrayerStatus.UPCOMING)
+                    PrayerStripItem(
+                        waqt,
+                        formatTime(day.today[waqt], state.use24Hour, state.digits),
+                        state.statuses[waqt] ?: PrayerStatus.UPCOMING,
+                    )
                 },
                 onItemClick = onTap,
             )
@@ -315,15 +326,8 @@ private fun PrayersCard(state: HomeUiState, onTap: (Waqt) -> Unit) {
     }
 }
 
-/** The strip is narrow: show "4:21" without AM/PM or day-part words. */
 @Composable
-private fun shortTime(day: PrayerDay, waqt: Waqt, state: HomeUiState): String {
-    val t = day.today[waqt].atZone(ZoneId.systemDefault()).toLocalTime()
-    return formatClock(t.hour, t.minute, state.use24Hour, currentDigitStyle(state.digits))
-}
-
-@Composable
-private fun UsageCard(state: HomeUiState) {
+private fun UsageCard(state: HomeUiState, onAddLimit: () -> Unit) {
     Column {
         SectionHeader(title = stringResource(R.string.home_usage_title))
         DmCard(Modifier.fillMaxWidth()) {
@@ -332,6 +336,12 @@ private fun UsageCard(state: HomeUiState) {
                     stringResource(R.string.home_usage_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                DmButton(
+                    stringResource(R.string.home_add_limit),
+                    onAddLimit,
+                    Modifier.padding(top = 12.dp),
+                    style = DmButtonStyle.Tonal,
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -361,3 +371,19 @@ private fun AppIcon(row: AppUsageRow) {
 }
 
 private const val MILLIS_PER_MINUTE = 60_000L
+
+/** P8.6 / P10.3: an ayah on Home, only once a qualified reviewer approved it (debug builds show drafts). */
+@Composable
+private fun DailyAyah() {
+    val context = LocalContext.current
+    val verse = remember { VerseReview.visibleVerses(context).firstOrNull { it.id == HOME_VERSE_ID } } ?: return
+    AyahCard(
+        title = stringResource(R.string.home_ayah_title),
+        arabic = verse.arabic,
+        translation = if (isBangla()) verse.bangla else verse.english,
+        reference = verseReference(verse),
+    )
+}
+
+/** An-Nisa 4:103, "prayer at specified times". */
+private const val HOME_VERSE_ID = "4_103"

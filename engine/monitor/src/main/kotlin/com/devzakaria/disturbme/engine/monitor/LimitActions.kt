@@ -22,7 +22,6 @@ class LimitActions @Inject constructor(
     private val dispatcher: DisturbDispatcher,
     private val clock: DmClock,
 ) {
-    private var firings = 0
 
     fun warn(rule: Rule, minutesLeft: Int) {
         val title = context.resources.getQuantityString(
@@ -56,7 +55,7 @@ class LimitActions @Inject constructor(
     /** Runs the rule's at-the-limit steps (offset 0) now: usually a Cover screen over the limited apps. */
     suspend fun block(rule: Rule, kind: LimitKind, pauses: PauseState) {
         val now = clock.now()
-        val key = "${clock.zonedNow().toLocalDate()}/limit/${rule.id}/${kind.name.lowercase()}-${++firings}"
+        val key = "${clock.zonedNow().toLocalDate()}/limit/${rule.id}/${kind.name.lowercase()}-${now.epochSecond}"
         rule.steps.filter { it.offsetMinutes >= 0 }.map { it.type }.distinct().forEach { type ->
             dispatcher.fire(rule, PlannedDisturb(rule.id, type, now, key, triggerAt = now), pauses)
         }

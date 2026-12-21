@@ -101,4 +101,9 @@
     <string name="guide_huawei">1. Settings → Battery → App launch → Disturb Me → Manage manually.\n2. Turn on Auto-launch, Secondary launch and Run in background.</string>
     <string name="guide_walton">1. Settings → Apps → Disturb Me → Battery → Unrestricted (or “Don’t optimise”).\n2. Don’t use “cleaner” or “booster” apps on Disturb Me.\n3. If your phone has a lock in recent apps, lock Disturb Me.</string>
     <string name="guide_other">1. Settings → Apps → Disturb Me → Battery → Unrestricted (or “Don’t optimise”).\n2. Don’t use “cleaner” apps on Disturb Me.</string>
+    <string name="rel_needs_location">No prayer place is set, so prayer reminders can’t be scheduled.</string>
+    <string name="rel_set_place">Set your place</string>
+    <string name="rel_allow_exact">Allow exact alarms</string>
+    <string name="rel_full_screen_off">Covers can’t open over the lock screen; you’ll get a notification instead.</string>
+    <string name="rel_allow">Allow</string>
 </resources>

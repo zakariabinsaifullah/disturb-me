@@ -85,4 +85,11 @@ class CoverPlacementTest {
     fun unknownForegroundKeepsCovering() {
         assertThat(CoverPlacement.shouldStepAside(session(scope = listOf("x")), null) { dialer }).isFalse()
     }
+
+    @Test
+    fun longCoversAlwaysKeepEmergency() {
+        assertThat(CoverPlacement.emergencyAvailable(ruleAllows = false, durationMillis = 30 * 60_000L)).isFalse()
+        assertThat(CoverPlacement.emergencyAvailable(ruleAllows = false, durationMillis = 2 * 60 * 60_000L)).isTrue()
+        assertThat(CoverPlacement.emergencyAvailable(ruleAllows = true, durationMillis = 5 * 60_000L)).isTrue()
+    }
 }

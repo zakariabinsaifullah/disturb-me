@@ -10,6 +10,7 @@ object CoverPlacement {
     private const val MILLIS_PER_SECOND = 1_000L
     private const val MINUTES_PER_HOUR = 60
     private const val MINUTES_PER_DAY = 24 * 60
+    private const val LONG_COVER_MILLIS = 60 * MILLIS_PER_MINUTE
 
     /**
      * (duration, apps covered). App limit: the cooldown, over the limited apps. Schedule: until the window ends,
@@ -27,6 +28,13 @@ object CoverPlacement {
 
         is Trigger.Prayer -> rule.cover.durationMinutes * MILLIS_PER_MINUTE to emptyList()
     }
+
+    /**
+     * Emergency follows the rule, except that a cover longer than an hour always has it: the phone is never
+     * locked for hours with no way through (Play overlay policy; calls and messages work regardless).
+     */
+    fun emergencyAvailable(ruleAllows: Boolean, durationMillis: Long): Boolean =
+        ruleAllows || durationMillis > LONG_COVER_MILLIS
 
     /**
      * True when the app in front should be left alone: outside a scoped cover's apps, or the dialer, SMS or an

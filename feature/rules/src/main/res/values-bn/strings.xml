@@ -121,4 +121,14 @@
     <string name="picker_none">কোনো অ্যাপ পাওয়া যায়নি।</string>
     <string name="rules_next_fire">পরের বার: %1$s</string>
     <string name="rules_create_first">প্রথম রুল তৈরি করুন</string>
+    <string name="settings_emergency_long_note">এক ঘণ্টার বেশি লম্বা কভারে তবুও ইমার্জেন্সি থাকবে, যাতে ফোন অনেকক্ষণ আটকে না থাকে।</string>
+    <string name="discard_title">পরিবর্তন বাদ দেবেন?</string>
+    <string name="discard_body">এই রুলে করা পরিবর্তন এখনো সেভ হয়নি।</string>
+    <string name="discard_confirm">বাদ দিন</string>
+    <string name="discard_keep">সম্পাদনা চালিয়ে যান</string>
+    <string name="editor_preview_pending">ধাপগুলো শেষ করলে দেখবেন এই রুল কী করবে।</string>
+    <plurals name="editor_apps_chosen">
+        <item quantity="one">%dটি অ্যাপ বাছা · বদলান</item>
+        <item quantity="other">%dটি অ্যাপ বাছা · বদলান</item>
+    </plurals>
 </resources>

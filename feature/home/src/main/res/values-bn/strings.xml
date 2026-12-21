@@ -11,8 +11,6 @@
     <string name="home_usage_value">%2$d মিনিটের %1$d মিনিট</string>
     <string name="home_pause_all">সব ১ ঘণ্টার জন্য থামান</string>
     <string name="home_ayah_title">আজকের আয়াত</string>
-    <string name="home_ayah_translation">নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের জন্য ফরজ।</string>
-    <string name="home_ayah_reference">সূরা আন-নিসা ৪:১০৩</string>
     <string name="home_perm_title">কিছু রিমাইন্ডার কাজ করছে না</string>
     <plurals name="home_perm_body">
         <item quantity="one">আপনার রুলের দরকারি %dটি অনুমতি বন্ধ আছে।</item>
@@ -42,6 +40,7 @@
     <string name="home_pause_confirm">থামান</string>
     <string name="home_pause_keep">চালু রাখুন</string>
     <string name="home_empty_title">প্রথম রুলটি ঠিক করুন</string>
-    <string name="home_empty_body">কখন Disturb Me থামাবে বেছে নিন: নামাজের সময়, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
+    <string name="home_empty_body">কখন Disturb Me আপনাকে থামাবে বেছে নিন: নামাজের সময়, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
     <string name="home_create_rule">রুল তৈরি করুন</string>
+    <string name="home_add_limit">অ্যাপ লিমিট যোগ করুন</string>
 </resources>

@@ -17,6 +17,7 @@ import com.devzakaria.disturbme.feature.onboarding.permissionsScreen
 import com.devzakaria.disturbme.feature.prayer.PrayerSettingsRoute
 import com.devzakaria.disturbme.feature.prayer.prayerScreen
 import com.devzakaria.disturbme.feature.prayer.prayerSettingsScreen
+import com.devzakaria.disturbme.feature.rules.RuleEditorRoute
 import com.devzakaria.disturbme.feature.rules.RulesRoute
 import com.devzakaria.disturbme.feature.rules.ruleEditorScreen
 import com.devzakaria.disturbme.feature.rules.rulesScreen
@@ -33,6 +34,8 @@ fun DisturbMeNavHost(
     navController: NavHostController,
     modifier: Modifier = Modifier,
     startWithOnboarding: Boolean = false,
+    /** The developer screens exist only when the debug menu does (debug and staging builds). */
+    showDebugMenu: Boolean = false,
 ) {
     NavHost(
         navController = navController,
@@ -42,13 +45,8 @@ fun DisturbMeNavHost(
         homeScreen(
             onFixPermissions = { navController.navigate(PermissionsRoute) },
             onOpenPrayerSettings = { navController.navigate(PrayerSettingsRoute) },
-            onCreateRule = {
-                navController.navigate(RulesRoute) {
-                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            },
+            // Straight into the editor, which first asks what the rule should do.
+            onCreateRule = { navController.navigate(RuleEditorRoute()) },
         )
         prayerScreen(onOpenSettings = { navController.navigate(PrayerSettingsRoute) })
         prayerSettingsScreen()
@@ -70,9 +68,11 @@ fun DisturbMeNavHost(
             },
         )
         permissionsScreen()
-        composable<DebugMenuRoute> {
-            DebugMenuRoute(onOpenCatalog = { navController.navigate(CatalogRoute) })
+        if (showDebugMenu) {
+            composable<DebugMenuRoute> {
+                DebugMenuRoute(onOpenCatalog = { navController.navigate(CatalogRoute) })
+            }
+            composable<CatalogRoute> { ComponentCatalog() }
         }
-        composable<CatalogRoute> { ComponentCatalog() }
     }
 }

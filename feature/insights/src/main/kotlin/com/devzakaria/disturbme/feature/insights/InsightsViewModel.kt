@@ -8,24 +8,28 @@ import androidx.lifecycle.viewModelScope
 import com.devzakaria.disturbme.core.common.apps.InstalledApps
 import com.devzakaria.disturbme.core.data.repository.AppWeek
 import com.devzakaria.disturbme.core.data.repository.PrayerLogRepository
+import com.devzakaria.disturbme.core.data.repository.RuleRepository
 import com.devzakaria.disturbme.core.data.repository.SettingsRepository
 import com.devzakaria.disturbme.core.data.repository.StatsRepository
 import com.devzakaria.disturbme.core.data.repository.WeekStats
 import com.devzakaria.disturbme.core.model.DigitPreference
 import com.devzakaria.disturbme.core.model.PrayerStatus
 import com.devzakaria.disturbme.core.model.PrayerStreaks
+import com.devzakaria.disturbme.core.model.Trigger
 import com.devzakaria.disturbme.core.model.Waqt
 import com.devzakaria.disturbme.core.model.time.DmClock
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.YearMonth
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -53,6 +57,7 @@ data class InsightsUiState(
 class InsightsViewModel @Inject constructor(
     stats: StatsRepository,
     prayerLog: PrayerLogRepository,
+    rules: RuleRepository,
     settings: SettingsRepository,
     private val apps: InstalledApps,
     private val clock: DmClock,
@@ -70,19 +75,24 @@ class InsightsViewModel @Inject constructor(
     private val streak = prayerLog.observeCheckIns(today.minusDays(STREAK_WINDOW_DAYS), today)
         .map { PrayerStreaks.onTime(it, today) }
 
+    /** "By app" lists the apps the user limits (the monitor sees every app, but those are none of our business). */
+    private val week = combine(stats.observeWeek(today), rules.observeRules()) { week, all ->
+        val watched = all.mapNotNull { it.trigger as? Trigger.AppLimit }.flatMap { it.packages }.toSet()
+        week to week.apps.filter { it.packageName in watched }
+            .map { AppStatRow(labelFor(it.packageName), iconFor(it.packageName), it) }
+    }.flowOn(Dispatchers.Default) // PackageManager lookups stay off the main thread
+
     val state: StateFlow<InsightsUiState> = combine(
-        stats.observeWeek(today),
+        week,
         streak,
         monthLog,
         settings.settings,
-    ) { week, streakDays, (m, log), s ->
+    ) { (week, appRows), streakDays, (m, log), s ->
         InsightsUiState(
             loading = false,
             today = today,
             week = week,
-            apps = week.apps.map {
-                AppStatRow(apps.label(it.packageName) ?: it.packageName, iconFor(it.packageName), it)
-            },
+            apps = appRows,
             streak = streakDays,
             month = m,
             monthLog = log,
@@ -94,8 +104,12 @@ class InsightsViewModel @Inject constructor(
 
     fun nextMonth() = month.update { if (it.isBefore(YearMonth.from(today))) it.plusMonths(1) else it }
 
-    private fun iconFor(pkg: String): ImageBitmap? = icons.getOrPut(pkg) {
-        runCatching { apps.icon(pkg)?.toBitmap(ICON_PX, ICON_PX)?.asImageBitmap() }.getOrNull()
+    private val labels = mutableMapOf<String, String>()
+
+    private fun labelFor(pkg: String): String = synchronized(labels) { labels.getOrPut(pkg) { apps.label(pkg) ?: pkg } }
+
+    private fun iconFor(pkg: String): ImageBitmap? = synchronized(icons) {
+        icons.getOrPut(pkg) { runCatching { apps.icon(pkg)?.toBitmap(ICON_PX, ICON_PX)?.asImageBitmap() }.getOrNull() }
     }
 
     private companion object {

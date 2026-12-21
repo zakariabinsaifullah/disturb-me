@@ -34,13 +34,20 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -81,6 +88,7 @@ data class PauseGuard(val gate: EditGate, val warn: Boolean)
 private data class PauseRequest(val strictness: Strictness, val anyActive: Boolean, val startedElapsed: Long)
 
 /** Today at a glance (P8.1–P8.4 early: the prayer parts are real; app usage waits for Phase 6). */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val rules: RuleRepository,
@@ -102,18 +110,30 @@ class HomeViewModel @Inject constructor(
             delay(TICK_MS)
         }
     }
-    private val pauseGuard = combine(pauseRequest, ticker) { request, _ -> request?.let(::guardFor) }
+
+    /** Ticks only while the "Pause all" guard is open; otherwise Home does no once-a-second work. */
+    private val pauseGuard = pauseRequest.flatMapLatest { request ->
+        if (request == null) flowOf(null) else ticker.map { guardFor(request) }
+    }
 
     private val icons = mutableMapOf<String, ImageBitmap?>()
+    private val labels = mutableMapOf<String, String?>()
+
+    /** Today's date, updated on the minute so Home moves to the new day after midnight. */
+    private val dates = flow {
+        while (true) {
+            emit(clock.zonedNow().toLocalDate())
+            delay(MINUTE_MS)
+        }
+    }.distinctUntilChanged()
 
     private val granted = MutableStateFlow(checker.granted())
     private val today get() = clock.zonedNow().toLocalDate()
 
     /** Today's minutes per app: the monitor's live count, or the saved log when the monitor isn't running. */
-    private val todayUsage = combine(
-        usageRepository.observeDailyUsage(today, today),
-        liveUsage.today,
-    ) { saved, live ->
+    private val todayUsage = dates.flatMapLatest { date ->
+        combine(usageRepository.observeDailyUsage(date, date), liveUsage.today) { saved, live -> saved to live }
+    }.map { (saved, live) ->
         val savedMap = saved.associate { it.packageName to it.usedMillis }
         (savedMap.keys + live.keys).associateWith { maxOf(savedMap[it] ?: 0L, live[it] ?: 0L) }
     }
@@ -123,15 +143,15 @@ class HomeViewModel @Inject constructor(
             .flatMap { t -> t.packages.map { it to (t.dailyLimitMinutes ?: t.continuousLimitMinutes) } }
             .distinctBy { it.first }
             .mapNotNull { (pkg, limit) ->
-                apps.label(pkg)?.let { label -> AppUsageRow(pkg, label, iconFor(pkg), used[pkg] ?: 0L, limit) }
+                labelFor(pkg)?.let { label -> AppUsageRow(pkg, label, iconFor(pkg), used[pkg] ?: 0L, limit) }
             }
             .sortedByDescending { it.usedMillis }
-    }
+    }.distinctUntilChanged().flowOn(Dispatchers.Default) // PackageManager lookups stay off the main thread
 
     val state: StateFlow<HomeUiState> = combine(
         combine(rules.observeRules(), granted) { r, g -> r to PermissionRequirements.missingForRules(r, g) },
         prayerTimes.observeDay(),
-        prayerLog.observeCheckIns(today, today),
+        dates.flatMapLatest { date -> prayerLog.observeCheckIns(date, date) },
         schedule.observeNext(clock.now()),
         combine(settings.settings, usageRows, pauseGuard) { s, u, g -> Triple(s, u, g) },
     ) { (allRules, missing), day, checkIns, next, (s, usage, guard) ->
@@ -167,8 +187,10 @@ class HomeViewModel @Inject constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_MS), HomeUiState())
 
-    private fun iconFor(pkg: String): ImageBitmap? = icons.getOrPut(pkg) {
-        apps.icon(pkg)?.toBitmap(ICON_PX, ICON_PX)?.asImageBitmap()
+    private fun labelFor(pkg: String): String? = synchronized(labels) { labels.getOrPut(pkg) { apps.label(pkg) } }
+
+    private fun iconFor(pkg: String): ImageBitmap? = synchronized(icons) {
+        icons.getOrPut(pkg) { apps.icon(pkg)?.toBitmap(ICON_PX, ICON_PX)?.asImageBitmap() }
     }
 
     /** Called when Home comes back on screen (the user may have changed something in Settings). */
@@ -233,6 +255,7 @@ class HomeViewModel @Inject constructor(
         const val STOP_MS = 5_000L
         const val ICON_PX = 96
         const val TICK_MS = 1_000L
+        const val MINUTE_MS = 60_000L
         const val MILLIS_PER_SECOND = 1_000L
     }
 }

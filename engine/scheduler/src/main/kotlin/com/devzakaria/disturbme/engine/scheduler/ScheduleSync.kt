@@ -8,6 +8,7 @@ import com.devzakaria.disturbme.core.model.time.DmClock
 import com.devzakaria.disturbme.engine.prayer.PrayerTimesCalculator
 import com.devzakaria.disturbme.engine.rules.DisturbScheduler
 import com.devzakaria.disturbme.engine.rules.PlannedDisturb
+import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.sync.Mutex
@@ -43,7 +44,7 @@ class ScheduleSync @Inject constructor(
             prayer.location?.let { calculator.calculate(date, it, prayer) }
         }.associateBy { it.requestCode() }
 
-        if (alarmsWereCleared) schedule.remove(schedule.all().map { it.requestCode })
+        if (alarmsWereCleared) restoreFollowUps(now.toInstant())
         val existing = schedule.all()
         val canBeExact = alarms.canBeExact()
         // Own steps that are gone, already past, or were set inexact and could now be exact.
@@ -60,6 +61,20 @@ class ScheduleSync @Inject constructor(
         }
         schedule.save(added)
         SyncResult(scheduled = desired.size, added = added.size, removed = stale.size, exact = canBeExact)
+    }
+
+    /**
+     * After Android dropped our alarms: the rule's own steps are rebuilt by the plan below, but escalations and
+     * snoozes (level != 0) exist only in our record, so set the ones still to come again instead of forgetting
+     * them. Otherwise a later "Okay" can't find the escalation to cancel, and the cover comes anyway.
+     */
+    private suspend fun restoreFollowUps(now: Instant) {
+        val record = schedule.all()
+        val (followUps, own) = record.partition { it.disturb.escalationLevel != 0 }
+        val (upcoming, past) = followUps.partition { it.disturb.at.isAfter(now) }
+        (own + past).forEach { alarms.cancel(it.requestCode) }
+        schedule.remove((own + past).map { it.requestCode })
+        schedule.save(upcoming.map { it.copy(exact = alarms.set(it.disturb, it.requestCode)) })
     }
 
     /** Escalation chain from the dispatcher: replace any earlier chain for the same firing, then set it. */

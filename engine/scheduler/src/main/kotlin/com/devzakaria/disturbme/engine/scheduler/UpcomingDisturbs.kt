@@ -10,6 +10,7 @@ import com.devzakaria.disturbme.engine.rules.PlannedDisturb
 import com.devzakaria.disturbme.engine.rules.RuleEngine
 import java.time.Duration
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZonedDateTime
 import javax.inject.Inject
 
@@ -32,7 +33,10 @@ class UpcomingDisturbs @Inject constructor(private val planner: DisturbPlanner, 
                 }
 
                 is Trigger.Schedule -> dates.flatMap { date ->
-                    val start = date.atStartOfDay(now.zone).plusMinutes(trigger.window.startMinute.toLong()).toInstant()
+                    // The local clock time, not "midnight + N minutes": those differ on daylight-saving days.
+                    val start = date.atTime(LocalTime.ofSecondOfDay(trigger.window.startMinute * SECONDS_PER_MINUTE))
+                        .atZone(now.zone)
+                        .toInstant()
                     planner.plan(rule, start, OccurrenceKey.schedule(date))
                 }
 
@@ -53,3 +57,5 @@ class UpcomingDisturbs @Inject constructor(private val planner: DisturbPlanner, 
 
 /** A stable PendingIntent request code: the same disturb always gets the same code, so it is never set twice. */
 fun PlannedDisturb.requestCode(): Int = listOf(ruleId, occurrenceKey, type.name, escalationLevel).hashCode()
+
+private const val SECONDS_PER_MINUTE = 60L

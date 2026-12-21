@@ -132,12 +132,12 @@ private fun FakeSwitch(progress: Float) {
                 .clip(CircleShape)
                 .background(lerp(colors.outline, colors.onPrimary, progress)),
         )
-        // The "finger": a soft dot that appears just before the switch flips.
+        // The "finger": a soft ring centred on the switch that fades as it flips (it used to hang below it).
         Box(
             Modifier
-                .offset(x = 18.dp, y = 10.dp)
+                .offset(x = 11.dp)
                 .size(22.dp)
-                .alpha(if (progress < 1f) 0.35f else 0f)
+                .alpha(if (progress < 1f) 0.25f else 0f)
                 .clip(CircleShape)
                 .background(colors.onSurface),
         )

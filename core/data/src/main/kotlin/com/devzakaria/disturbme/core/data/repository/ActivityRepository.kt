@@ -21,6 +21,9 @@ import kotlinx.coroutines.flow.map
 interface ActivityRepository : DisturbLogger {
     suspend fun logEmergency(event: EmergencyEvent)
 
+    /** Drops disturb log rows older than [before], so the table doesn't grow forever. */
+    suspend fun pruneLog(before: Instant)
+
     fun observeEmergencies(from: Instant, to: Instant): Flow<List<EmergencyEvent>>
 
     suspend fun logSnooze(ruleId: Long, occurrenceKey: String, minutes: Int)
@@ -83,4 +86,6 @@ internal class RoomActivityRepository @Inject constructor(private val dao: Activ
         }
 
     override fun observeLogCount(): Flow<Int> = dao.observeLogCount()
+
+    override suspend fun pruneLog(before: Instant) = dao.deleteLogBefore(before)
 }

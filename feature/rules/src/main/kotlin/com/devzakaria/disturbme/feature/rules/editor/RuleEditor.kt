@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.HorizontalDivider
@@ -26,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,6 +49,7 @@ import com.devzakaria.disturbme.core.designsystem.component.StepProgress
 import com.devzakaria.disturbme.core.designsystem.icon.DmIcons
 import com.devzakaria.disturbme.core.designsystem.theme.DmTheme
 import com.devzakaria.disturbme.core.ui.formatTime
+import com.devzakaria.disturbme.feature.rules.KindOptions
 import com.devzakaria.disturbme.feature.rules.R
 import com.devzakaria.disturbme.feature.rules.RuleRow
 import com.devzakaria.disturbme.feature.rules.icon
@@ -65,22 +68,52 @@ fun RuleEditor(onDone: () -> Unit, viewModel: RuleEditorViewModel = hiltViewMode
             viewModel.messageShown()
         }
     }
-    if (state.isNew) BackHandler { if (!viewModel.back()) onDone() }
+    // Back steps through the create flow; leaving with unsaved changes asks first (system back, the top-bar
+    // arrow and the Back button all come here).
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    val leave = {
+        when {
+            state.isNew && viewModel.back() -> Unit
+            state.hasChanges -> confirmDiscard = true
+            else -> onDone()
+        }
+    }
+    BackHandler(enabled = !state.done, onBack = leave)
+    if (confirmDiscard) {
+        DmDialog(
+            title = stringResource(R.string.discard_title),
+            text = stringResource(R.string.discard_body),
+            confirmText = stringResource(R.string.discard_confirm),
+            onConfirm = {
+                confirmDiscard = false
+                onDone()
+            },
+            onDismissRequest = { confirmDiscard = false },
+            dismissText = stringResource(R.string.discard_keep),
+            destructive = true,
+        )
+    }
     val copyName = state.draft?.let { stringResource(R.string.copy_name, it.name) }.orEmpty()
-    RuleEditorScreen(
-        state = state,
-        onChange = viewModel::update,
-        onNext = viewModel::next,
-        onBack = { if (!viewModel.back()) onDone() },
-        onSave = viewModel::save,
-        actions = EditorActions(
-            onTest = viewModel::testNow,
-            onDuplicate = { viewModel.duplicate(copyName) },
-            onPause = viewModel::pauseOneHour,
-            onResume = viewModel::resume,
-            onDelete = viewModel::delete,
-        ),
-    )
+    if (state.choosingKind) {
+        KindOptions(viewModel::chooseKind, Modifier.padding(DmTheme.spacing.screen))
+        return
+    }
+    CompositionLocalProvider(LocalAppIcons provides viewModel::iconFor) {
+        RuleEditorScreen(
+            state = state,
+            onChange = viewModel::update,
+            onNext = viewModel::next,
+            onBack = leave,
+            onSave = viewModel::save,
+            actions = EditorActions(
+                onTest = viewModel::testNow,
+                onDuplicate = { viewModel.duplicate(copyName) },
+                onPause = viewModel::pauseOneHour,
+                onResume = viewModel::resume,
+                onDelete = viewModel::delete,
+            ),
+        )
+    }
 }
 
 /** What the edit screen can do to a saved rule (P8.12, P8.13). */
@@ -137,7 +170,7 @@ fun RuleEditorScreen(
                 }
             }
         }
-        BottomBar(state, onNext, onBack, onSave, actions.onDelete)
+        BottomBar(state, onNext, onBack, onSave)
     }
     if (pickingApps) {
         AppPickerSheet(
@@ -156,6 +189,7 @@ fun RuleEditorScreen(
 private fun PreviewCard(state: EditorUiState) {
     val draft = state.draft ?: return
     val problem = draft.problems.firstOrNull()
+    val shownProblem = problem?.takeIf { state.showProblems }
     DmCard(Modifier.fillMaxWidth(), containerColor = MaterialTheme.colorScheme.primaryContainer) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(
@@ -185,11 +219,17 @@ private fun PreviewCard(state: EditorUiState) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
-                } else {
+                } else if (shownProblem != null) {
                     Text(
-                        stringResource(problem.messageRes),
+                        stringResource(shownProblem.messageRes),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
+                    )
+                } else {
+                    Text(
+                        stringResource(R.string.editor_preview_pending),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
             }
@@ -237,19 +277,39 @@ private fun RuleActions(pausedUntil: Instant?, state: EditorUiState, actions: Ed
                 style = DmButtonStyle.Tonal,
                 leadingIcon = Icons.Rounded.ContentCopy,
             )
+            DeleteRuleButton(state.draft?.name.orEmpty(), actions.onDelete)
         }
     }
 }
 
+/** Out of the Save bar, so it's never tapped by mistake; still confirmed, and undoable from the list. */
 @Composable
-private fun BottomBar(
-    state: EditorUiState,
-    onNext: () -> Unit,
-    onBack: () -> Unit,
-    onSave: () -> Unit,
-    onDelete: () -> Unit,
-) {
+private fun DeleteRuleButton(name: String, onDelete: () -> Unit) {
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    DmButton(
+        stringResource(R.string.settings_delete),
+        { confirmDelete = true },
+        style = DmButtonStyle.Text,
+        leadingIcon = Icons.Rounded.DeleteOutline,
+    )
+    if (confirmDelete) {
+        DmDialog(
+            title = stringResource(R.string.delete_title, name),
+            text = stringResource(R.string.delete_body),
+            confirmText = stringResource(R.string.delete_confirm),
+            onConfirm = {
+                confirmDelete = false
+                onDelete()
+            },
+            onDismissRequest = { confirmDelete = false },
+            dismissText = stringResource(R.string.guard_cancel),
+            destructive = true,
+        )
+    }
+}
+
+@Composable
+private fun BottomBar(state: EditorUiState, onNext: () -> Unit, onBack: () -> Unit, onSave: () -> Unit) {
     val draft = state.draft ?: return
     Row(
         Modifier
@@ -266,34 +326,11 @@ private fun BottomBar(
                     stringResource(if (lastStep) R.string.editor_create else R.string.editor_next),
                     if (lastStep) onSave else onNext,
                     Modifier.weight(1f),
-                    enabled = if (lastStep) draft.isValid else state.stepProblems.isEmpty(),
                 )
             }
 
-            else -> {
-                DmButton(
-                    stringResource(R.string.settings_delete),
-                    { confirmDelete = true },
-                    Modifier.weight(1f),
-                    style = DmButtonStyle.Text,
-                )
-                DmButton(stringResource(R.string.editor_save), onSave, Modifier.weight(1f), enabled = draft.isValid)
-            }
+            else -> DmButton(stringResource(R.string.editor_save), onSave, Modifier.weight(1f))
         }
-    }
-    if (confirmDelete) {
-        DmDialog(
-            title = stringResource(R.string.delete_title, draft.name),
-            text = stringResource(R.string.delete_body),
-            confirmText = stringResource(R.string.delete_confirm),
-            onConfirm = {
-                confirmDelete = false
-                onDelete()
-            },
-            onDismissRequest = { confirmDelete = false },
-            dismissText = stringResource(R.string.guard_cancel),
-            destructive = true,
-        )
     }
 }
 

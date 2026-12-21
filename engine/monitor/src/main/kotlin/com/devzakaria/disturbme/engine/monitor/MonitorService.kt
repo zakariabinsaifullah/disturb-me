@@ -145,8 +145,9 @@ class MonitorService : Service() {
                 it.id == event.ruleId
             }?.let { actions.warn(it, event.minutesLeft) }
 
+            // Already covered (perhaps stepped aside while another app was open): keep that cover's cooldown.
             is LimitEvent.LimitReached -> limitRules.firstOrNull {
-                it.id == event.ruleId
+                it.id == event.ruleId && cover.activeRuleId != it.id
             }?.let { actions.block(it, event.kind, pauses) }
         }
     }

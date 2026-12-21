@@ -89,4 +89,8 @@
         <item quantity="other">%d ঘণ্টা</item>
     </plurals>
     <string name="duration_hours_minutes">%1$d ঘণ্টা %2$d মিনিট</string>
+    <string name="verse_partial">%1$s (অংশ)</string>
+    <string name="starter_prayer_name">৫ ওয়াক্ত নামাজ</string>
+    <string name="starter_social_name">সোশ্যাল মিডিয়া লিমিট</string>
+    <string name="starter_focus_name">পড়ার সময়</string>
 </resources>

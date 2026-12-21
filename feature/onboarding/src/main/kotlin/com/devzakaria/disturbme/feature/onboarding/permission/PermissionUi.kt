@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.devzakaria.disturbme.core.designsystem.component.DmDialog
 import com.devzakaria.disturbme.core.designsystem.component.PermissionCard
 import com.devzakaria.disturbme.core.designsystem.icon.DmIcons
 import com.devzakaria.disturbme.core.designsystem.theme.DmTheme
@@ -81,7 +82,30 @@ class PermissionRequester internal constructor(
 ) {
     private var runtimeAsked by mutableStateOf(false)
 
+    /** The permission whose disclosure is on screen, waiting for "Continue" (P11.5). */
+    var disclosing by mutableStateOf<AppPermission?>(null)
+        private set
+
     fun request(permission: AppPermission) {
+        if (permission in NEEDS_DISCLOSURE) {
+            disclosing = permission
+            return
+        }
+        proceed(permission)
+    }
+
+    /** The user read the disclosure and tapped "Continue": now open the system screen. */
+    fun acceptDisclosure() {
+        val permission = disclosing ?: return
+        disclosing = null
+        proceed(permission)
+    }
+
+    fun declineDisclosure() {
+        disclosing = null
+    }
+
+    private fun proceed(permission: AppPermission) {
         if (isRuntime(permission) && !runtimeAsked) {
             runtimeAsked = true
             requestRuntime(permission)
@@ -92,6 +116,16 @@ class PermissionRequester internal constructor(
     }
 }
 
+/**
+ * Google Play's "prominent disclosure" for sensitive access: shown in the app, before the system screen,
+ * saying what is read, why, and that it stays on the phone, and needing an explicit "Continue".
+ */
+private val NEEDS_DISCLOSURE = setOf(AppPermission.USAGE_ACCESS, AppPermission.OVERLAY)
+
+/**
+ * The requester for the permission cards. It also shows the disclosure dialog itself, so every screen that
+ * asks for usage access or overlay (onboarding, the permissions screen) shows it the same way.
+ */
 @Composable
 fun rememberPermissionRequester(
     settingsIntents: (AppPermission) -> List<Intent>,
@@ -124,7 +158,28 @@ fun rememberPermissionRequester(
             },
             isRuntime = { isRuntimePrompt(it) && !asked },
         )
+    }.also { requester ->
+        requester.disclosing?.let { permission ->
+            DisclosureDialog(permission, requester::acceptDisclosure, requester::declineDisclosure)
+        }
     }
+}
+
+@Composable
+private fun DisclosureDialog(permission: AppPermission, onContinue: () -> Unit, onDismiss: () -> Unit) {
+    val (title, body) = when (permission) {
+        AppPermission.USAGE_ACCESS -> R.string.disclosure_usage_title to R.string.disclosure_usage_body
+        else -> R.string.disclosure_overlay_title to R.string.disclosure_overlay_body
+    }
+    DmDialog(
+        title = stringResource(title),
+        text = stringResource(body),
+        confirmText = stringResource(R.string.disclosure_continue),
+        onConfirm = onContinue,
+        onDismissRequest = onDismiss,
+        dismissText = stringResource(R.string.disclosure_not_now),
+        icon = permission.icon,
+    )
 }
 
 /** The permission cards, with the "what to tap" animation while usage access is pending. */

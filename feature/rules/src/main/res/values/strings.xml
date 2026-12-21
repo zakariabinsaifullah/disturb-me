@@ -125,4 +125,14 @@
     <string name="picker_none">No app found.</string>
     <string name="rules_next_fire">Next: %1$s</string>
     <string name="rules_create_first">Create your first rule</string>
+    <string name="settings_emergency_long_note">Covers longer than an hour still show Emergency, so your phone is never locked for long.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_body">Your changes to this rule haven’t been saved.</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="discard_keep">Keep editing</string>
+    <string name="editor_preview_pending">Finish the steps to see what this rule will do.</string>
+    <plurals name="editor_apps_chosen">
+        <item quantity="one">%d app chosen · change</item>
+        <item quantity="other">%d apps chosen · change</item>
+    </plurals>
 </resources>

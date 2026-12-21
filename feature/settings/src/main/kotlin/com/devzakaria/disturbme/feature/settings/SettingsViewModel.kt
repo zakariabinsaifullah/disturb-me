@@ -1,5 +1,6 @@
 package com.devzakaria.disturbme.feature.settings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.devzakaria.disturbme.core.common.permission.PermissionChecker
@@ -11,12 +12,15 @@ import com.devzakaria.disturbme.core.model.PermissionRequirements
 import com.devzakaria.disturbme.core.model.ThemePreference
 import com.devzakaria.disturbme.core.model.UserSettings
 import com.devzakaria.disturbme.core.ui.LanguageController
+import com.devzakaria.disturbme.core.ui.StarterNames
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -27,7 +31,8 @@ data class SettingsUiState(val settings: UserSettings? = null, val missingPermis
 class SettingsViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val checker: PermissionChecker,
-    rules: RuleRepository,
+    private val rules: RuleRepository,
+    @param:ApplicationContext private val context: Context,
 ) : ViewModel() {
     private val granted = MutableStateFlow(checker.granted())
 
@@ -39,6 +44,12 @@ class SettingsViewModel @Inject constructor(
     fun setLanguage(language: AppLanguage) {
         LanguageController.apply(language, state.value.settings?.digits ?: DigitPreference.AUTO)
         update { it.copy(language = language) }
+        viewModelScope.launch {
+            val renames = StarterNames.renames(context, language.tag)
+            rules.observeRules().first().forEach { rule ->
+                renames[rule.name]?.let { rules.save(rule.copy(name = it)) }
+            }
+        }
     }
 
     /** Also re-applies the locale, so numbers inside sentences ("২৫ মিনিট") follow the choice (P10.4). */

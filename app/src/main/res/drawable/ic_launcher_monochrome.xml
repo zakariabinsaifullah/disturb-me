@@ -1,29 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monochrome (themed icon) version of the app mark. -->
+<!-- Themed icon (Android 13+): the crescent and bell in one colour; the system tints it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- arch -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.5"
-        android:strokeLineJoin="round"
-        android:pathData="M38,80 L38,54 C38,42 45,33 54,27 C63,33 70,42 70,54 L70,80 Z" />
-    <!-- ground line -->
-    <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
-        android:pathData="M31,80 L77,80" />
-    <!-- crescent -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M52.54,49.01 A10,10 0 1,0 62.30,62.67 A8.4,8.4 0 0,1 52.54,49.01 Z" />
-    <!-- star -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M60.50,41.10 L61.09,43.07 L62.90,42.10 L61.93,43.91 L63.90,44.50 L61.93,45.09 L62.90,46.90 L61.09,45.93 L60.50,47.90 L59.91,45.93 L58.10,46.90 L59.07,45.09 L57.10,44.50 L59.07,43.91 L58.10,42.10 L59.91,43.07 Z" />
+        android:fillColor="#FF000000"
+        android:pathData="M50.76,28.01 A26,26 0 1,0 72.18,67.56 A22.5,22.5 0 1,1 50.76,28.01 Z" />
+    <!-- the bell, lifted a little so it sits centred in the crescent's hollow -->
+    <group android:translateY="-1.5">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M60,35.6 m-2.3,0 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0 M51,59 C51,59 52.4,56.4 52.4,51.4 C52.4,45.2 55.7,40.6 60,40.6 C64.3,40.6 67.6,45.2 67.6,51.4 C67.6,56.4 69,59 69,59 Z M49.6,58.6 L70.4,58.6 A1.7,1.7 0 0,1 70.4,62 L49.6,62 A1.7,1.7 0 0,1 49.6,58.6 Z M60,65.4 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+        <path
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M47.6,48.6 A10,10 0 0,1 50.6,41.6 M72.4,48.6 A10,10 0 0,0 69.4,41.6" />
+    </group>
 </vector>

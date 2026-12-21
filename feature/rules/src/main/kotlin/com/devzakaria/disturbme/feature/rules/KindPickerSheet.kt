@@ -19,22 +19,25 @@ import com.devzakaria.disturbme.core.model.TriggerKind
 @Composable
 internal fun KindPickerSheet(onPick: (TriggerKind, String) -> Unit, onDismiss: () -> Unit) {
     DmBottomSheet(onDismissRequest = onDismiss) {
-        Column(
-            Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(stringResource(R.string.kind_title), style = MaterialTheme.typography.headlineSmall)
-            TriggerKind.entries.forEach { kind ->
-                val name = stringResource(kind.defaultNameRes)
-                SelectableOptionCard(
-                    title = stringResource(kind.titleRes),
-                    description = stringResource(kind.bodyRes),
-                    icon = kind.icon,
-                    selected = false,
-                    onClick = { onPick(kind, name) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+        KindOptions(onPick, Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp))
+    }
+}
+
+/** The three kinds of rule, each with what it does. Used by the sheet and by the editor's first screen. */
+@Composable
+internal fun KindOptions(onPick: (TriggerKind, String) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.kind_title), style = MaterialTheme.typography.headlineSmall)
+        TriggerKind.entries.forEach { kind ->
+            val name = stringResource(kind.defaultNameRes)
+            SelectableOptionCard(
+                title = stringResource(kind.titleRes),
+                description = stringResource(kind.bodyRes),
+                icon = kind.icon,
+                selected = false,
+                onClick = { onPick(kind, name) },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

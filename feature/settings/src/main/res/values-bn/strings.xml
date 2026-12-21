@@ -88,4 +88,9 @@
     <string name="guide_huawei">১. সেটিংস → ব্যাটারি → অ্যাপ লঞ্চ → Disturb Me → ম্যানেজ ম্যানুয়ালি।\n২. অটো-লঞ্চ, সেকেন্ডারি লঞ্চ আর রান ইন ব্যাকগ্রাউন্ড চালু করুন।</string>
     <string name="guide_walton">১. সেটিংস → অ্যাপস → Disturb Me → ব্যাটারি → আনরেস্ট্রিক্টেড (বা “অপটিমাইজ করবেন না”)।\n২. Disturb Me-র ওপর কোনো “ক্লিনার” বা “বুস্টার” অ্যাপ ব্যবহার করবেন না।\n৩. রিসেন্ট অ্যাপসে লক করার সুবিধা থাকলে Disturb Me লক করুন।</string>
     <string name="guide_other">১. সেটিংস → অ্যাপস → Disturb Me → ব্যাটারি → আনরেস্ট্রিক্টেড (বা “অপটিমাইজ করবেন না”)।\n২. Disturb Me-র ওপর কোনো “ক্লিনার” অ্যাপ ব্যবহার করবেন না।</string>
+    <string name="rel_needs_location">নামাজের জায়গা ঠিক করা নেই, তাই নামাজের রিমাইন্ডার সেট করা যাচ্ছে না।</string>
+    <string name="rel_set_place">জায়গা ঠিক করুন</string>
+    <string name="rel_allow_exact">ঠিক সময়ের অ্যালার্ম চালু করুন</string>
+    <string name="rel_full_screen_off">লক স্ক্রিনের উপরে কভার খুলতে পারছে না; তার বদলে নোটিফিকেশন আসবে।</string>
+    <string name="rel_allow">অনুমতি দিন</string>
 </resources>

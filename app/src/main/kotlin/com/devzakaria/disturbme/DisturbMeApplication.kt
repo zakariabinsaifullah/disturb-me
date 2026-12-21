@@ -13,6 +13,7 @@ import com.devzakaria.disturbme.health.WatchdogWorker
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 @HiltAndroidApp
@@ -40,11 +41,15 @@ class DisturbMeApplication :
 
     override fun onCreate() {
         super.onCreate()
+        // Channels first: an alarm receiver in this same process start may post right away.
         PermissionHealthWorker.createChannel(this)
-        PermissionHealthWorker.schedule(this)
-        // Every 15 minutes: lost alarms are set again, the monitor and an interrupted cover restarted.
-        WatchdogWorker.schedule(this)
         DisturbNotifications.createChannels(this)
+        // Off the main thread so cold start isn't held up by WorkManager's first initialisation.
+        appScope.launch(Dispatchers.Default) {
+            PermissionHealthWorker.schedule(this@DisturbMeApplication)
+            // Every 15 minutes: lost alarms are set again, the monitor and an interrupted cover restarted.
+            WatchdogWorker.schedule(this@DisturbMeApplication)
+        }
         // Keeps the next 48 hours of prayer and schedule alarms in step with rules and settings.
         scheduleKeeper.start(this, appScope)
         // A cover interrupted by the app being killed comes back with the time it had left.

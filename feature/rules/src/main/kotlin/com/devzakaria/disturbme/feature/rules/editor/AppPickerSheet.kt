@@ -96,7 +96,7 @@ private fun AppRow(app: AppChoice, checked: Boolean, onToggle: (String) -> Unit)
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-            app.icon?.let { Image(it, contentDescription = null, modifier = Modifier.size(36.dp)) }
+            AppIcon(app.packageName, 36.dp)
         }
         Text(app.label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Checkbox(checked = checked, onCheckedChange = null)

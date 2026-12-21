@@ -31,6 +31,9 @@ fun NavGraphBuilder.settingsScreen(links: SettingsLinks) {
     composable<PrivacyRoute> { PrivacyScreen() }
     composable<LicencesRoute> { LicencesScreen() }
     composable<ReliabilityRoute> {
-        com.devzakaria.disturbme.feature.settings.reliability.ReliabilityRoute(onFixPermissions = links.onPermissions)
+        com.devzakaria.disturbme.feature.settings.reliability.ReliabilityRoute(
+            onFixPermissions = links.onPermissions,
+            onSetLocation = links.onPrayerSettings,
+        )
     }
 }

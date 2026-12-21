@@ -95,7 +95,7 @@ class CoverController @Inject constructor(
                 message = rule.cover.message,
                 look = rule.cover.look,
                 strictness = rule.strictness,
-                emergencyEnabled = rule.cover.emergencyEnabled,
+                emergencyEnabled = CoverPlacement.emergencyAvailable(rule.cover.emergencyEnabled, durationMillis),
                 emergencyUnlockMinutes = rule.cover.emergencyUnlockMinutes,
                 endAction = rule.cover.endAction,
                 allowedPackages = rule.cover.allowedPackages,
@@ -108,7 +108,6 @@ class CoverController @Inject constructor(
                 CoverTiming.pickLaterEnding(current, incoming, clock.elapsedRealtimeMillis(), clock.now())
             }
             activate(chosen)
-            true
         }
 
     /** After the app was killed (service restart, app start): bring back a cover that should still be on. */
@@ -116,21 +115,31 @@ class CoverController @Inject constructor(
         if (session != null) return@withContext
         val saved = store.load() ?: return@withContext
         val left = CoverTiming.remainingMillis(saved, clock.elapsedRealtimeMillis(), clock.now())
-        if (left > 0 || saved.awaitingCheckIn) activate(saved) else store.clear()
+        val keepCheckIn = saved.awaitingCheckIn && !CoverTiming.checkInExpired(saved, clock.now())
+        if (left > 0 || keepCheckIn) activate(saved) else store.clear()
     }
 
-    private fun activate(s: CoverSession) {
+    /**
+     * Shows [s] and keeps it running. The overlay is drawn first: on Android 15 a visible overlay is what lets an
+     * app start its foreground service from the background. The service only keeps the process alive, so if
+     * Android refuses it the cover still runs; the ticker always starts, so a cover can never get stuck.
+     * Returns false when nothing could be shown (the caller then falls back to a notification).
+     */
+    private suspend fun activate(s: CoverSession): Boolean {
         session = s
         phase = if (s.awaitingCheckIn) CoverPhase.CHECK_IN else CoverPhase.RUNNING
         store.save(s)
-        ContextCompat.startForegroundService(context, Intent(context, CoverService::class.java))
         ticker?.cancel()
+        tick()
+        if (session == null) return true // it had already ended
+        val serviceStarted = context.startCoverService()
         ticker = scope.launch(Dispatchers.Main) {
             while (isActive) {
-                tick()
                 delay(TICK_MS)
+                tick()
             }
         }
+        return serviceStarted || overlay.isShowing
     }
 
     private suspend fun tick() {
@@ -165,13 +174,14 @@ class CoverController @Inject constructor(
             emergencyHoldSeconds = StrictnessPolicy.emergencyHoldSeconds(current.strictness),
             ruleId = current.ruleId,
         )
-        // Step aside during a call (ringing, phone or internet call) and while paused; never cover the call screen.
-        val stepAside =
-            phase == CoverPhase.RUNNING &&
-                (
-                    CoverTiming.isPaused(current, now) || inCall ||
-                        CoverPlacement.shouldStepAside(current, foreground.current.value) { apps.alwaysAllowed() }
-                    )
+        // Never cover the call screen, in any phase (also the check-in). While running, also step aside when
+        // paused and off the covered apps.
+        val runningAside = phase == CoverPhase.RUNNING &&
+            (
+                CoverTiming.isPaused(current, now) ||
+                    CoverPlacement.shouldStepAside(current, foreground.current.value) { apps.alwaysAllowed() }
+                )
+        val stepAside = inCall || runningAside
         if (stepAside) {
             overlay.hide()
         } else if (!overlay.isShowing) {
@@ -244,6 +254,12 @@ class CoverController @Inject constructor(
         logger.logCover(s, outcome, clock.now())
     }
 
+    /**
+     * The rule whose cover is running now, on screen or stepped aside (not yet at its check-in). The monitor
+     * doesn't block that rule again, or each return to the app would restart the cooldown.
+     */
+    val activeRuleId: Long? get() = session?.takeIf { !it.awaitingCheckIn }?.ruleId
+
     /** True while the cover is actually on screen (the monitor doesn't count that time as app use). */
     val isCovering: Boolean get() = overlay.isShowing
 
@@ -281,3 +297,14 @@ private suspend fun DisturbLogger.logCover(s: CoverSession, outcome: DisturbOutc
         occurrenceKey = s.occurrenceKey,
     ),
 )
+
+/** Android 12+ refuses foreground services started from the background unless an exemption applies. */
+private fun Context.startCoverService(): Boolean = try {
+    ContextCompat.startForegroundService(this, Intent(this, CoverService::class.java))
+    true
+} catch (_: IllegalStateException) {
+    // ForegroundServiceStartNotAllowedException (a subclass) on Android 12+.
+    false
+} catch (_: SecurityException) {
+    false
+}

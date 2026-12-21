@@ -1,6 +1,7 @@
 package com.devzakaria.disturbme.core.common.funnel
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.util.Log
 import com.devzakaria.disturbme.core.common.Dispatcher
 import com.devzakaria.disturbme.core.common.DmDispatcher
@@ -17,6 +18,9 @@ import kotlinx.coroutines.withContext
 /**
  * Local-only onboarding funnel (P3.14): which step people reach and how long they stay, to find drop-off
  * while testing. Written to a small file in the app's private storage and Logcat; never sent anywhere.
+ *
+ * Debug builds only: release builds record nothing (the Privacy page promises no analytics), and R8 strips
+ * the Logcat call from them as well.
  */
 @Singleton
 class FunnelLog @Inject constructor(
@@ -24,10 +28,15 @@ class FunnelLog @Inject constructor(
     @param:Dispatcher(DmDispatcher.IO) private val io: CoroutineDispatcher,
     private val clock: DmClock,
 ) {
+    private val enabled = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
     private val file = File(context.filesDir, "funnel.log")
     private val mutex = Mutex()
 
-    suspend fun event(name: String, detail: String = "") = withContext(io) {
+    suspend fun event(name: String, detail: String = "") {
+        if (enabled) record(name, detail)
+    }
+
+    private suspend fun record(name: String, detail: String) = withContext(io) {
         val line = "${clock.now()} $name${if (detail.isNotEmpty()) " $detail" else ""}"
         Log.d(TAG, line)
         mutex.withLock {

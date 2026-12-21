@@ -155,7 +155,7 @@ private fun NoLocation(onOpenSettings: () -> Unit, modifier: Modifier) {
 private fun LocationHero(state: PrayerUiState) {
     val day = state.day ?: return
     val phase = (day.moment.current ?: day.moment.next).skyPhase
-    TimeOfDaySky(phase, Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+    TimeOfDaySky(phase, Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(

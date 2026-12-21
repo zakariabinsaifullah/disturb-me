@@ -1,6 +1,5 @@
 package com.devzakaria.disturbme.ui
 
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -54,10 +53,11 @@ class RuleEditorTest {
         compose.onNodeWithText("Remind me to pray").performClick()
 
         compose.waitForText("Step 1 of 4")
-        // Unpick every prayer: the step can't continue.
+        // Unpick every prayer: Next explains what's missing and stays on this step.
         listOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha").forEach { compose.onNodeWithText(it).performClick() }
+        compose.onNodeWithText("Next").performClick()
         compose.waitForText("Pick at least one prayer.")
-        compose.onNodeWithText("Next").assertIsNotEnabled()
+        compose.onNodeWithText("Step 1 of 4").assertExists()
         compose.onNodeWithText("Fajr").performClick()
 
         compose.onNodeWithText("Next").performClick()

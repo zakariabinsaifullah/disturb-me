@@ -33,4 +33,11 @@ class NoNetworkTest {
     fun noAdvertisingId() {
         assertThat(requested).doesNotContain("com.google.android.gms.permission.AD_ID")
     }
+
+    @Test
+    fun backupIsOffSoNothingLeavesThePhone() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val flags = context.packageManager.getApplicationInfo(context.packageName, 0).flags
+        assertThat(flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isEqualTo(0)
+    }
 }

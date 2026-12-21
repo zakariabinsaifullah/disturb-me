@@ -39,7 +39,8 @@ internal fun StrictnessSection(draft: RuleDraft, onChange: ((RuleDraft) -> RuleD
 @Composable
 internal fun StrictnessPicker(selected: Strictness, onSelect: (Strictness) -> Unit) {
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Strictness.entries.forEach { level ->
+        // Strict arrives in v1.1; until then it isn't offered at all (a choice you can't pick is a dead end).
+        StrictnessPolicy.SELECTABLE.forEach { level ->
             val enabled = level in StrictnessPolicy.SELECTABLE
             val isSelected = level == selected
             Surface(
@@ -77,6 +78,13 @@ private fun EmergencySection(draft: RuleDraft, onChange: ((RuleDraft) -> RuleDra
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SwitchRow(R.string.settings_emergency, R.string.settings_emergency_body, draft.emergencyEnabled) { on ->
             onChange { it.copy(emergencyEnabled = on) }
+        }
+        if (!draft.emergencyEnabled) {
+            Text(
+                stringResource(R.string.settings_emergency_long_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         if (draft.emergencyEnabled) {
             Labeled(R.string.settings_unlock) {

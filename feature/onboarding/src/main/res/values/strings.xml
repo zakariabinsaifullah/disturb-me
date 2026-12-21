@@ -64,13 +64,17 @@
     <!-- First rules -->
     <string name="onb_rules_title">Your first rules</string>
     <string name="onb_rules_subtitle">Ready-made for your goals. You can change them any time.</string>
-    <string name="starter_prayer_name">5 waqt Salah</string>
     <string name="starter_prayer_desc">Notification 10 min before, then a 10-minute Cover screen and \"Did you pray?\"</string>
-    <string name="starter_social_name">Social media limit</string>
     <string name="starter_social_desc">30 minutes at a time, 1 hour a day, across Facebook, YouTube, TikTok and others</string>
-    <string name="starter_focus_name">Study time</string>
     <string name="starter_focus_desc">8 PM to 10 PM, Saturday to Thursday: social and video apps are covered</string>
 
     <!-- Standalone permission screen (from the Home warning) -->
     <string name="perm_hub_title">Permissions</string>
+    <!-- Prominent disclosures before the system screens (Google Play policy, P11.5) -->
+    <string name="disclosure_usage_title">Allow usage access?</string>
+    <string name="disclosure_usage_body">Disturb Me will read which app is on your screen and for how long.\n\nIt uses this only to count time on the apps you choose to limit, and to show the Cover screen when a limit is reached.\n\nThis information stays on your phone. It is never shared or sent anywhere: Disturb Me has no internet access.\n\nOn the next screen, find Disturb Me and turn it on.</string>
+    <string name="disclosure_overlay_title">Allow Disturb Me to appear on top?</string>
+    <string name="disclosure_overlay_body">Disturb Me will draw the Cover screen over other apps at prayer time, during focus time or when an app limit is reached, so you take a break.\n\nCalls and messages always stay available. Covers longer than an hour always keep an Emergency button.\n\nDisturb Me does not read or record what other apps show.\n\nOn the next screen, turn on “Allow display over other apps”.</string>
+    <string name="disclosure_continue">Continue</string>
+    <string name="disclosure_not_now">Not now</string>
 </resources>

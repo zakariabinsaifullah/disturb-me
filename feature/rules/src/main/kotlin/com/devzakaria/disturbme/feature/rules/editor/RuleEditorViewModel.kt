@@ -28,8 +28,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** An app in the picker. */
-data class AppChoice(val packageName: String, val label: String, val icon: ImageBitmap?)
+/** An app in the picker. Icons load lazily per row ([RuleEditorViewModel.iconFor]). */
+data class AppChoice(val packageName: String, val label: String)
 
 enum class EditorMessage { TEST_NEEDS_OVERLAY }
 
@@ -46,7 +46,15 @@ data class EditorUiState(
     val message: EditorMessage? = null,
     /** Set when the screen should close (saved, duplicated, deleted). */
     val done: Boolean = false,
+    /** Opened without a kind (Home's "Create a rule"): ask what the rule should do first. */
+    val choosingKind: Boolean = false,
+    /** The draft as it was when the screen opened, to tell whether leaving would lose changes. */
+    val initial: RuleDraft? = null,
+    /** The user tried to continue with something missing: now say what (not before they've had a chance). */
+    val showProblems: Boolean = false,
 ) {
+    val hasChanges: Boolean get() = draft != null && draft != initial
+
     val isNew: Boolean get() = draft?.isNew != false
 
     /** Problems that block leaving the current create step. */
@@ -86,17 +94,14 @@ class RuleEditorViewModel @Inject constructor(
             val s = settings.current()
             val existing = route.ruleId.takeIf { it != 0L }?.let { rules.getRule(it) }
             val draft = existing?.let(RuleDraft::from)
-                ?: RuleDraft.new(
-                    TriggerKind.valueOf(
-                        route.kind.ifEmpty {
-                            TriggerKind.APP_LIMIT.name
-                        },
-                    ),
-                    route.defaultName,
-                )
+                ?: route.kind.takeIf {
+                    it.isNotEmpty()
+                }?.let { RuleDraft.new(TriggerKind.valueOf(it), route.defaultName) }
             _state.update {
                 it.copy(
                     draft = draft,
+                    initial = draft,
+                    choosingKind = draft == null,
                     use24Hour = s.use24HourClock,
                     digits = s.digits,
                     pausedUntil = existing?.pausedUntil,
@@ -106,13 +111,18 @@ class RuleEditorViewModel @Inject constructor(
         }
     }
 
+    fun chooseKind(kind: TriggerKind, defaultName: String) = _state.update {
+        val draft = RuleDraft.new(kind, defaultName)
+        it.copy(draft = draft, initial = draft, choosingKind = false, step = 0)
+    }
+
     fun update(transform: (RuleDraft) -> RuleDraft) = _state.update { s -> s.copy(draft = s.draft?.let(transform)) }
 
     fun next() = _state.update {
         if (it.stepProblems.isEmpty()) {
-            it.copy(step = (it.step + 1).coerceAtMost(EditorUiState.STEPS - 1))
+            it.copy(step = (it.step + 1).coerceAtMost(EditorUiState.STEPS - 1), showProblems = false)
         } else {
-            it
+            it.copy(showProblems = true)
         }
     }
 
@@ -124,7 +134,11 @@ class RuleEditorViewModel @Inject constructor(
     }
 
     fun save() {
-        val draft = _state.value.draft?.takeIf { it.isValid } ?: return
+        val draft = _state.value.draft ?: return
+        if (!draft.isValid) {
+            _state.update { it.copy(showProblems = true) }
+            return
+        }
         viewModelScope.launch {
             rules.save(draft.toRule())
             _state.update { it.copy(done = true) }
@@ -174,15 +188,21 @@ class RuleEditorViewModel @Inject constructor(
     private suspend fun loadApps() {
         val (popular, all) = withContext(Dispatchers.IO) {
             val presets = AppPresets.all.filter { apps.isInstalled(it.packageName) }
-                .map { AppChoice(it.packageName, apps.label(it.packageName) ?: it.name, iconOf(it.packageName)) }
+                .map { AppChoice(it.packageName, apps.label(it.packageName) ?: it.name) }
             val presetSet = presets.map { it.packageName }.toSet()
             val rest = apps.launchable()
                 .filter { it.packageName !in presetSet }
-                .map { AppChoice(it.packageName, it.label, iconOf(it.packageName)) }
+                .map { AppChoice(it.packageName, it.label) }
             presets to rest
         }
         _state.update { it.copy(popular = popular, apps = all) }
     }
+
+    private val icons = java.util.concurrent.ConcurrentHashMap<String, ImageBitmap>()
+
+    /** One app's icon, decoded off the main thread the first time a row shows it, then cached. */
+    suspend fun iconFor(pkg: String): ImageBitmap? =
+        icons[pkg] ?: withContext(Dispatchers.IO) { iconOf(pkg) }?.also { icons[pkg] = it }
 
     private fun iconOf(pkg: String): ImageBitmap? =
         runCatching { apps.icon(pkg)?.toBitmap(ICON_PX, ICON_PX)?.asImageBitmap() }.getOrNull()

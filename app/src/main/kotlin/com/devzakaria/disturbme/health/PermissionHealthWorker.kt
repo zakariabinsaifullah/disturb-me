@@ -20,10 +20,14 @@ import androidx.work.WorkerParameters
 import com.devzakaria.disturbme.MainActivity
 import com.devzakaria.disturbme.R
 import com.devzakaria.disturbme.core.common.permission.PermissionChecker
+import com.devzakaria.disturbme.core.data.repository.ActivityRepository
 import com.devzakaria.disturbme.core.data.repository.RuleRepository
+import com.devzakaria.disturbme.core.data.repository.UsageRepository
 import com.devzakaria.disturbme.core.model.PermissionRequirements
+import com.devzakaria.disturbme.core.model.time.DmClock
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import java.time.Duration
 import java.util.concurrent.TimeUnit
 
 /**
@@ -36,8 +40,14 @@ class PermissionHealthWorker @AssistedInject constructor(
     @Assisted params: WorkerParameters,
     private val rules: RuleRepository,
     private val checker: PermissionChecker,
+    private val usage: UsageRepository,
+    private val activity: ActivityRepository,
+    private val clock: DmClock,
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        // Housekeeping: Insights needs two weeks of sessions; the log is kept a year.
+        usage.pruneSessions(clock.now().minus(Duration.ofDays(SESSION_DAYS)))
+        activity.pruneLog(clock.now().minus(Duration.ofDays(LOG_DAYS)))
         val missing = PermissionRequirements.missingForRules(rules.getEnabledRules(), checker.granted())
         val manager = NotificationManagerCompat.from(applicationContext)
         val allowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
@@ -56,7 +66,7 @@ class PermissionHealthWorker @AssistedInject constructor(
     }
 
     private fun notification(count: Int) = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-        .setSmallIcon(R.drawable.ic_launcher_monochrome)
+        .setSmallIcon(com.devzakaria.disturbme.engine.disturb.R.drawable.ic_disturb)
         .setContentTitle(applicationContext.getString(R.string.health_title))
         .setContentText(applicationContext.resources.getQuantityString(R.plurals.health_body, count, count))
         .setContentIntent(
@@ -76,6 +86,8 @@ class PermissionHealthWorker @AssistedInject constructor(
         private const val WORK_NAME = "permission-health"
         private const val NOTIFICATION_ID = 1001
         private const val INTERVAL_HOURS = 6L
+        private const val SESSION_DAYS = 30L
+        private const val LOG_DAYS = 365L
         const val CHANNEL_ID = "status"
 
         /** Creates the "App status" channel. Safe to call on every start. */

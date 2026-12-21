@@ -89,4 +89,8 @@
         <item quantity="other">%d h</item>
     </plurals>
     <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="verse_partial">%1$s (part)</string>
+    <string name="starter_prayer_name">5 waqt Salah</string>
+    <string name="starter_social_name">Social media limit</string>
+    <string name="starter_focus_name">Study time</string>
 </resources>

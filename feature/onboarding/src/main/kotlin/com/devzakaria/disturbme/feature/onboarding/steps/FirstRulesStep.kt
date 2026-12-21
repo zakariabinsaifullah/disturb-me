@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.devzakaria.disturbme.core.designsystem.component.SelectableOptionCard
 import com.devzakaria.disturbme.core.designsystem.icon.DmIcons
 import com.devzakaria.disturbme.core.model.Goal
+import com.devzakaria.disturbme.core.ui.R as UiR
 import com.devzakaria.disturbme.feature.onboarding.R
 
 /** P3.12: one ready-made rule per goal, all ticked; untick to skip. */
@@ -22,7 +23,7 @@ internal fun FirstRulesStep(
     StepScaffold(stringResource(R.string.onb_rules_title), stringResource(R.string.onb_rules_subtitle), modifier) {
         if (Goal.PRAYER in goals) {
             SelectableOptionCard(
-                title = stringResource(R.string.starter_prayer_name),
+                title = stringResource(UiR.string.starter_prayer_name),
                 description = stringResource(R.string.starter_prayer_desc),
                 icon = DmIcons.Mosque,
                 selected = Goal.PRAYER in selected,
@@ -32,7 +33,7 @@ internal fun FirstRulesStep(
         }
         if (Goal.LESS_SOCIAL in goals) {
             SelectableOptionCard(
-                title = stringResource(R.string.starter_social_name),
+                title = stringResource(UiR.string.starter_social_name),
                 description = stringResource(R.string.starter_social_desc),
                 icon = Icons.Rounded.PhoneAndroid,
                 selected = Goal.LESS_SOCIAL in selected,
@@ -42,7 +43,7 @@ internal fun FirstRulesStep(
         }
         if (Goal.FOCUS in goals) {
             SelectableOptionCard(
-                title = stringResource(R.string.starter_focus_name),
+                title = stringResource(UiR.string.starter_focus_name),
                 description = stringResource(R.string.starter_focus_desc),
                 icon = Icons.Rounded.MenuBook,
                 selected = Goal.FOCUS in selected,
