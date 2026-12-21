@@ -99,7 +99,7 @@ private fun DayCell(date: LocalDate, state: InsightsUiState, digits: com.devzaka
             .clip(MaterialTheme.shapes.small)
             .background(if (isToday) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             .semantics(mergeDescendants = true) {
-                contentDescription = "${date.dayOfMonth}: $description"
+                contentDescription = "${date.dayOfMonth.toString().withDigits(digits)}: $description"
             }
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

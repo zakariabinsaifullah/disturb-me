@@ -33,6 +33,7 @@ import com.devzakaria.disturbme.feature.rules.RuleEditorRoute
 import com.devzakaria.disturbme.feature.settings.LicencesRoute
 import com.devzakaria.disturbme.feature.settings.PrivacyRoute
 import com.devzakaria.disturbme.feature.settings.R as SettingsR
+import com.devzakaria.disturbme.feature.settings.ReliabilityRoute
 import com.devzakaria.disturbme.feature.settings.SettingsRoute
 import com.devzakaria.disturbme.navigation.DisturbMeNavHost
 import com.devzakaria.disturbme.navigation.TopLevelDestination
@@ -153,6 +154,7 @@ private fun NavDestination?.titleRes(tab: TopLevelDestination?): Int = when {
     this?.hasRoute(SettingsRoute::class) == true -> R.string.action_settings
     this?.hasRoute(PrivacyRoute::class) == true -> SettingsR.string.privacy_title
     this?.hasRoute(LicencesRoute::class) == true -> SettingsR.string.licences_title
+    this?.hasRoute(ReliabilityRoute::class) == true -> SettingsR.string.rel_title
     this?.hasRoute(DebugMenuRoute::class) == true -> R.string.debug_menu_title
     this?.hasRoute(CatalogRoute::class) == true -> R.string.debug_tool_components
     this?.hasRoute(PermissionsRoute::class) == true -> R.string.permissions_title

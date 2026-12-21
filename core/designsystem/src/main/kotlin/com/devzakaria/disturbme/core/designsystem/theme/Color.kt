@@ -33,7 +33,7 @@ internal val CoralLight = Color(0xFFF08C77)
 // Semantic colours (execution.md: success = prayed on time, warning = near a limit, danger = Emergency/over limit)
 internal val SuccessLight = Color(0xFF1E7B5C)
 internal val SuccessContainerLight = Color(0xFFD3F0E2)
-internal val WarningLight = Color(0xFF9C6514) // darker than the plan's amber so label text passes AA
+internal val WarningLight = Color(0xFF915E13) // darker than the plan's amber so badge text passes AA on its container
 internal val WarningContainerLight = Color(0xFFFBEBCB)
 internal val DangerLight = Color(0xFFB4472F) // Coral deepened for text and badges (AA on light surfaces)
 internal val DangerContainerLight = Color(0xFFF9DED7)

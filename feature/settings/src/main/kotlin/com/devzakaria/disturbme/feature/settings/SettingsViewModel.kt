@@ -37,11 +37,15 @@ class SettingsViewModel @Inject constructor(
 
     /** The per-app language API switches without a restart (and survives one). */
     fun setLanguage(language: AppLanguage) {
-        LanguageController.apply(language)
+        LanguageController.apply(language, state.value.settings?.digits ?: DigitPreference.AUTO)
         update { it.copy(language = language) }
     }
 
-    fun setDigits(digits: DigitPreference) = update { it.copy(digits = digits) }
+    /** Also re-applies the locale, so numbers inside sentences ("২৫ মিনিট") follow the choice (P10.4). */
+    fun setDigits(digits: DigitPreference) {
+        LanguageController.apply(state.value.settings?.language ?: LanguageController.current(), digits)
+        update { it.copy(digits = digits) }
+    }
 
     fun setTheme(theme: ThemePreference) = update { it.copy(theme = theme) }
 

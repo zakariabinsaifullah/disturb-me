@@ -33,13 +33,19 @@ class SystemEventsReceiver : BroadcastReceiver() {
     }
 
     private companion object {
-        val CLEARS_ALARMS = setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED)
-        val HANDLED = setOf(
+        /** Some Xiaomi and HTC phones send these after a fast boot instead of BOOT_COMPLETED. */
+        const val QUICKBOOT = "android.intent.action.QUICKBOOT_POWERON"
+        const val HTC_QUICKBOOT = "com.htc.intent.action.QUICKBOOT_POWERON"
+        val CLEARS_ALARMS = setOf(
             Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            QUICKBOOT,
+            HTC_QUICKBOOT,
+        )
+        val HANDLED = CLEARS_ALARMS + setOf(
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_DATE_CHANGED,
-            Intent.ACTION_MY_PACKAGE_REPLACED,
             "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED",
         )
     }

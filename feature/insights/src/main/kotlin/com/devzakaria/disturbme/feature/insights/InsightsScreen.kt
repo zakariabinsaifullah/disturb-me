@@ -6,12 +6,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -84,8 +86,9 @@ internal fun InsightsScreen(
 @Composable
 private fun TopStats(week: WeekStats) {
     val digits = currentDigitStyle()
-    Row(horizontalArrangement = Arrangement.spacedBy(DmTheme.spacing.md)) {
-        DmCard(Modifier.weight(1f).height(176.dp)) {
+    // Equal heights that grow with large text (P10.9) instead of a fixed 176 dp that clipped it.
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(DmTheme.spacing.md)) {
+        DmCard(Modifier.weight(1f).fillMaxHeight().heightIn(min = 176.dp)) {
             Icon(Icons.Rounded.Savings, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Box(Modifier.weight(1f))
             Text(
@@ -101,7 +104,7 @@ private fun TopStats(week: WeekStats) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        DmCard(Modifier.weight(1f).height(176.dp)) {
+        DmCard(Modifier.weight(1f).fillMaxHeight().heightIn(min = 176.dp)) {
             Column(
                 Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,

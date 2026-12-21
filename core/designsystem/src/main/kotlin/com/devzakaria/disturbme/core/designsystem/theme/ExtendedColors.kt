@@ -39,7 +39,7 @@ internal val LightExtendedColors = DmExtendedColors(
     glass = Color.White.copy(alpha = 0.16f),
     glassBorder = Color.White.copy(alpha = 0.28f),
     onSky = Color.White,
-    onSkyMuted = Color.White.copy(alpha = 0.78f),
+    onSkyMuted = Color.White.copy(alpha = 0.85f),
 )
 
 internal val DarkExtendedColors = DmExtendedColors(
@@ -55,7 +55,7 @@ internal val DarkExtendedColors = DmExtendedColors(
     glass = Color.White.copy(alpha = 0.10f),
     glassBorder = Color.White.copy(alpha = 0.18f),
     onSky = Color.White,
-    onSkyMuted = Color.White.copy(alpha = 0.74f),
+    onSkyMuted = Color.White.copy(alpha = 0.85f),
 )
 
 val LocalDmColors = staticCompositionLocalOf { LightExtendedColors }

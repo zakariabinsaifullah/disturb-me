@@ -17,6 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.devzakaria.disturbme.core.designsystem.component.DmButton
 import com.devzakaria.disturbme.core.designsystem.component.DmButtonStyle
+import com.devzakaria.disturbme.core.i18n.DigitStyle
+import com.devzakaria.disturbme.core.i18n.withDigits
 import com.devzakaria.disturbme.core.model.EmergencyReason
 import com.devzakaria.disturbme.core.model.PrayerStatus
 import com.devzakaria.disturbme.core.ui.labelRes
@@ -105,7 +107,7 @@ internal fun ColumnScope.CheckIn(state: CoverUiState, colors: CoverColors, actio
     Spacer(Modifier.weight(1f).height(24.dp))
 }
 
-internal fun verseReference(text: CoverText.Ayah, bangla: Boolean): String {
+internal fun verseReference(text: CoverText.Ayah, bangla: Boolean, digits: DigitStyle): String {
     val surah = if (bangla) text.verse.surahNameBangla else text.verse.surahNameEnglish
-    return "$surah ${text.verse.surah}:${text.verse.ayah}"
+    return "$surah ${"${text.verse.surah}:${text.verse.ayah}".withDigits(digits)}"
 }

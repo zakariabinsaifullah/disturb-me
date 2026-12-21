@@ -77,6 +77,7 @@ class MonitorService : Service() {
             0
         }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(emptyList()), type)
+        MonitorStatus.running = true
         if (!started) {
             started = true
             scope.launch { run() }
@@ -85,6 +86,7 @@ class MonitorService : Service() {
     }
 
     override fun onDestroy() {
+        MonitorStatus.running = false
         scope.cancel()
         super.onDestroy()
     }
@@ -199,4 +201,10 @@ class MonitorService : Service() {
         const val MILLIS_PER_MINUTE = 60_000L
         const val SUMMARY_APPS = 3
     }
+}
+
+/** Whether the usage monitor is running in this process, for the Reliability check (P9.5). */
+object MonitorStatus {
+    @Volatile
+    var running: Boolean = false
 }

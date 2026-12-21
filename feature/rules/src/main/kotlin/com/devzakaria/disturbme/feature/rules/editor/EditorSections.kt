@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -227,7 +228,13 @@ internal fun SwitchRow(
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    Row(Modifier.alpha(if (enabled) 1f else DISABLED_ALPHA), verticalAlignment = Alignment.CenterVertically) {
+    // The whole row is the switch, so TalkBack reads "Notification, A gentle reminder…, switch, on".
+    Row(
+        Modifier
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
+            .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
             Text(
@@ -236,7 +243,7 @@ internal fun SwitchRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        DmSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+        DmSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
 

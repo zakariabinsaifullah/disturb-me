@@ -34,6 +34,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -147,18 +149,25 @@ internal fun RulesScreen(
                 }
             }
         }
-        ExtendedFloatingActionButton(
-            onClick = onCreate,
-            icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
-            text = { Text(stringResource(R.string.rules_new), style = MaterialTheme.typography.labelLarge) },
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            shape = MaterialTheme.shapes.large,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(DmTheme.spacing.screen),
-        )
+        NewRuleButton(onCreate, Modifier.align(Alignment.BottomEnd))
     }
+}
+
+/** Always labelled, so TalkBack names it even while it is collapsed to an icon (P10.8). */
+@Composable
+private fun NewRuleButton(onCreate: () -> Unit, modifier: Modifier = Modifier) {
+    val newRule = stringResource(R.string.rules_new)
+    ExtendedFloatingActionButton(
+        onClick = onCreate,
+        icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
+        text = { Text(stringResource(R.string.rules_new), style = MaterialTheme.typography.labelLarge) },
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier
+            .padding(DmTheme.spacing.screen)
+            .semantics { contentDescription = newRule },
+    )
 }
 
 @Composable
@@ -239,7 +248,9 @@ private fun RuleCard(
             DmSwitch(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
-                modifier = Modifier.testTag("rule_switch_${row.rule.id}"),
+                modifier = Modifier
+                    .testTag("rule_switch_${row.rule.id}")
+                    .semantics { contentDescription = row.rule.name },
             )
         }
     }

@@ -42,6 +42,6 @@
     <string name="home_pause_confirm">থামান</string>
     <string name="home_pause_keep">চালু রাখুন</string>
     <string name="home_empty_title">প্রথম রুলটি ঠিক করুন</string>
-    <string name="home_empty_body">কখন ডিস্টার্ব মি থামাবে বেছে নিন: নামাজের সময়, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
+    <string name="home_empty_body">কখন Disturb Me থামাবে বেছে নিন: নামাজের সময়, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
     <string name="home_create_rule">রুল তৈরি করুন</string>
 </resources>

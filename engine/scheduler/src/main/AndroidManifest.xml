@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Prayer alarms at the exact minute (user grant on Android 14+; checked before every use). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- The Reliability check's test reminder (P9.5); checked before posting. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application>
         <receiver
@@ -12,10 +14,17 @@
             android:exported="false" />
 
         <receiver
+            android:name=".TestAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".SystemEventsReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!-- Some Xiaomi, HTC and other phones send these after a fast boot instead. -->
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.DATE_CHANGED" />

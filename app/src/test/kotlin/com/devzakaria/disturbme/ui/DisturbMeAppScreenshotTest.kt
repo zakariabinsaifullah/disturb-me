@@ -156,4 +156,17 @@ class DisturbMeAppScreenshotTest {
         },
         marker = "Step 1 of 4" to "",
     )
+
+    @Test
+    fun reliabilityLightEnglish() = captureScreen(
+        "reliability_light_en",
+        darkTheme = false,
+        bangla = false,
+        open = {
+            openSettings(false)
+            compose.waitForText("Reliability check")
+            compose.onNodeWithText("Reliability check").performClick()
+        },
+        marker = "Test a reminder" to "",
+    )
 }

@@ -40,4 +40,65 @@
     <string name="privacy_body">Everything Disturb Me knows stays on this phone.\n\n• Your rules, prayer check-ins, app usage times and Emergency notes are stored only in the app’s private storage.\n\n• Disturb Me does not ask for internet access, so it cannot send anything anywhere. There are no ads, no accounts and no analytics.\n\n• Usage access is used only to see which app is in front, to count time on the apps you limited.\n\n• If you allow location, your approximate position (to within a few kilometres) is read once and saved on this phone to calculate prayer times. It never leaves the phone.\n\n• Uninstalling the app deletes everything.</string>
     <string name="licences_title">Open-source licences</string>
     <string name="licences_intro">Disturb Me is built with these open-source works. Thank you to their authors.</string>
+    <!-- Reliability check (P9.5) and brand guides (P9.3) -->
+    <string name="settings_reliability">Reliability check</string>
+    <string name="settings_reliability_body">Test that reminders arrive on time on this phone</string>
+    <string name="rel_title">Reliability check</string>
+    <string name="rel_intro">Some phones close apps in the background to save battery. This page checks that your reminders will still arrive, and shows how to fix it if not.</string>
+    <string name="rel_permissions_ok">All permissions your rules need are allowed</string>
+    <plurals name="rel_permissions_missing">
+        <item quantity="one">%d permission is off</item>
+        <item quantity="other">%d permissions are off</item>
+    </plurals>
+    <string name="rel_fix">Fix</string>
+    <plurals name="rel_alarms">
+        <item quantity="one">%d reminder set for the next 2 days</item>
+        <item quantity="other">%d reminders set for the next 2 days</item>
+    </plurals>
+    <plurals name="rel_alarms_missing">
+        <item quantity="one">%d of them was removed by the phone</item>
+        <item quantity="other">%d of them were removed by the phone</item>
+    </plurals>
+    <string name="rel_alarms_inexact">Exact alarms are off, so reminders may come a few minutes late.</string>
+    <string name="rel_check_now">Check now</string>
+    <string name="rel_healed_none">Everything was in place.</string>
+    <plurals name="rel_healed">
+        <item quantity="one">Restored %d reminder.</item>
+        <item quantity="other">Restored %d reminders.</item>
+    </plurals>
+    <string name="rel_monitor_on">App limits are being watched</string>
+    <string name="rel_monitor_off">App limits are not being watched right now</string>
+    <string name="rel_watchdog">Last background check: %1$s</string>
+    <string name="rel_watchdog_never">The background check hasn’t run yet. It runs every 15 minutes.</string>
+    <string name="rel_test_title">Test a reminder</string>
+    <string name="rel_test_body">We’ll send a test reminder in 1 minute, the same way a prayer reminder is sent. Lock the phone while you wait to test sleep mode too.</string>
+    <string name="rel_test_start">Send a test in 1 minute</string>
+    <string name="rel_test_waiting">Waiting… due in %1$s</string>
+    <plurals name="rel_test_on_time">
+        <item quantity="one">Arrived on time (%d second after). Reminders work on this phone.</item>
+        <item quantity="other">Arrived on time (%d seconds after). Reminders work on this phone.</item>
+    </plurals>
+    <string name="rel_test_late">Arrived %1$s late. Follow the steps below so reminders come on time.</string>
+    <string name="rel_test_missed">It didn’t arrive. Your phone is stopping Disturb Me: follow the steps below, then test again.</string>
+    <string name="rel_guide_title">Steps for %1$s phones</string>
+    <string name="rel_guide_title_other">Steps for your phone</string>
+    <string name="rel_open_autostart">Open autostart settings</string>
+    <string name="rel_open_app_settings">Open Disturb Me’s settings</string>
+    <string name="brand_xiaomi" translatable="false">Xiaomi, Redmi, POCO</string>
+    <string name="brand_samsung" translatable="false">Samsung</string>
+    <string name="brand_oppo" translatable="false">Oppo, Realme</string>
+    <string name="brand_oneplus" translatable="false">OnePlus</string>
+    <string name="brand_vivo" translatable="false">Vivo, iQOO</string>
+    <string name="brand_transsion" translatable="false">Tecno, Infinix, itel</string>
+    <string name="brand_huawei" translatable="false">Huawei, Honor</string>
+    <string name="brand_walton" translatable="false">Walton, Symphony</string>
+    <string name="guide_xiaomi">1. Settings → Apps → Manage apps → Disturb Me → turn on Autostart.\n2. On the same page: Battery saver → No restrictions.\n3. Open recent apps, press and hold Disturb Me, and tap the lock so it isn’t cleared.</string>
+    <string name="guide_samsung">1. Settings → Apps → Disturb Me → Battery → Unrestricted.\n2. Settings → Battery → Background usage limits → Never sleeping apps → add Disturb Me.\n3. On the same page, turn off “Put unused apps to sleep”.</string>
+    <string name="guide_oppo">1. Settings → Apps → App management → Disturb Me → Battery usage → allow background activity and auto launch.\n2. Open recent apps, press and hold Disturb Me, and lock it.</string>
+    <string name="guide_oneplus">1. Settings → Apps → Disturb Me → Battery → Unrestricted.\n2. Open recent apps and lock Disturb Me.</string>
+    <string name="guide_vivo">1. Settings → Battery → Background power consumption → Disturb Me → allow high background usage.\n2. i Manager → App manager → Autostart → turn on Disturb Me.\n3. Lock Disturb Me in recent apps.</string>
+    <string name="guide_transsion">1. Open Phone Master → Auto-start management → turn on Disturb Me.\n2. Settings → Battery → app power saving → Disturb Me → no restriction.\n3. Lock Disturb Me in recent apps.</string>
+    <string name="guide_huawei">1. Settings → Battery → App launch → Disturb Me → Manage manually.\n2. Turn on Auto-launch, Secondary launch and Run in background.</string>
+    <string name="guide_walton">1. Settings → Apps → Disturb Me → Battery → Unrestricted (or “Don’t optimise”).\n2. Don’t use “cleaner” or “booster” apps on Disturb Me.\n3. If your phone has a lock in recent apps, lock Disturb Me.</string>
+    <string name="guide_other">1. Settings → Apps → Disturb Me → Battery → Unrestricted (or “Don’t optimise”).\n2. Don’t use “cleaner” apps on Disturb Me.</string>
 </resources>

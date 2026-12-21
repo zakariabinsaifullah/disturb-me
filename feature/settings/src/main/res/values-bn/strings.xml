@@ -15,7 +15,7 @@
     <string name="settings_prayer">নামাজ</string>
     <string name="settings_prayer_times">নামাজের সময় আর জায়গা</string>
     <string name="settings_prayer_times_body">জায়গা, হিসাবের পদ্ধতি, আসরের সময়, সমন্বয়</string>
-    <string name="settings_protection">ডিস্টার্ব মি চালু রাখুন</string>
+    <string name="settings_protection">Disturb Me চালু রাখুন</string>
     <string name="settings_permissions">অনুমতি</string>
     <string name="settings_permissions_ok">আপনার রুলের সব অনুমতি দেওয়া আছে</string>
     <plurals name="settings_permissions_missing">
@@ -23,17 +23,69 @@
         <item quantity="other">%dটি অনুমতি দেখা দরকার</item>
     </plurals>
     <string name="settings_battery">ব্যাটারি গাইড</string>
-    <string name="settings_battery_body">ব্যাটারি বাঁচাতে ফোন যেন ডিস্টার্ব মি বন্ধ না করে</string>
+    <string name="settings_battery_body">ব্যাটারি বাঁচাতে ফোন যেন Disturb Me বন্ধ না করে</string>
     <string name="settings_about">অ্যাপ সম্পর্কে</string>
     <string name="settings_version">ভার্সন %1$s</string>
     <string name="settings_privacy">গোপনীয়তা</string>
-    <string name="settings_privacy_body">ডিস্টার্ব মি কী রাখে, আর কোথায়</string>
+    <string name="settings_privacy_body">Disturb Me কী রাখে, আর কোথায়</string>
     <string name="settings_licences">ওপেন-সোর্স লাইসেন্স</string>
     <string name="settings_feedback">মতামত পাঠান</string>
     <string name="settings_feedback_body">গিটহাবে সমস্যা জানান বা নতুন আইডিয়া দিন</string>
 
     <string name="privacy_title">গোপনীয়তা</string>
-    <string name="privacy_body">ডিস্টার্ব মি যা জানে, সব এই ফোনেই থাকে।\n\n• আপনার রুল, নামাজের চেক-ইন, অ্যাপ ব্যবহারের সময় আর ইমার্জেন্সির কারণ শুধু অ্যাপের নিজস্ব স্টোরেজে রাখা হয়।\n\n• ডিস্টার্ব মি ইন্টারনেটের অনুমতি চায় না, তাই কোথাও কিছু পাঠাতে পারে না। কোনো বিজ্ঞাপন, অ্যাকাউন্ট বা অ্যানালিটিক্স নেই।\n\n• ইউসেজ অ্যাক্সেস শুধু সামনে কোন অ্যাপ খোলা তা দেখতে ব্যবহার হয়, যাতে লিমিট দেওয়া অ্যাপের সময় গোনা যায়।\n\n• আপনি লোকেশনের অনুমতি দিলে আপনার আনুমানিক অবস্থান (কয়েক কিলোমিটারের মধ্যে) একবার পড়ে নামাজের সময় হিসাবের জন্য এই ফোনে রাখা হয়। এটা কখনো ফোনের বাইরে যায় না।\n\n• অ্যাপ আনইনস্টল করলে সব মুছে যায়।</string>
+    <string name="privacy_body">Disturb Me যা জানে, সব এই ফোনেই থাকে।\n\n• আপনার রুল, নামাজের চেক-ইন, অ্যাপ ব্যবহারের সময় আর ইমার্জেন্সির কারণ শুধু অ্যাপের নিজস্ব স্টোরেজে রাখা হয়।\n\n• Disturb Me ইন্টারনেটের অনুমতি চায় না, তাই কোথাও কিছু পাঠাতে পারে না। কোনো বিজ্ঞাপন, অ্যাকাউন্ট বা অ্যানালিটিক্স নেই।\n\n• ইউসেজ অ্যাক্সেস শুধু সামনে কোন অ্যাপ খোলা তা দেখতে ব্যবহার হয়, যাতে লিমিট দেওয়া অ্যাপের সময় গোনা যায়।\n\n• আপনি লোকেশনের অনুমতি দিলে আপনার আনুমানিক অবস্থান (কয়েক কিলোমিটারের মধ্যে) একবার পড়ে নামাজের সময় হিসাবের জন্য এই ফোনে রাখা হয়। এটা কখনো ফোনের বাইরে যায় না।\n\n• অ্যাপ আনইনস্টল করলে সব মুছে যায়।</string>
     <string name="licences_title">ওপেন-সোর্স লাইসেন্স</string>
-    <string name="licences_intro">ডিস্টার্ব মি এই ওপেন-সোর্স কাজগুলো দিয়ে তৈরি। এদের নির্মাতাদের ধন্যবাদ।</string>
+    <string name="licences_intro">Disturb Me এই ওপেন-সোর্স কাজগুলো দিয়ে তৈরি। এদের নির্মাতাদের ধন্যবাদ।</string>
+    <string name="settings_reliability">নির্ভরযোগ্যতা যাচাই</string>
+    <string name="settings_reliability_body">এই ফোনে রিমাইন্ডার ঠিক সময়ে আসে কি না পরীক্ষা করুন</string>
+    <string name="rel_title">নির্ভরযোগ্যতা যাচাই</string>
+    <string name="rel_intro">কিছু ফোন ব্যাটারি বাঁচাতে ব্যাকগ্রাউন্ডের অ্যাপ বন্ধ করে দেয়। এই পাতা দেখে নেয় আপনার রিমাইন্ডার ঠিকমতো আসবে কি না, আর না এলে কীভাবে ঠিক করবেন।</string>
+    <string name="rel_permissions_ok">আপনার রুলের সব অনুমতি দেওয়া আছে</string>
+    <plurals name="rel_permissions_missing">
+        <item quantity="one">%dটি অনুমতি বন্ধ</item>
+        <item quantity="other">%dটি অনুমতি বন্ধ</item>
+    </plurals>
+    <string name="rel_fix">ঠিক করুন</string>
+    <plurals name="rel_alarms">
+        <item quantity="one">আগামী ২ দিনের জন্য %dটি রিমাইন্ডার ঠিক করা আছে</item>
+        <item quantity="other">আগামী ২ দিনের জন্য %dটি রিমাইন্ডার ঠিক করা আছে</item>
+    </plurals>
+    <plurals name="rel_alarms_missing">
+        <item quantity="one">এর মধ্যে %dটি ফোন মুছে দিয়েছে</item>
+        <item quantity="other">এর মধ্যে %dটি ফোন মুছে দিয়েছে</item>
+    </plurals>
+    <string name="rel_alarms_inexact">ঠিক সময়ের অ্যালার্ম বন্ধ, তাই রিমাইন্ডার কয়েক মিনিট দেরিতে আসতে পারে।</string>
+    <string name="rel_check_now">এখনই যাচাই করুন</string>
+    <string name="rel_healed_none">সব ঠিক আছে।</string>
+    <plurals name="rel_healed">
+        <item quantity="one">%dটি রিমাইন্ডার আবার ঠিক করা হয়েছে।</item>
+        <item quantity="other">%dটি রিমাইন্ডার আবার ঠিক করা হয়েছে।</item>
+    </plurals>
+    <string name="rel_monitor_on">অ্যাপ লিমিট নজরে রাখা হচ্ছে</string>
+    <string name="rel_monitor_off">এই মুহূর্তে অ্যাপ লিমিট নজরে রাখা হচ্ছে না</string>
+    <string name="rel_watchdog">শেষ ব্যাকগ্রাউন্ড যাচাই: %1$s</string>
+    <string name="rel_watchdog_never">ব্যাকগ্রাউন্ড যাচাই এখনো চলেনি। এটি প্রতি ১৫ মিনিটে চলে।</string>
+    <string name="rel_test_title">একটি রিমাইন্ডার পরীক্ষা করুন</string>
+    <string name="rel_test_body">১ মিনিট পরে একটি পরীক্ষার রিমাইন্ডার পাঠানো হবে, ঠিক নামাজের রিমাইন্ডারের মতো করে। অপেক্ষার সময় ফোন লক করে রাখলে স্লিপ মোডও পরীক্ষা হবে।</string>
+    <string name="rel_test_start">১ মিনিটে পরীক্ষা পাঠান</string>
+    <string name="rel_test_waiting">অপেক্ষা… আর %1$s</string>
+    <plurals name="rel_test_on_time">
+        <item quantity="one">ঠিক সময়ে এসেছে (%d সেকেন্ড পরে)। এই ফোনে রিমাইন্ডার কাজ করছে।</item>
+        <item quantity="other">ঠিক সময়ে এসেছে (%d সেকেন্ড পরে)। এই ফোনে রিমাইন্ডার কাজ করছে।</item>
+    </plurals>
+    <string name="rel_test_late">%1$s দেরিতে এসেছে। রিমাইন্ডার ঠিক সময়ে পেতে নিচের ধাপগুলো দেখুন।</string>
+    <string name="rel_test_missed">আসেনি। আপনার ফোন Disturb Me বন্ধ করে দিচ্ছে: নিচের ধাপগুলো করে আবার পরীক্ষা করুন।</string>
+    <string name="rel_guide_title">%1$s ফোনের জন্য ধাপ</string>
+    <string name="rel_guide_title_other">আপনার ফোনের জন্য ধাপ</string>
+    <string name="rel_open_autostart">অটোস্টার্ট সেটিংস খুলুন</string>
+    <string name="rel_open_app_settings">Disturb Me-র সেটিংস খুলুন</string>
+    <string name="guide_xiaomi">১. সেটিংস → অ্যাপস → ম্যানেজ অ্যাপস → Disturb Me → অটোস্টার্ট চালু করুন।\n২. একই পাতায়: ব্যাটারি সেভার → নো রেস্ট্রিকশনস।\n৩. রিসেন্ট অ্যাপস খুলে Disturb Me চেপে ধরে লক করুন, যাতে মুছে না যায়।</string>
+    <string name="guide_samsung">১. সেটিংস → অ্যাপস → Disturb Me → ব্যাটারি → আনরেস্ট্রিক্টেড।\n২. সেটিংস → ব্যাটারি → ব্যাকগ্রাউন্ড ইউসেজ লিমিটস → নেভার স্লিপিং অ্যাপস → Disturb Me যোগ করুন।\n৩. একই পাতায় “পুট আনইউজড অ্যাপস টু স্লিপ” বন্ধ করুন।</string>
+    <string name="guide_oppo">১. সেটিংস → অ্যাপস → অ্যাপ ম্যানেজমেন্ট → Disturb Me → ব্যাটারি ইউসেজ → ব্যাকগ্রাউন্ড অ্যাক্টিভিটি আর অটো লঞ্চ চালু করুন।\n২. রিসেন্ট অ্যাপসে Disturb Me চেপে ধরে লক করুন।</string>
+    <string name="guide_oneplus">১. সেটিংস → অ্যাপস → Disturb Me → ব্যাটারি → আনরেস্ট্রিক্টেড।\n২. রিসেন্ট অ্যাপসে Disturb Me লক করুন।</string>
+    <string name="guide_vivo">১. সেটিংস → ব্যাটারি → ব্যাকগ্রাউন্ড পাওয়ার কনজাম্পশন → Disturb Me → হাই ব্যাকগ্রাউন্ড ইউসেজ চালু করুন।\n২. আই ম্যানেজার → অ্যাপ ম্যানেজার → অটোস্টার্ট → Disturb Me চালু করুন।\n৩. রিসেন্ট অ্যাপসে Disturb Me লক করুন।</string>
+    <string name="guide_transsion">১. ফোন মাস্টার খুলুন → অটো-স্টার্ট ম্যানেজমেন্ট → Disturb Me চালু করুন।\n২. সেটিংস → ব্যাটারি → অ্যাপ পাওয়ার সেভিং → Disturb Me → নো রেস্ট্রিকশন।\n৩. রিসেন্ট অ্যাপসে Disturb Me লক করুন।</string>
+    <string name="guide_huawei">১. সেটিংস → ব্যাটারি → অ্যাপ লঞ্চ → Disturb Me → ম্যানেজ ম্যানুয়ালি।\n২. অটো-লঞ্চ, সেকেন্ডারি লঞ্চ আর রান ইন ব্যাকগ্রাউন্ড চালু করুন।</string>
+    <string name="guide_walton">১. সেটিংস → অ্যাপস → Disturb Me → ব্যাটারি → আনরেস্ট্রিক্টেড (বা “অপটিমাইজ করবেন না”)।\n২. Disturb Me-র ওপর কোনো “ক্লিনার” বা “বুস্টার” অ্যাপ ব্যবহার করবেন না।\n৩. রিসেন্ট অ্যাপসে লক করার সুবিধা থাকলে Disturb Me লক করুন।</string>
+    <string name="guide_other">১. সেটিংস → অ্যাপস → Disturb Me → ব্যাটারি → আনরেস্ট্রিক্টেড (বা “অপটিমাইজ করবেন না”)।\n২. Disturb Me-র ওপর কোনো “ক্লিনার” অ্যাপ ব্যবহার করবেন না।</string>
 </resources>

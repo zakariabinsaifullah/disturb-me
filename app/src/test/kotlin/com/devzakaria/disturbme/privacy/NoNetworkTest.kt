@@ -1,0 +1,36 @@
+package com.devzakaria.disturbme.privacy
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.test.core.app.ApplicationProvider
+import com.google.common.truth.Truth.assertThat
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * P9.11: usage data never leaves the phone because the app cannot reach the internet at all. This reads the
+ * final merged manifest (every library's permissions included), so a new dependency that adds INTERNET fails
+ * the build instead of slipping into a release.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = android.app.Application::class)
+class NoNetworkTest {
+    private val requested: List<String> by lazy {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
+            .requestedPermissions.orEmpty().toList()
+    }
+
+    @Test
+    fun appCannotUseTheInternet() {
+        assertThat(requested).isNotEmpty()
+        assertThat(requested).doesNotContain(Manifest.permission.INTERNET)
+    }
+
+    @Test
+    fun noAdvertisingId() {
+        assertThat(requested).doesNotContain("com.google.android.gms.permission.AD_ID")
+    }
+}

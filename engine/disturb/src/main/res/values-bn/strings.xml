@@ -24,7 +24,7 @@
 
     <string name="cover_prayer_title">%1$s-এর সময় হয়েছে</string>
     <string name="cover_prayer_body">ফোন রেখে নামাজে দাঁড়ান।</string>
-    <string name="cover_focus_body">ফোন অপেক্ষা করতে পারে। এই সময়টা জরুরি কাজের জন্য।</string>
+    <string name="cover_focus_body">ফোন অপেক্ষা করতে পারে। এই সময়টা গুরুত্বপূর্ণ কাজের জন্য।</string>
     <string name="cover_left">বাকি</string>
     <string name="cover_call">কল</string>
     <string name="cover_sms">মেসেজ</string>

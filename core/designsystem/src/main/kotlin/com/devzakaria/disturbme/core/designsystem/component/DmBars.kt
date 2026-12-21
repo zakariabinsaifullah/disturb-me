@@ -14,9 +14,13 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import com.devzakaria.disturbme.core.designsystem.R
 
 /** The app's top bar: centred title, optional back arrow, actions on the right. */
@@ -49,15 +53,25 @@ fun DmTopBar(
     )
 }
 
-/** The bottom navigation bar. Fill it with [DmBottomBarItem]s. */
+/**
+ * The bottom navigation bar. Fill it with [DmBottomBarItem]s. Labels grow with the user's text size only up to
+ * 130% (P10.9): four tabs have no room for more, and "পরিসংখ্যান" would otherwise break mid-word.
+ */
 @Composable
 fun DmBottomBar(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
-    NavigationBar(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-        content = content,
-    )
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(MAX_NAV_FONT_SCALE)),
+    ) {
+        NavigationBar(
+            modifier = modifier,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            content = content,
+        )
+    }
 }
+
+private const val MAX_NAV_FONT_SCALE = 1.3f
 
 @Composable
 fun RowScope.DmBottomBarItem(
@@ -72,7 +86,9 @@ fun RowScope.DmBottomBarItem(
         selected = selected,
         onClick = onClick,
         icon = { Icon(if (selected) selectedIcon else unselectedIcon, contentDescription = null) },
-        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
+        label = {
+            Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
         modifier = modifier,
         colors = NavigationBarItemDefaults.colors(
             selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,

@@ -12,6 +12,7 @@ dependencies {
     implementation(projects.core.common)
     implementation(projects.core.data)
     implementation(projects.engine.prayer)
+    implementation(projects.engine.disturb)
     api(projects.engine.rules)
 
     implementation(libs.androidx.work.runtime)

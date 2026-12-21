@@ -75,6 +75,17 @@ class ScheduleSync @Inject constructor(
         cancelEscalationLocked(ruleId, occurrenceKey)
     }
 
+    /**
+     * P9.2 watchdog: if any future alarm in our record is gone from Android, rebuild them all.
+     * Returns how many were missing (0 when everything was in place).
+     */
+    suspend fun heal(): Int {
+        val now = clock.now()
+        val missing = AlarmAudit.missing(schedule.all(), now, alarms::isSet)
+        if (missing.isNotEmpty()) resync(alarmsWereCleared = true) else resync()
+        return missing.size
+    }
+
     /** Called when an alarm has fired: it is no longer pending. */
     suspend fun markFired(disturb: PlannedDisturb) = mutex.withLock { schedule.remove(listOf(disturb.requestCode())) }
 

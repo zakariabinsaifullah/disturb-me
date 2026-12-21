@@ -57,7 +57,7 @@ class MonitorBootReceiver : BroadcastReceiver() {
     lateinit var scope: CoroutineScope
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        if (intent.action !in BOOT_ACTIONS) return
         val pending = goAsync()
         scope.launch {
             try {
@@ -68,3 +68,10 @@ class MonitorBootReceiver : BroadcastReceiver() {
         }
     }
 }
+
+private val BOOT_ACTIONS = setOf(
+    Intent.ACTION_BOOT_COMPLETED,
+    Intent.ACTION_MY_PACKAGE_REPLACED,
+    "android.intent.action.QUICKBOOT_POWERON",
+    "com.htc.intent.action.QUICKBOOT_POWERON",
+)

@@ -9,6 +9,7 @@ import com.devzakaria.disturbme.engine.disturb.cover.CoverController
 import com.devzakaria.disturbme.engine.monitor.MonitorKeeper
 import com.devzakaria.disturbme.engine.scheduler.ScheduleKeeper
 import com.devzakaria.disturbme.health.PermissionHealthWorker
+import com.devzakaria.disturbme.health.WatchdogWorker
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +42,8 @@ class DisturbMeApplication :
         super.onCreate()
         PermissionHealthWorker.createChannel(this)
         PermissionHealthWorker.schedule(this)
+        // Every 15 minutes: lost alarms are set again, the monitor and an interrupted cover restarted.
+        WatchdogWorker.schedule(this)
         DisturbNotifications.createChannels(this)
         // Keeps the next 48 hours of prayer and schedule alarms in step with rules and settings.
         scheduleKeeper.start(this, appScope)

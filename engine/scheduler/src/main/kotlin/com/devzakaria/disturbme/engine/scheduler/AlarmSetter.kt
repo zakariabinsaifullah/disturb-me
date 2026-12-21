@@ -40,6 +40,17 @@ class AlarmSetter @Inject constructor(@param:ApplicationContext private val cont
         return exact
     }
 
+    /**
+     * Whether Android still holds our alarm for [requestCode]. A force-stop, some battery savers and "clean up"
+     * apps delete alarms silently; the watchdog uses this to notice (P9.2).
+     */
+    fun isSet(requestCode: Int): Boolean = PendingIntent.getBroadcast(
+        context,
+        requestCode,
+        Intent(context, DisturbAlarmReceiver::class.java),
+        PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+    ) != null
+
     fun cancel(requestCode: Int) {
         val pending = PendingIntent.getBroadcast(
             context,

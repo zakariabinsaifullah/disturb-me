@@ -7,7 +7,7 @@
     <string name="onb_start">Disturb Me শুরু করুন</string>
     <string name="onb_back">পেছনে</string>
 
-    <string name="onb_tagline">যে রিমাইন্ডার এড়িয়ে যাওয়া কঠিন, জরুরি কাজের জন্য: সময়মতো নামাজ, কম স্ক্রলিং, বেশি মনোযোগ।</string>
+    <string name="onb_tagline">যে রিমাইন্ডার এড়িয়ে যাওয়া কঠিন, গুরুত্বপূর্ণ কাজের জন্য: সময়মতো নামাজ, কম স্ক্রলিং, বেশি মনোযোগ।</string>
     <string name="onb_language_title">ভাষা বেছে নিন</string>
     <string name="onb_language_bangla_desc">বাংলা</string>
     <string name="onb_language_english_desc">ইংরেজি</string>

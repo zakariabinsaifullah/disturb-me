@@ -11,7 +11,7 @@
     <string name="rules_group_limits">অ্যাপ লিমিট</string>
     <string name="rules_group_focus">ফোকাস</string>
     <string name="rules_empty_title">এখনো কোনো রুল নেই</string>
-    <string name="rules_empty_body">রুল ঠিক করে কখন ডিস্টার্ব মি আপনাকে থামাবে: নামাজের রিমাইন্ডার, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
+    <string name="rules_empty_body">রুল ঠিক করে কখন Disturb Me আপনাকে থামাবে: নামাজের রিমাইন্ডার, অ্যাপ লিমিট বা ফোকাস টাইম।</string>
     <string name="rules_active_now">এখন চালু</string>
 
     <string name="rules_all_prayers">পাঁচ ওয়াক্ত নামাজ</string>
@@ -101,7 +101,7 @@
     <string name="editor_name">নাম</string>
     <string name="problem_no_prayers">অন্তত একটি ওয়াক্ত বাছুন।</string>
     <string name="problem_no_apps">অন্তত একটি অ্যাপ বাছুন।</string>
-    <string name="problem_no_limit">একটানা, দিনে, বা দুটোরই সীমা দিন।</string>
+    <string name="problem_no_limit">একটানা, দিনে, বা দুটোরই লিমিট দিন।</string>
     <string name="problem_no_disturb">নোটিফিকেশন বা কভার স্ক্রিন চালু করুন।</string>
     <string name="problem_no_days">অন্তত একটি দিন বাছুন।</string>
     <string name="problem_no_name">রুলের একটি নাম দিন।</string>
@@ -111,7 +111,7 @@
     <string name="action_resume">আবার চালু করুন</string>
     <string name="paused_until">%1$s পর্যন্ত থামানো</string>
     <string name="copy_name">%1$s (কপি)</string>
-    <string name="test_needs_overlay">কভার পরীক্ষা করতে ডিস্টার্ব মি-কে অন্য অ্যাপের উপরে দেখানোর অনুমতি দিন।</string>
+    <string name="test_needs_overlay">কভার পরীক্ষা করতে Disturb Me-কে অন্য অ্যাপের উপরে দেখানোর অনুমতি দিন।</string>
     <string name="deleted_snackbar">“%1$s” মুছে ফেলা হয়েছে</string>
     <string name="undo">ফিরিয়ে আনুন</string>
     <string name="picker_title">অ্যাপ বাছুন</string>

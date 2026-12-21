@@ -44,8 +44,8 @@ Created: 19 Dec 2026 · Platform: Android (Kotlin + Jetpack Compose) · Package 
 | 6 | App time limits | MVP | In progress (needs real phones) | 11 / 15 |
 | 7 | Strictness and Emergency (Easy, Normal) | MVP | Done | 11 / 11 |
 | 8 | Home, Rules UI and basic stats | MVP | In progress (Figma check, usability test) | 19 / 20 |
-| 9 | Reliability and anti-kill | MVP | Not started | 0 / 11 |
-| 10 | Localisation polish, QA and accessibility | MVP | Not started | 0 / 14 |
+| 9 | Reliability and anti-kill | MVP | In progress (needs real phones) | 7 / 11 |
+| 10 | Localisation polish, QA and accessibility | MVP | In progress (reviews, closed test) | 7 / 14 |
 | 11 | Play Store launch (v1.0) | MVP | Not started | 0 / 15 |
 | 12 | v1.1: stronger and wider | v1.1 | Not started | 0 / 24 |
 | 13 | v2: power users | v2 | Not started | 0 / 20 |
@@ -402,17 +402,17 @@ engine/
 
 **Goal:** disturbs fire every time on the phones people in Bangladesh actually use.
 
-- [ ] P9.1 Boot, package-replaced, time-change and time-zone receivers re-arm everything
-- [ ] P9.2 Watchdog: WorkManager periodic check that the service and alarms are alive; self-heal
-- [ ] P9.3 Brand-specific battery guides (Xiaomi/MIUI/HyperOS, Samsung One UI, Oppo/ColorOS, Vivo/Funtouch, Realme, Walton, Symphony) with screenshots in BN/EN
-- [ ] P9.4 Autostart permission deep links where available
-- [ ] P9.5 “Reliability check” screen: runs a test alarm and reports what is missing
-- [ ] P9.6 Process-death recovery for an active cover screen (resume with correct remaining time)
+- [x] P9.1 Boot, package-replaced, time-change and time-zone receivers re-arm everything — also the quick-boot broadcasts some Xiaomi and HTC phones send instead of BOOT_COMPLETED
+- [x] P9.2 Watchdog: WorkManager periodic check that the service and alarms are alive; self-heal — every 15 min: lost alarms set again, monitor and cover restored; seen running on the emulator (20 alarms, 0 missing)
+- [x] P9.3 Brand-specific battery guides (Xiaomi/MIUI/HyperOS, Samsung One UI, Oppo/ColorOS, Vivo/Funtouch, Realme, Walton, Symphony) with screenshots in BN/EN — written steps in BN/EN for 8 brand groups (incl. Tecno/Infinix/itel); screenshots need the real phones
+- [x] P9.4 Autostart permission deep links where available — known autostart screens for Xiaomi, Oppo/Realme, OnePlus, Vivo, Huawei/Honor, Transsion, Samsung; untested on those phones
+- [x] P9.5 “Reliability check” screen: runs a test alarm and reports what is missing — permissions, alarms (with restore), monitor, watchdog, 1-minute test alarm with late/missed verdict, brand guide
+- [x] P9.6 Process-death recovery for an active cover screen (resume with correct remaining time) — done in Phase 5 (saved session, elapsed-time countdown)
 - [ ] P9.7 Doze / App Standby testing for prayer alarms
 - [ ] P9.8 Device test matrix (see below) run for 3 days each with logs
 - [ ] P9.9 Performance: cold start < 1.5 s on a low-end phone; no jank on Home (baseline profile)
-- [ ] P9.10 Memory: service stays lean (< 40 MB)
-- [ ] P9.11 Privacy check: no usage data leaves the phone; no network permission needed for core features
+- [ ] P9.10 Memory: service stays lean (< 40 MB) — measured 138 MB PSS with the UI open (debug build); the service-only number still needs measuring
+- [x] P9.11 Privacy check: no usage data leaves the phone; no network permission needed for core features — no INTERNET or AD_ID permission, enforced by a test on the merged manifest
 
 **Device test matrix**
 
@@ -429,17 +429,17 @@ engine/
 
 ## Phase 10: Localisation polish, QA and accessibility
 
-- [ ] P10.1 Complete Bangla strings following the glossary in the feature plan
+- [x] P10.1 Complete Bangla strings following the glossary in the feature plan — glossary enforced by BanglaStringsTest (app name stays “Disturb Me”, লিমিট not সীমা, …); placeholders and plurals checked
 - [ ] P10.2 Native-speaker review of all Bangla text, prayer names and messages
 - [ ] P10.3 Religious content review (ayat, hadith, references, translations) by a qualified reviewer
-- [ ] P10.4 Bangla digit formatting everywhere numbers appear (times, timers, stats, dates)
-- [ ] P10.5 Plurals and time phrases per language (`plurals` resources, no string joining)
+- [x] P10.4 Bangla digit formatting everywhere numbers appear (times, timers, stats, dates) — the digit choice now travels in the locale (bn-u-nu-latn / en-u-nu-beng), so numbers inside sentences follow it too; verse references fixed
+- [x] P10.5 Plurals and time phrases per language (`plurals` resources, no string joining) — every plural has one/other; placeholders match English (tested)
 - [ ] P10.6 Bangla conjunct rendering test on Walton and Symphony phones
-- [ ] P10.7 Pseudo-locale and long-text tests for layout breaks
-- [ ] P10.8 TalkBack pass on every screen; content descriptions for icons and rings
-- [ ] P10.9 Large text (200%) and display-size pass
-- [ ] P10.10 Colour contrast AA in both themes (including text on gradients)
-- [ ] P10.11 Full regression test plan (manual checklist) written and executed
+- [ ] P10.7 Pseudo-locale and long-text tests for layout breaks — the 200% Bangla pass covers long text; a pseudo-locale run is still to do
+- [x] P10.8 TalkBack pass on every screen; content descriptions for icons and rings — AccessibilityLabelsTest: every tappable node on the main screens and the editor has a spoken label; switch rows read as one control
+- [x] P10.9 Large text (200%) and display-size pass — 200% Bangla screenshots of Home, Rules, editor, Insights, Settings; nav labels capped at 130%, stat cards grow
+- [x] P10.10 Colour contrast AA in both themes (including text on gradients) — ContrastTest on both themes and every sky stop; skies, cover muted text and the Normal badge darkened to pass AA
+- [ ] P10.11 Full regression test plan (manual checklist) written and executed — written in docs/regression-checklist.md; not yet executed on a phone
 - [ ] P10.12 Closed test with 20+ testers for 14 days (Play requirement for new personal accounts)
 - [ ] P10.13 Bug bash and fix all P0/P1 issues
 - [ ] P10.14 Crash-free sessions ≥ 99.5% in closed testing
@@ -585,3 +585,5 @@ engine/
 | 20 Dec 2026 | Phase 6: usage monitor service (UsageStats polling, no Accessibility), continuous/daily limits with reset gap and midnight rollover, warnings, app-scoped cover that hides off the limited apps and returns on reopen, boot restart, real “Today’s usage” card, plural fixes in prayer settings; verified on the emulator; 14 new tests |
 | 20 Dec 2026 | Phase 7: strictness rules in one tested policy (snoozes, Emergency hold, edit guard, stop warning), hold-5-seconds Emergency with filling ring and haptics, Emergency cancels the rest of an escalation, snoozes across midnight still fire, real Rules tab with a 60-second guard and per-rule sheet (strictness, Emergency on/off, 5/15 min unlock, escalation, delete); verified on the emulator; 18 new tests |
 | 21 Dec 2026 | Phase 8: rule create flow (4 steps, live preview) and edit screen with test-now, pause, duplicate, delete with undo; app picker with icons and search; next fire time on rules; strictness-aware “Pause all”; empty states; real Insights (week chart vs last week, time saved, per-app, prayer calendar, Emergency reasons); Settings (language, digits, theme, clock, permissions, battery, privacy, licences, feedback); 15 new tests |
+| 21 Dec 2026 | Phase 9: 15-minute watchdog that restores lost alarms, the monitor and covers; quick-boot receivers; brand battery guides (BN/EN) and autostart deep links; Reliability check screen with a real test alarm; no-network test on the merged manifest; 7 new tests |
+| 21 Dec 2026 | Phase 10: Bangla strings test (glossary, placeholders, plurals), app name kept in English, digit choice carried in the locale, TalkBack label test with fixes, 200% text screenshots with fixes, WCAG contrast test with darker skies, regression checklist; 17 new tests |

@@ -22,6 +22,7 @@ import com.devzakaria.disturbme.feature.rules.ruleEditorScreen
 import com.devzakaria.disturbme.feature.rules.rulesScreen
 import com.devzakaria.disturbme.feature.settings.LicencesRoute
 import com.devzakaria.disturbme.feature.settings.PrivacyRoute
+import com.devzakaria.disturbme.feature.settings.ReliabilityRoute
 import com.devzakaria.disturbme.feature.settings.SettingsLinks
 import com.devzakaria.disturbme.feature.settings.settingsScreen
 import com.devzakaria.disturbme.ui.debug.CatalogRoute
@@ -60,6 +61,7 @@ fun DisturbMeNavHost(
                 onPermissions = { navController.navigate(PermissionsRoute) },
                 onPrivacy = { navController.navigate(PrivacyRoute) },
                 onLicences = { navController.navigate(LicencesRoute) },
+                onReliability = { navController.navigate(ReliabilityRoute) },
             ),
         )
         onboardingScreen(

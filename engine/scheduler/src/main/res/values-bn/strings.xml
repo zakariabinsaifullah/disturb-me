@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="test_alarm_title">পরীক্ষার রিমাইন্ডার এসেছে</string>
+    <plurals name="test_alarm_body">
+        <item quantity="one">ঠিক করা সময়ের %d সেকেন্ড পরে এসেছে। আপনার রিমাইন্ডার কাজ করছে।</item>
+        <item quantity="other">ঠিক করা সময়ের %d সেকেন্ড পরে এসেছে। আপনার রিমাইন্ডার কাজ করছে।</item>
+    </plurals>
+</resources>

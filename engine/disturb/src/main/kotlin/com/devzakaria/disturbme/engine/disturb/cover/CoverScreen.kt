@@ -107,7 +107,7 @@ private fun coverColors(state: CoverUiState): CoverColors = when (state.look) {
     CoverLook.SKY -> CoverColors(
         (state.waqt?.skyPhase ?: SkyPhase.ISHA).brush,
         Color.White,
-        Color(0xC7FFFFFF),
+        Color(0xD9FFFFFF),
         Color.White,
         Color(0x29FFFFFF),
     )
@@ -249,7 +249,7 @@ private fun MessagePanel(text: CoverText, colors: CoverColors) {
                         color = colors.content,
                     )
                     Text(
-                        verseReference(text, bangla),
+                        verseReference(text, bangla, currentDigitStyle()),
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.muted,
                     )

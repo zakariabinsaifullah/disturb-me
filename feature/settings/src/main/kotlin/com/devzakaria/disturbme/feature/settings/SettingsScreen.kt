@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -123,6 +125,11 @@ internal fun SettingsScreen(
                     links.onPermissions,
                     warn = state.missingPermissions > 0,
                 ),
+                Link(
+                    R.string.settings_reliability,
+                    stringResource(R.string.settings_reliability_body),
+                    links.onReliability,
+                ),
                 Link(R.string.settings_battery, stringResource(R.string.settings_battery_body), actions.onBattery),
             ),
         )
@@ -154,7 +161,10 @@ private fun AppearanceCard(s: com.devzakaria.disturbme.core.model.UserSettings, 
             }
             ChoiceRow(R.string.settings_digits, DigitPreference.entries, s.digits, actions.onDigits) { it.labelRes }
             ChoiceRow(R.string.settings_theme, ThemePreference.entries, s.theme, actions.onTheme) { it.labelRes }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.toggleable(s.use24HourClock, role = Role.Switch, onValueChange = actions.on24Hour),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.settings_24h), style = MaterialTheme.typography.titleSmall)
                     Text(
@@ -163,7 +173,7 @@ private fun AppearanceCard(s: com.devzakaria.disturbme.core.model.UserSettings, 
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                DmSwitch(checked = s.use24HourClock, onCheckedChange = actions.on24Hour)
+                DmSwitch(checked = s.use24HourClock, onCheckedChange = null)
             }
         }
     }

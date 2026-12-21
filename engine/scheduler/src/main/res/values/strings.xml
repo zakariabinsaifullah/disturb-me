@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="test_alarm_title">Test reminder arrived</string>
+    <plurals name="test_alarm_body">
+        <item quantity="one">It came %d second after the set time. Your reminders work.</item>
+        <item quantity="other">It came %d seconds after the set time. Your reminders work.</item>
+    </plurals>
+</resources>

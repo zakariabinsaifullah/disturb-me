@@ -9,4 +9,6 @@ android {
 dependencies {
     implementation(projects.core.data)
     implementation(projects.core.common)
+    implementation(projects.engine.scheduler)
+    implementation(projects.engine.monitor)
 }
