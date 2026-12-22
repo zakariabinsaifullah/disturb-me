@@ -12,9 +12,9 @@
 - [ ] **Size (P11.10)**: release APK about 3.7 MB, bundle about 7 MB (measured for this version); fonts are a third of it.
 - [ ] **R8 (P11.10)**: release is minified and shrunk; the minified staging build starts cleanly (0.55 s on the emulator,
       no missing classes). Run the regression checklist on the staging build before uploading.
-- [ ] **Privacy policy online**: GitHub → Settings → Pages → Deploy from branch `main`, folder `/docs`.
-      Then check https://zakariabinsaifullah.github.io/disturb-me/privacy-policy.html opens.
+- [x] **Privacy policy online**: https://disturbme.devzakaria.com/privacy/ (Cloudflare, `website/`).
 - [ ] **Religious content review (P10.3)**: until verses are marked `reviewed = true`, release builds show none.
+      Send `docs/verse-review.md` to the reviewer; v1.0 waits for it (decision 2026-12-22).
 
 ## 2. Closed test (required for new personal developer accounts)
 

@@ -97,5 +97,5 @@ All in `docs/play/graphics/`, generated from the app by `StoreAssetsTest` (`./gr
 ## Contact details
 
 - Email: zbinsaifullah@gmail.com
-- Privacy policy: https://zakariabinsaifullah.github.io/disturb-me/privacy-policy.html (after enabling GitHub Pages, see `launch-plan.md`)
+- Privacy policy: https://disturbme.devzakaria.com/privacy/ (live; source `website/src/privacy.html`)
 - Category: Lifestyle · Tags: Religion, Productivity

@@ -5,7 +5,7 @@ changes, re-check them: the facts behind each answer are listed so they can be v
 
 ## Privacy policy (P11.1)
 
-URL: https://zakariabinsaifullah.github.io/disturb-me/privacy-policy.html (source: `docs/privacy-policy.html`).
+URL: https://disturbme.devzakaria.com/privacy/ (live on the website; source: `website/src/privacy.html`, same text as `docs/privacy-policy.html`).
 
 ## Ads (P11.13)
 
@@ -39,15 +39,30 @@ extraction rules exclude everything); no analytics or crash-reporting SDK; the o
 - Video for the declaration: record Settings → a rule with an app limit → open the limited app → the
   monitor notification and, at the limit, the cover.
 
-**Full-screen intent** (`USE_FULL_SCREEN_INTENT`, Android 14+): choose *Alarm*. "The Cover screen is a
-user-scheduled prayer alarm shown at the exact prayer time, including over the lock screen." If Play does
-not grant it, covers fall back to a heads-up notification and Settings → Reliability check offers the switch.
+**Full-screen intent** (`USE_FULL_SCREEN_INTENT`, Android 14+): core functionality *Other* (entered 2026-12-22;
+v1.0 is not an alarm clock app, so it is not pre-granted). Covers fall back to a heads-up notification until the
+user allows it in Settings → Reliability check. Revisit for v1.1 once the Alarm ships.
+
+**Advertising ID**: No (no ads or analytics; `NoNetworkTest` checks AD_ID is absent).
+
+**Foreground service video** (entered 2026-12-22): https://youtu.be/9AdTSbHjbtw (unlisted; recorded on the
+emulator, source `release/disturb-me-foreground-service-demo.mp4`).
 
 **Exact alarms**: the app uses `SCHEDULE_EXACT_ALARM` (granted by the user in Android's settings), not
 `USE_EXACT_ALARM`, so no declaration is needed.
 
 **Usage access** (`PACKAGE_USAGE_STATS`) and **display over other apps** (`SYSTEM_ALERT_WINDOW`): no form,
 but policy needs a prominent disclosure before the system screen; the app shows one (`DisclosureTest`).
+
+**v1.1 only: Foreground service (media playback)**, required for `FOREGROUND_SERVICE_MEDIA_PLAYBACK` once the
+Alarm ships (P12.1, P12.23):
+
+- *AlarmService*: "Plays the alarm sound the user scheduled (for example a Fajr wake-up) until the user stops
+  or snoozes it, at most 5 minutes. The user sees the full-screen Alarm and an ongoing notification while it
+  rings; it stops as soon as the alarm ends."
+- Video for the declaration: a rule with an Alarm → Test this rule now → the Alarm screen rings → hold Stop.
+- The full-screen intent answer above (*Alarm*) now covers both the Cover screen and the Alarm screen.
+- `VIBRATE` is a normal permission (no form).
 
 **Accessibility**: not used (enforced by `NoNetworkTest.noAccessibilityService`).
 

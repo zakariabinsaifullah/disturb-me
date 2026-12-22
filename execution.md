@@ -440,7 +440,7 @@ engine/
 - [x] P10.9 Large text (200%) and display-size pass — 200% Bangla screenshots of Home, Rules, editor, Insights, Settings; nav labels capped at 130%, stat cards grow
 - [x] P10.10 Colour contrast AA in both themes (including text on gradients) — ContrastTest on both themes and every sky stop; skies, cover muted text and the Normal badge darkened to pass AA
 - [ ] P10.11 Full regression test plan (manual checklist) written and executed — written in docs/regression-checklist.md; not yet executed on a phone
-- [ ] P10.12 Closed test with 20+ testers for 14 days (Play requirement for new personal accounts)
+- [ ] P10.12 Closed test with 20+ testers for 14 days (Play requirement for new personal accounts) — submitted 2026-12-22 (closed testing "Alpha", 1.0.0, 9 tester lists; Play now asks 12 testers × 14 days)
 - [ ] P10.13 Bug bash and fix all P0/P1 issues
 - [ ] P10.14 Crash-free sessions ≥ 99.5% in closed testing
 
@@ -450,14 +450,14 @@ engine/
 
 ## Phase 11: Play Store launch (v1.0)
 
-- [ ] P11.1 Privacy policy (hosted page) covering usage data staying on device — written (docs/privacy-policy.html, EN/BN); goes live once GitHub Pages is turned on
-- [ ] P11.2 Data safety form in Play Console — answers drafted in docs/play/console-answers.md (collects nothing); enter in Play Console
-- [ ] P11.3 Foreground service `specialUse` declaration and justification text — justification drafted in docs/play/console-answers.md
-- [ ] P11.4 Exact alarm and full-screen intent declarations — drafted (full-screen intent as Alarm; exact alarms need no declaration)
+- [x] P11.1 Privacy policy (hosted page) covering usage data staying on device — live at https://disturbme.devzakaria.com/privacy/
+- [x] P11.2 Data safety form in Play Console — answers drafted in docs/play/console-answers.md (collects nothing); enter in Play Console
+- [x] P11.3 Foreground service `specialUse` declaration and justification text — justification drafted in docs/play/console-answers.md
+- [x] P11.4 Exact alarm and full-screen intent declarations — entered 2026-12-22 (full-screen intent: core functionality "Other"; exact alarms need no declaration)
 - [x] P11.5 Usage access and overlay in-app disclosures (prominent, before the system screen) — dialog before each system screen, explicit “Continue” (DisclosureTest)
 - [x] P11.6 Confirm no Accessibility service in the MVP build — no Accessibility service, enforced by a test
-- [ ] P11.7 Content rating questionnaire; target audience (not for children) — drafted: Everyone, target audience 18+
-- [ ] P11.8 Store listing in English and Bangla: title, short and full description, keywords — drafted in docs/play/store-listing.md (EN/BN, lengths checked)
+- [x] P11.7 Content rating questionnaire; target audience (not for children) — drafted: Everyone, target audience 18+
+- [x] P11.8 Store listing in English and Bangla: title, short and full description, keywords — drafted in docs/play/store-listing.md (EN/BN, lengths checked)
 - [x] P11.9 Screenshots (phone, both languages, light/dark), feature graphic, promo video (optional) — generated from the app by StoreAssetsTest: 6 phone screenshots (EN/BN, light/dark), 512 icon, feature graphic EN/BN in docs/play/graphics
 - [x] P11.10 App bundle size check; R8/proguard rules verified in release build — release APK 3.7 MB, bundle 7.2 MB; minified staging build starts cleanly; one R8 rule for the review library
 - [x] P11.11 Staged rollout plan: 10% → 50% → 100%, with crash/ANR thresholds to halt — docs/play/launch-plan.md: 10% → 50% → 100% with crash/ANR halt thresholds
@@ -474,31 +474,31 @@ engine/
 
 **Alarm type and Screen lock**
 
-- [ ] P12.1 Alarm disturb type: full-screen ringing activity over the lock screen, slide or hold to stop
-- [ ] P12.2 Azan sounds (licensed/recorded with permission), custom sound picker, volume ramp
-- [ ] P12.3 Fajr wake-up mode (Alarm with Azan, snooze rules by strictness)
-- [ ] P12.4 Screen lock type via Device admin (clear explanation screen)
-- [ ] P12.5 “Lock then show cover on unlock” combo
-- [ ] P12.6 Enable Alarm step in escalation
+- [x] P12.1 Alarm disturb type: full-screen ringing activity over the lock screen, slide or hold to stop — Easy slides, Normal holds 3 s; rings out after 5 min; takes priority over a cover
+- [ ] P12.2 Azan sounds (licensed/recorded with permission), custom sound picker, volume ramp — picker (3 built-in tones from tools/tones, or a phone sound), 30 s ramp and vibrate done; Azan waits for licensed recordings
+- [x] P12.3 Fajr wake-up mode (Alarm with Azan, snooze rules by strictness) — "Fajr wake-up" template; Azan per P12.2
+- [ ] P12.4 Screen lock type via Device admin (clear explanation screen) — left out of v1.1 (decision 2026-12-22: Device admin Play risk)
+- [ ] P12.5 “Lock then show cover on unlock” combo — left out of v1.1 with P12.4
+- [x] P12.6 Enable Alarm step in escalation
 
 **Any app and groups**
 
-- [ ] P12.7 Limits for any installed app
-- [ ] P12.8 App groups with a shared limit (e.g. Social = FB + Instagram + TikTok)
-- [ ] P12.9 Optional floating timer bubble on top of a limited app
+- [x] P12.7 Limits for any installed app — already in the picker since P6.10 (every launchable app, searchable)
+- [x] P12.8 App groups with a shared limit (e.g. Social = FB + Instagram + TikTok) — a rule's apps share one clock (LimitTracker); picker adds "All social apps" / "All video apps"
+- [x] P12.9 Optional floating timer bubble on top of a limited app — per rule, draggable, colour by time left, hides off the apps and under a cover
 
 **Schedule / Focus**
 
-- [ ] P12.10 Schedule rule: fixed windows, repeat by weekday, block chosen apps or whole phone
-- [ ] P12.11 Pomodoro option (25 focus / 5 break), with a calm focus screen
-- [ ] P12.12 Quick Settings tile: Focus now for 30 minutes
+- [x] P12.10 Schedule rule: fixed windows, repeat by weekday, block chosen apps or whole phone — already the Focus time rule (P7/P8): window, days, whole phone or chosen apps
+- [x] P12.11 Pomodoro option (25 focus / 5 break), with a calm focus screen — focus-rule switch; cover steps aside for breaks with a note; ring counts to the next break
+- [x] P12.12 Quick Settings tile: Focus now for 30 minutes — whole phone, Normal strictness; tap while on brings the cover back
 
 **Strict mode**
 
 - [ ] P12.13 Strict: no snooze, emergency = type a sentence or wait 30 s, N uses per day
 - [ ] P12.14 Rule locked until it ends
 - [ ] P12.15 App PIN for settings; 24 h waiting period to turn off protection
-- [ ] P12.16 Optional prevent-uninstall via Device admin (Strict only, clearly explained)
+- [ ] P12.16 Optional prevent-uninstall via Device admin (Strict only, clearly explained) — left out of v1.1 (Device admin)
 
 **Ramadan and prayer extras**
 
