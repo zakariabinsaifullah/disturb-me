@@ -87,6 +87,7 @@ object BuiltInContent {
             ayah = "103",
             surahNameEnglish = "An-Nisa",
             surahNameBangla = "আন-নিসা",
+            partial = true,
         ),
         Verse(
             id = "20_14",
@@ -97,6 +98,7 @@ object BuiltInContent {
             ayah = "14",
             surahNameEnglish = "Ta-Ha",
             surahNameBangla = "ত্বা-হা",
+            partial = true,
         ),
         Verse(
             id = "29_45",
@@ -107,6 +109,7 @@ object BuiltInContent {
             ayah = "45",
             surahNameEnglish = "Al-Ankabut",
             surahNameBangla = "আল-আনকাবুত",
+            partial = true,
         ),
         Verse(
             id = "2_153",
