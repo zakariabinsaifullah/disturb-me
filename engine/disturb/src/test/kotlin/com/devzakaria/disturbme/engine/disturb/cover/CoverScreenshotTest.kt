@@ -67,4 +67,18 @@ class CoverScreenshotTest {
             emergencyEnabled = false,
         ),
     )
+
+    @Test
+    fun pomodoroFocusRound() = capture(
+        "cover_pomodoro_en",
+        asr.copy(
+            ruleName = "Study",
+            waqt = null,
+            look = CoverLook.DARK,
+            text = CoverText.BuiltIn(BuiltInContent.messages.first { it.id == "focus_time" }),
+            remainingMillis = 17 * 60_000L,
+            totalMillis = 25 * 60_000L,
+            pomodoro = PomodoroPhase(round = 2, onBreak = false, phaseLeftMillis = 17 * 60_000L),
+        ),
+    )
 }

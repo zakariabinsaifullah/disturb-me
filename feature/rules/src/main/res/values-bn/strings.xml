@@ -46,7 +46,7 @@
     <string name="settings_escalation">রিমাইন্ডার এড়িয়ে গেলে</string>
     <string name="escalation_none">আর কিছু না</string>
     <string name="escalation_cover">৫ মিনিট পরে স্ক্রিন ঢেকে দিন</string>
-    <string name="escalation_alarm">২ মিনিট পরে অ্যালার্ম, তারপর কভার (শীঘ্রই আসছে)</string>
+    <string name="escalation_alarm">২ মিনিট পরে অ্যালার্ম, তারপর কভার</string>
     <string name="settings_delete">রুল মুছুন</string>
     <string name="delete_title">“%1$s” মুছবেন?</string>
     <string name="delete_body">পরিসংখ্যানে এর ইতিহাস থেকে যাবে। এটা ফেরানো যাবে না।</string>
@@ -95,14 +95,12 @@
     <string name="editor_cover_body">কাউন্টডাউনসহ পুরো স্ক্রিন জুড়ে বিরতি। কল আর মেসেজ তখনও কাজ করে।</string>
     <string name="editor_cover_length">কতক্ষণ ঢেকে রাখবে</string>
     <string name="editor_alarm">অ্যালার্ম</string>
-    <string name="editor_screen_lock">স্ক্রিন লক</string>
-    <string name="editor_coming_later">পরের কোনো আপডেটে আসছে</string>
     <string name="editor_days">দিন</string>
     <string name="editor_name">নাম</string>
     <string name="problem_no_prayers">অন্তত একটি ওয়াক্ত বাছুন।</string>
     <string name="problem_no_apps">অন্তত একটি অ্যাপ বাছুন।</string>
     <string name="problem_no_limit">একটানা, দিনে, বা দুটোরই লিমিট দিন।</string>
-    <string name="problem_no_disturb">নোটিফিকেশন বা কভার স্ক্রিন চালু করুন।</string>
+    <string name="problem_no_disturb">নোটিফিকেশন, কভার স্ক্রিন বা অ্যালার্ম চালু করুন।</string>
     <string name="problem_no_days">অন্তত একটি দিন বাছুন।</string>
     <string name="problem_no_name">রুলের একটি নাম দিন।</string>
     <string name="action_test">এখন পরীক্ষা করুন</string>
@@ -131,4 +129,31 @@
         <item quantity="one">%dটি অ্যাপ বাছা · বদলান</item>
         <item quantity="other">%dটি অ্যাপ বাছা · বদলান</item>
     </plurals>
+    <!-- Alarm (v1.1) -->
+    <string name="kind_fajr">ফজরে ঘুম ভাঙানো</string>
+    <string name="kind_fajr_body">ফজরের সময় অ্যালার্ম, আপনি না ওঠা পর্যন্ত বাজবে। কঠোরতা অনুযায়ী স্নুজ।</string>
+    <string name="default_name_fajr">ফজরে ঘুম ভাঙানো</string>
+    <string name="editor_alarm_body_prayer">বন্ধ না করা পর্যন্ত বাজে, লক স্ক্রিনেও। ফজরে ওঠার জন্য ভালো।</string>
+    <string name="editor_alarm_body_focus">ফোকাস টাইম শুরু হলে বাজে, বন্ধ না করা পর্যন্ত।</string>
+    <string name="editor_alarm_ring_for">কোন নামাজে বাজবে</string>
+    <string name="editor_alarm_ring_at">কত আগে বাজবে</string>
+    <string name="editor_alarm_sound">শব্দ</string>
+    <string name="editor_alarm_phone_sound">ফোন থেকে…</string>
+    <string name="editor_alarm_ramp">আস্তে শুরু</string>
+    <string name="editor_alarm_ramp_body">৩০ সেকেন্ড ধরে আওয়াজ বাড়ে।</string>
+    <string name="editor_alarm_vibrate">ভাইব্রেশন</string>
+    <string name="editor_alarm_vibrate_body">শব্দের সাথে ভাইব্রেট করে।</string>
+    <string name="tone_dawn">ভোর</string>
+    <string name="tone_bell">ঘণ্টা</string>
+    <string name="tone_chime">টুংটাং</string>
+    <string name="problem_no_alarm_prayers">অ্যালার্মের জন্য অন্তত একটি নামাজ বাছুন।</string>
+    <string name="rules_alarm">অ্যালার্ম</string>
+    <string name="rules_alarm_for">%1$s-এ অ্যালার্ম</string>
+    <!-- App limits (v1.1) -->
+    <string name="editor_timer">টাইমার বাবল</string>
+    <string name="editor_timer_body">অ্যাপের উপরে ছোট একটি টাইমার ভাসে, কত সময় বাকি দেখায়। যেখানে খুশি টেনে রাখুন।</string>
+    <string name="picker_all_social">সব সোশ্যাল অ্যাপ</string>
+    <string name="picker_all_video">সব ভিডিও অ্যাপ</string>
+    <string name="editor_pomodoro">পোমোডোরো</string>
+    <string name="editor_pomodoro_body">২৫ মিনিট ফোকাস, তারপর ৫ মিনিট বিরতিতে ফোন খোলা, পুরো সময় জুড়ে।</string>
 </resources>

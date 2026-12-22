@@ -39,4 +39,6 @@ data class CoverUiState(
     /** Normal strictness: seconds to hold Emergency before the reasons open; 0 opens them on tap (Easy). */
     val emergencyHoldSeconds: Int = 0,
     val ruleId: Long = 0,
+    /** P12.11: the Pomodoro round; the ring then counts down to the next break. */
+    val pomodoro: PomodoroPhase? = null,
 )

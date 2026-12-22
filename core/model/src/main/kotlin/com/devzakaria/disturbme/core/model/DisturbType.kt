@@ -8,10 +8,10 @@ enum class DisturbType {
     /** Heads-up notification with actions; can be swiped away. */
     NOTIFICATION,
 
-    /** Full-screen ringing screen, optionally with Azan (v1.1). */
+    /** Full-screen ringing screen over the lock screen; rings until stopped (v1.1). */
     ALARM,
 
-    /** Turns the screen off and locks the phone (v1.1). */
+    /** Turns the screen off and locks the phone. Needs Device admin; not offered (left out of v1.1). */
     SCREEN_LOCK,
 
     /** Full-screen page with a timer that covers the app or the phone. */

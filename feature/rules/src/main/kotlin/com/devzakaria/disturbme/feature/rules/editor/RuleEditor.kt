@@ -172,16 +172,7 @@ fun RuleEditorScreen(
         }
         BottomBar(state, onNext, onBack, onSave)
     }
-    if (pickingApps) {
-        AppPickerSheet(
-            state = state,
-            selected = draft.packages,
-            onToggle = { pkg ->
-                onChange { it.copy(packages = if (pkg in it.packages) it.packages - pkg else it.packages + pkg) }
-            },
-            onDismiss = { pickingApps = false },
-        )
-    }
+    if (pickingApps) EditorAppPicker(state, draft, onChange) { pickingApps = false }
 }
 
 /** A live look at the rule as it will appear on the list, or what is still missing. */
@@ -341,6 +332,29 @@ private val DraftProblem.messageRes: Int
         DraftProblem.NO_APPS -> R.string.problem_no_apps
         DraftProblem.NO_LIMIT -> R.string.problem_no_limit
         DraftProblem.NO_DISTURB -> R.string.problem_no_disturb
+        DraftProblem.NO_ALARM_PRAYERS -> R.string.problem_no_alarm_prayers
         DraftProblem.NO_DAYS -> R.string.problem_no_days
         DraftProblem.NO_NAME -> R.string.problem_no_name
     }
+
+@Composable
+private fun EditorAppPicker(
+    state: EditorUiState,
+    draft: RuleDraft,
+    onChange: ((RuleDraft) -> RuleDraft) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AppPickerSheet(
+        state = state,
+        selected = draft.packages,
+        onToggle = { pkg ->
+            onChange { it.copy(packages = if (pkg in it.packages) it.packages - pkg else it.packages + pkg) }
+        },
+        onSetMany = { pkgs, chosen ->
+            onChange { d ->
+                d.copy(packages = if (chosen) (d.packages + pkgs).distinct() else d.packages - pkgs.toSet())
+            }
+        },
+        onDismiss = onDismiss,
+    )
+}

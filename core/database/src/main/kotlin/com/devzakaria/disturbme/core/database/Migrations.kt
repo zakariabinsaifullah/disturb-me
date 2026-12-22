@@ -21,5 +21,12 @@ internal val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
+/** v3 (Phase 12): per-rule Alarm sound settings. Existing rules get '{}' (the defaults). */
+internal val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `rules` ADD COLUMN `alarmJson` TEXT NOT NULL DEFAULT '{}'")
+    }
+}
+
 /** Every migration, in order. Add each new one here and test it in MigrationTest. */
-val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2)
+val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)

@@ -106,7 +106,7 @@ internal fun TriggerSection(
     }
 }
 
-/** Step 2: how it disturbs. Alarm and Screen lock arrive in v1.1. */
+/** Step 2: how it disturbs: a notification, the Cover screen, an Alarm, and what happens if it's ignored. */
 @Composable
 internal fun DisturbSection(draft: RuleDraft, onChange: ((RuleDraft) -> RuleDraft) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -133,9 +133,27 @@ internal fun DisturbSection(draft: RuleDraft, onChange: ((RuleDraft) -> RuleDraf
                 }
             }
         }
-        SwitchRow(R.string.editor_alarm, R.string.editor_coming_later, checked = false, enabled = false) {}
-        SwitchRow(R.string.editor_screen_lock, R.string.editor_coming_later, checked = false, enabled = false) {}
+        KindExtras(draft, onChange)
+        if (draft.canAlarm) AlarmSection(draft, onChange)
         if (draft.canEscalate) EscalationSection(draft, onChange)
+        // An Alarm only in the escalation still needs its sound settings.
+        if (draft.rings && !draft.alarm) AlarmSoundOptions(draft, onChange)
+    }
+}
+
+/** Options only one kind has: the floating timer (P12.9) for app limits, Pomodoro (P12.11) for focus covers. */
+@Composable
+private fun KindExtras(draft: RuleDraft, onChange: ((RuleDraft) -> RuleDraft) -> Unit) {
+    when {
+        draft.kind == TriggerKind.APP_LIMIT ->
+            SwitchRow(R.string.editor_timer, R.string.editor_timer_body, draft.showTimer) { on ->
+                onChange { it.copy(showTimer = on) }
+            }
+
+        draft.kind == TriggerKind.SCHEDULE && draft.cover ->
+            SwitchRow(R.string.editor_pomodoro, R.string.editor_pomodoro_body, draft.pomodoro) { on ->
+                onChange { it.copy(pomodoro = on) }
+            }
     }
 }
 

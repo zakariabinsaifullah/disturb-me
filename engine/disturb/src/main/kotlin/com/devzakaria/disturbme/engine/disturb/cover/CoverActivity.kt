@@ -11,6 +11,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.devzakaria.disturbme.core.designsystem.theme.DisturbMeTheme
+import com.devzakaria.disturbme.engine.disturb.alarm.AlarmActivity
+import com.devzakaria.disturbme.engine.disturb.alarm.AlarmController
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -21,6 +23,8 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class CoverActivity : ComponentActivity() {
     @Inject lateinit var controller: CoverController
+
+    @Inject lateinit var alarm: AlarmController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +47,19 @@ class CoverActivity : ComponentActivity() {
         )
         setContent {
             val state by controller.ui.collectAsStateWithLifecycle()
-            LaunchedEffect(state == null) { if (state == null) finish() }
+            val ringing by alarm.ui.collectAsStateWithLifecycle()
+            // Gone when the cover ends, and during a Pomodoro break (the phone is free then).
+            val free = state == null || state?.pomodoro?.onBreak == true
+            LaunchedEffect(free) { if (free) finish() }
+            // An Alarm that rings with a cover on (Fajr wake-up and a Salah cover at the same minute) goes on top,
+            // so its Stop is reachable; when it ends, this cover is underneath again.
+            LaunchedEffect(ringing != null) {
+                if (ringing !=
+                    null
+                ) {
+                    startActivity(AlarmActivity.intent(this@CoverActivity))
+                }
+            }
             state?.let { DisturbMeTheme(darkTheme = true) { CoverScreen(it, controller.actions) } }
         }
     }

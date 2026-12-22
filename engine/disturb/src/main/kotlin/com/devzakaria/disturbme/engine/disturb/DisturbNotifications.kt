@@ -10,6 +10,7 @@ object DisturbNotifications {
     const val CHANNEL_FOCUS = "focus"
     const val CHANNEL_COVER = "cover"
     const val CHANNEL_COVER_QUIET = "cover_quiet"
+    const val CHANNEL_ALARM = "alarm"
 
     fun createChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
@@ -42,6 +43,16 @@ object DisturbNotifications {
                     context.getString(R.string.channel_cover_quiet),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply { description = context.getString(R.string.channel_cover_quiet_desc) },
+                // Silent: the Alarm plays its own sound on the alarm stream and vibrates itself.
+                NotificationChannel(
+                    CHANNEL_ALARM,
+                    context.getString(R.string.channel_alarm),
+                    NotificationManager.IMPORTANCE_HIGH,
+                ).apply {
+                    description = context.getString(R.string.channel_alarm_desc)
+                    setSound(null, null)
+                    enableVibration(false)
+                },
             ),
         )
     }

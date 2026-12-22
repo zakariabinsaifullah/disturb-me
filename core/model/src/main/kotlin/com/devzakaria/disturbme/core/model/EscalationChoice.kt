@@ -11,10 +11,9 @@ enum class EscalationChoice(val steps: List<EscalationStep>, val available: Bool
     /** If the notification is ignored, cover the screen 5 minutes later. */
     THEN_COVER(listOf(EscalationStep(DisturbType.COVER_SCREEN, COVER_AFTER))),
 
-    /** Notification, Alarm 2 min later, Cover 5 min after that. The Alarm type arrives in v1.1. */
+    /** Notification, Alarm 2 min later, Cover 5 min after that. */
     THEN_ALARM_THEN_COVER(
         listOf(EscalationStep(DisturbType.ALARM, ALARM_AFTER), EscalationStep(DisturbType.COVER_SCREEN, COVER_AFTER)),
-        available = false,
     ),
     ;
 

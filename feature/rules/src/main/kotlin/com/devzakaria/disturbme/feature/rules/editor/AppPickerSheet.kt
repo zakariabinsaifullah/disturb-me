@@ -3,6 +3,8 @@ package com.devzakaria.disturbme.feature.rules.editor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -28,6 +30,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.devzakaria.disturbme.core.designsystem.component.DmBottomSheet
 import com.devzakaria.disturbme.core.designsystem.component.DmButton
+import com.devzakaria.disturbme.core.designsystem.component.DmChip
+import com.devzakaria.disturbme.core.model.AppCategory
+import com.devzakaria.disturbme.core.model.AppPresets
 import com.devzakaria.disturbme.core.ui.SectionHeader
 import com.devzakaria.disturbme.feature.rules.R
 
@@ -37,6 +42,7 @@ internal fun AppPickerSheet(
     state: EditorUiState,
     selected: List<String>,
     onToggle: (String) -> Unit,
+    onSetMany: (packages: List<String>, chosen: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -57,6 +63,7 @@ internal fun AppPickerSheet(
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
         )
+        if (q.isEmpty()) GroupShortcuts(state.popular, selected, onSetMany)
         LazyColumn(Modifier.heightIn(max = 520.dp).padding(horizontal = 16.dp)) {
             if (popular.isNotEmpty()) {
                 item { SectionHeader(stringResource(R.string.picker_popular), Modifier.padding(8.dp)) }
@@ -83,6 +90,40 @@ internal fun AppPickerSheet(
         )
     }
 }
+
+/**
+ * P12.8: one tap picks every installed app of a kind ("All social apps"), so a limit can cover a group: the
+ * apps share one clock. Tapping again clears them. Only kinds with at least two installed apps are offered.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GroupShortcuts(
+    popular: List<AppChoice>,
+    selected: List<String>,
+    onSetMany: (List<String>, Boolean) -> Unit,
+) {
+    val groups = GROUPS.mapNotNull { (category, label) ->
+        val installed = popular.filter {
+            AppPresets.byPackage(it.packageName)?.category == category
+        }.map { it.packageName }
+        if (installed.size >= 2) Triple(label, installed, installed.all { it in selected }) else null
+    }
+    if (groups.isEmpty()) return
+    FlowRow(
+        Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        groups.forEach { (label, packages, allChosen) ->
+            DmChip(stringResource(label), allChosen, { onSetMany(packages, !allChosen) })
+        }
+    }
+}
+
+private val GROUPS = listOf(
+    AppCategory.SOCIAL to R.string.picker_all_social,
+    AppCategory.VIDEO to R.string.picker_all_video,
+)
 
 @Composable
 private fun AppRow(app: AppChoice, checked: Boolean, onToggle: (String) -> Unit) {

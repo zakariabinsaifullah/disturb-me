@@ -47,7 +47,17 @@ class StrictnessPolicyTest {
     fun escalationChoicesRoundTrip() {
         EscalationChoice.entries.forEach { assertThat(EscalationChoice.of(it.steps)).isEqualTo(it) }
         assertThat(EscalationChoice.THEN_COVER.steps.single().afterMinutes).isEqualTo(5)
-        assertThat(EscalationChoice.THEN_ALARM_THEN_COVER.available).isFalse()
+        // v1.1: the Alarm step is real now, so every choice can be picked.
+        assertThat(EscalationChoice.entries.all { it.available }).isTrue()
+        assertThat(EscalationChoice.THEN_ALARM_THEN_COVER.steps.map { it.type })
+            .containsExactly(DisturbType.ALARM, DisturbType.COVER_SCREEN).inOrder()
+    }
+
+    @Test
+    fun alarmSlidesToStopOnEasyAndNeedsAHoldOtherwise() {
+        assertThat(StrictnessPolicy.alarmStopHoldSeconds(Strictness.EASY)).isEqualTo(0)
+        assertThat(StrictnessPolicy.alarmStopHoldSeconds(Strictness.NORMAL)).isEqualTo(3)
+        assertThat(StrictnessPolicy.alarmStopHoldSeconds(Strictness.STRICT)).isGreaterThan(3)
     }
 
     @Test

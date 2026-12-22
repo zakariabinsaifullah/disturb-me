@@ -64,4 +64,53 @@
         <item quantity="one">Emergency. Press and hold for %d second.</item>
         <item quantity="other">Emergency. Press and hold for %d seconds.</item>
     </plurals>
+    <!-- Alarm (v1.1) -->
+    <string name="channel_alarm">Alarm</string>
+    <string name="channel_alarm_desc">Rings for rules set to Alarm, such as the Fajr wake-up, and opens over the lock screen.</string>
+    <string name="alarm_ringing">Alarm</string>
+    <string name="alarm_notification_body">Tap to open. Stop it on the Alarm screen.</string>
+    <string name="alarm_brand" translatable="false">☾ Disturb Me</string>
+    <string name="alarm_test">Test</string>
+    <string name="alarm_title_fajr">Time to wake up for Fajr</string>
+    <string name="alarm_title_prayer">It\'s time for %1$s</string>
+    <string name="alarm_title_focus">%1$s starts now</string>
+    <string name="alarm_sub_fajr">Prayer is better than sleep.</string>
+    <string name="alarm_sub_prayer">Put the phone down and stand for prayer.</string>
+    <string name="alarm_sub_focus">Time to focus. Your phone can wait.</string>
+    <string name="alarm_snooze">Snooze %1$d min</string>
+    <string name="alarm_stop">Stop</string>
+    <string name="alarm_stop_a11y">Stop alarm</string>
+    <string name="alarm_slide_to_stop">Slide to stop</string>
+    <string name="alarm_hold_to_stop">Hold to stop</string>
+    <string name="alarm_keep_holding">Keep holding…</string>
+    <plurals name="alarm_snoozes_left">
+        <item quantity="one">%d left</item>
+        <item quantity="other">%d left</item>
+    </plurals>
+    <plurals name="alarm_hold_seconds">
+        <item quantity="one">Hold %d second</item>
+        <item quantity="other">Hold %d seconds</item>
+    </plurals>
+    <plurals name="alarm_hold_a11y">
+        <item quantity="one">Stop alarm. Press and hold for %d second.</item>
+        <item quantity="other">Stop alarm. Press and hold for %d seconds.</item>
+    </plurals>
+    <!-- Timer bubble (v1.1) -->
+    <string name="bubble_left">%1$s left</string>
+    <plurals name="bubble_seconds_left">
+        <item quantity="one">%d sec left</item>
+        <item quantity="other">%d sec left</item>
+    </plurals>
+    <!-- Pomodoro (v1.1) -->
+    <string name="pomodoro_round">Focus · round %1$d · 25 min, then a 5 min break</string>
+    <string name="pomodoro_break_title">Break time</string>
+    <plurals name="pomodoro_break_body">
+        <item quantity="one">Stretch, drink water. Focus starts again in %d minute.</item>
+        <item quantity="other">Stretch, drink water. Focus starts again in %d minutes.</item>
+    </plurals>
+    <!-- Focus now tile (v1.1) -->
+    <string name="tile_focus">Focus now</string>
+    <string name="tile_focus_length">30 min</string>
+    <string name="tile_focus_on">On</string>
+    <string name="focus_now_name">Focus now</string>
 </resources>

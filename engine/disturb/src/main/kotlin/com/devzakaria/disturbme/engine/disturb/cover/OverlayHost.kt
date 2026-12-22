@@ -48,7 +48,7 @@ class OverlayHost @Inject constructor(@param:ApplicationContext private val appC
     }
 
     private fun addWindow(content: @Composable () -> Unit): Boolean {
-        val context = localizedContext()
+        val context = appContext.withAppLocale()
         val newOwner = OverlayOwner().also { it.start() }
         val composeView = ComposeView(context).apply {
             setViewTreeLifecycleOwner(newOwner)
@@ -99,24 +99,24 @@ class OverlayHost @Inject constructor(@param:ApplicationContext private val appC
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
     }
+}
 
-    /**
-     * The application context ignores the per-app language below Android 13; apply it by hand. Safe with app
-     * bundles because the app ships every language (bundle { language { enableSplit = false } }).
-     */
-    @SuppressLint("AppBundleLocaleChanges")
-    private fun localizedContext(): Context {
-        val locales = AppCompatDelegate.getApplicationLocales()
-        if (locales.isEmpty) return appContext
-        val config = Configuration(appContext.resources.configuration).apply {
-            setLocales(android.os.LocaleList.forLanguageTags(locales.toLanguageTags()))
-        }
-        return appContext.createConfigurationContext(config)
+/**
+ * The application context ignores the per-app language below Android 13; apply it by hand. Safe with app
+ * bundles because the app ships every language (bundle { language { enableSplit = false } }).
+ */
+@SuppressLint("AppBundleLocaleChanges")
+internal fun Context.withAppLocale(): Context {
+    val locales = AppCompatDelegate.getApplicationLocales()
+    if (locales.isEmpty) return this
+    val config = Configuration(resources.configuration).apply {
+        setLocales(android.os.LocaleList.forLanguageTags(locales.toLanguageTags()))
     }
+    return createConfigurationContext(config)
 }
 
 /** The lifecycle a Compose window needs when it isn't inside an Activity. */
-private class OverlayOwner :
+internal class OverlayOwner :
     LifecycleOwner,
     SavedStateRegistryOwner,
     ViewModelStoreOwner {

@@ -23,7 +23,9 @@ import com.devzakaria.disturbme.core.model.EmergencyReason
 import com.devzakaria.disturbme.core.model.PrayerStatus
 import com.devzakaria.disturbme.core.model.Rule
 import com.devzakaria.disturbme.core.model.StrictnessPolicy
+import com.devzakaria.disturbme.core.model.Trigger
 import com.devzakaria.disturbme.core.model.time.DmClock
+import com.devzakaria.disturbme.engine.disturb.alarm.AlarmController
 import com.devzakaria.disturbme.engine.rules.DisturbLogger
 import com.devzakaria.disturbme.engine.rules.DisturbScheduler
 import com.devzakaria.disturbme.engine.rules.OccurrenceKey
@@ -60,6 +62,8 @@ class CoverController @Inject constructor(
     private val foreground: ForegroundApps,
     private val apps: InstalledApps,
     private val clock: DmClock,
+    private val alarm: AlarmController,
+    private val breakNotice: PomodoroBreakNotice,
     @param:ApplicationScope private val scope: CoroutineScope,
 ) {
     private val _ui = MutableStateFlow<CoverUiState?>(null)
@@ -100,6 +104,7 @@ class CoverController @Inject constructor(
                 endAction = rule.cover.endAction,
                 allowedPackages = rule.cover.allowedPackages,
                 scopePackages = scope,
+                pomodoro = !preview && (rule.trigger as? Trigger.Schedule)?.pomodoro == true,
             )
             val current = session
             val chosen = if (current == null || current.awaitingCheckIn) {
@@ -161,11 +166,14 @@ class CoverController @Inject constructor(
     }
 
     private fun render(current: CoverSession, now: Long, left: Long) {
+        val pomodoro = CoverTiming.pomodoro(current, now, clock.now())
+        breakNotice.update(pomodoro)
         _ui.value = CoverUiState(
             ruleName = current.ruleName,
             waqt = current.waqt,
-            remainingMillis = left,
-            totalMillis = current.durationMillis,
+            // Pomodoro: the ring counts down to the next break, not to the end of the whole window.
+            remainingMillis = if (pomodoro != null && !pomodoro.onBreak) pomodoro.phaseLeftMillis else left,
+            totalMillis = if (pomodoro != null) CoverTiming.POMODORO_FOCUS_MS else current.durationMillis,
             look = current.look,
             text = content.textFor(current.message, current.occurrenceKey, current.waqt != null),
             emergencyEnabled = current.emergencyEnabled,
@@ -173,15 +181,18 @@ class CoverController @Inject constructor(
             phase = phase,
             emergencyHoldSeconds = StrictnessPolicy.emergencyHoldSeconds(current.strictness),
             ruleId = current.ruleId,
+            pomodoro = pomodoro,
         )
         // Never cover the call screen, in any phase (also the check-in). While running, also step aside when
         // paused and off the covered apps.
         val runningAside = phase == CoverPhase.RUNNING &&
             (
-                CoverTiming.isPaused(current, now) ||
+                pomodoro?.onBreak == true ||
+                    CoverTiming.isPaused(current, now) ||
                     CoverPlacement.shouldStepAside(current, foreground.current.value) { apps.alwaysAllowed() }
                 )
-        val stepAside = inCall || runningAside
+        // A ringing Alarm goes first (its Stop must be reachable); the cover comes back when it ends.
+        val stepAside = inCall || alarm.ui.value != null || runningAside
         if (stepAside) {
             overlay.hide()
         } else if (!overlay.isShowing) {

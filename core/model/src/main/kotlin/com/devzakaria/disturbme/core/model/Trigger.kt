@@ -33,6 +33,8 @@ sealed interface Trigger {
         val cooldownMinutes: Int = DEFAULT_COOLDOWN_MINUTES,
         /** Minutes before the limit at which to warn. */
         val warningMinutes: List<Int> = DEFAULT_WARNING_MINUTES,
+        /** P12.9: a small timer floats over the apps showing the time left. Off by default. */
+        val showTimer: Boolean = false,
     ) : Trigger {
         init {
             require(packages.isNotEmpty()) { "An app limit needs at least one app" }
@@ -40,10 +42,17 @@ sealed interface Trigger {
         }
     }
 
-    /** Fires inside a fixed time window (study, sleep). Empty [blockedPackages] blocks the whole phone. */
+    /**
+     * Fires inside a fixed time window (study, sleep). Empty [blockedPackages] blocks the whole phone.
+     * [pomodoro] (P12.11): inside the window, 25 minutes covered, then a 5-minute break, repeated.
+     */
     @Serializable
     @SerialName("schedule")
-    data class Schedule(val window: ActiveHours, val blockedPackages: List<String> = emptyList()) : Trigger
+    data class Schedule(
+        val window: ActiveHours,
+        val blockedPackages: List<String> = emptyList(),
+        val pomodoro: Boolean = false,
+    ) : Trigger
 
     companion object {
         const val DEFAULT_RESET_GAP_MINUTES = 5

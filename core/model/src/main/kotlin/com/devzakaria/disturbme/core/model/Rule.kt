@@ -18,6 +18,8 @@ data class Rule(
     val enabled: Boolean = true,
     val cover: CoverScreenConfig = CoverScreenConfig(),
     val escalation: List<EscalationStep> = emptyList(),
+    /** How the Alarm sounds, for rules with an Alarm step or an Alarm in their escalation. */
+    val alarm: AlarmConfig = AlarmConfig(),
     /** The rule is paused until this moment (a per-rule pause). */
     val pausedUntil: Instant? = null,
     val createdAt: Instant = Instant.EPOCH,

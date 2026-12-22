@@ -36,7 +36,7 @@ import com.devzakaria.disturbme.core.database.entity.UsageSessionEntity
         DisturbLogEntity::class,
         ScheduledDisturbEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)

@@ -89,4 +89,30 @@ class CoverTimingTest {
         assertThat(CoverTiming.checkInExpired(s, start.plusSeconds(24 * 60 * 60))).isTrue()
         assertThat(CoverTiming.checkInExpired(session(), start.plusSeconds(24 * 60 * 60))).isFalse()
     }
+
+    private fun phaseAt(minutes: Long, durationMin: Long = 120): PomodoroPhase? {
+        val s = session(durationMin).copy(pomodoro = true)
+        return CoverTiming.pomodoro(s, s.startElapsed + minutes * 60_000, start.plusSeconds(minutes * 60))
+    }
+
+    @Test
+    fun pomodoroFocusesTwentyFiveThenBreaksFive() {
+        assertThat(phaseAt(0)).isEqualTo(PomodoroPhase(1, onBreak = false, phaseLeftMillis = 25 * 60_000L))
+        assertThat(phaseAt(24)).isEqualTo(PomodoroPhase(1, onBreak = false, phaseLeftMillis = 60_000L))
+        assertThat(phaseAt(25)).isEqualTo(PomodoroPhase(1, onBreak = true, phaseLeftMillis = 5 * 60_000L))
+        assertThat(phaseAt(30)).isEqualTo(PomodoroPhase(2, onBreak = false, phaseLeftMillis = 25 * 60_000L))
+        assertThat(phaseAt(62)).isEqualTo(PomodoroPhase(3, onBreak = false, phaseLeftMillis = 23 * 60_000L))
+    }
+
+    @Test
+    fun pomodoroLastPhaseStopsWithTheCover() {
+        // A 40-minute window: round 2's focus has only 10 minutes before the window ends.
+        assertThat(phaseAt(30, durationMin = 40)?.phaseLeftMillis).isEqualTo(10 * 60_000L)
+    }
+
+    @Test
+    fun plainCoversHaveNoPomodoro() {
+        val s = session()
+        assertThat(CoverTiming.pomodoro(s, s.startElapsed, start)).isNull()
+    }
 }

@@ -86,7 +86,7 @@ internal fun HoldEmergencyAction(holdSeconds: Int, colors: CoverColors, onConfir
 
 /** Fills [progress] while the finger stays down; a tick each second, a buzz and [onConfirmed] at the end. */
 @Composable
-private fun Modifier.holdToConfirm(
+internal fun Modifier.holdToConfirm(
     holdSeconds: Int,
     progress: Animatable<Float, *>,
     onHolding: (Boolean) -> Unit,

@@ -21,6 +21,7 @@ import com.devzakaria.disturbme.core.model.Rule
 import com.devzakaria.disturbme.core.model.Trigger
 import com.devzakaria.disturbme.core.model.UsageSession
 import com.devzakaria.disturbme.core.model.time.DmClock
+import com.devzakaria.disturbme.engine.disturb.bubble.TimerBubble
 import com.devzakaria.disturbme.engine.disturb.cover.CoverController
 import com.devzakaria.disturbme.engine.rules.PauseState
 import com.devzakaria.disturbme.engine.rules.RuleEngine
@@ -34,6 +35,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * P6.1: watches which app is open, about once a second while the screen is on, and enforces app limits. Runs as
@@ -62,6 +64,8 @@ class MonitorService : Service() {
 
     @Inject lateinit var clock: DmClock
 
+    @Inject lateinit var bubble: TimerBubble
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var started = false
 
@@ -87,6 +91,8 @@ class MonitorService : Service() {
 
     override fun onDestroy() {
         MonitorStatus.running = false
+        // The scope is about to be cancelled, so take the bubble down here rather than from the loop.
+        android.os.Handler(mainLooper).post { bubble.hide() }
         scope.cancel()
         super.onDestroy()
     }
@@ -110,6 +116,7 @@ class MonitorService : Service() {
             if (!power.isInteractive) {
                 tracker.flush(clock.now()).forEach { handle(it, limitRules, PauseState()) }
                 detector.clear()
+                showTimer(null)
                 delay(SCREEN_OFF_POLL_MS)
                 lastElapsed = clock.elapsedRealtimeMillis()
                 continue
@@ -119,15 +126,18 @@ class MonitorService : Service() {
             val active = limitRules.filter { engine.isActive(it, now, pauses) }.map { it.id }.toSet()
             val step = (nowElapsed - lastElapsed).coerceIn(0, MAX_STEP_MS)
             lastElapsed = nowElapsed
+            val foreground = detector.poll()
             val events = tracker.tick(
                 now.toInstant(),
                 now.toLocalDate(),
-                detector.poll(),
+                foreground,
                 step,
                 active,
                 covered = cover.isCovering,
             )
             events.forEach { handle(it, limitRules, pauses) }
+            // Read after the events: a limit reached this tick has just put up its cover, so the bubble goes.
+            showTimer(tracker.timerFor(foreground, active).takeUnless { cover.isCovering })
             live.publish(tracker.todayMillis)
             if (nowElapsed - lastNotified > NOTIFICATION_REFRESH_MS) {
                 lastNotified = nowElapsed
@@ -135,6 +145,11 @@ class MonitorService : Service() {
             }
             delay(TICK_MS)
         }
+    }
+
+    /** P12.9: the floating timer over a limited app, or nothing. */
+    private suspend fun showTimer(reading: TimerReading?) = withContext(Dispatchers.Main) {
+        if (reading == null) bubble.hide() else bubble.show(reading.leftMillis)
     }
 
     private suspend fun handle(event: LimitEvent, limitRules: List<Rule>, pauses: PauseState) {

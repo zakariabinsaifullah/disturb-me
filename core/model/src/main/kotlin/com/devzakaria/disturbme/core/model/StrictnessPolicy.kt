@@ -15,6 +15,8 @@ object StrictnessPolicy {
     private const val NORMAL_HOLD_SECONDS = 5
     private const val STRICT_HOLD_SECONDS = 30
     private const val NORMAL_EDIT_WAIT_SECONDS = 60
+    private const val ALARM_HOLD_SECONDS = 3
+    private const val STRICT_ALARM_HOLD_SECONDS = 5
 
     /** Emergency unlock lengths the user can pick (P7.6). */
     val EMERGENCY_UNLOCK_CHOICES = listOf(5, 15)
@@ -36,6 +38,16 @@ object StrictnessPolicy {
         Strictness.EASY -> 0
         Strictness.NORMAL -> NORMAL_HOLD_SECONDS
         Strictness.STRICT -> STRICT_HOLD_SECONDS
+    }
+
+    /**
+     * How an Alarm is stopped (P12.1): 0 = slide to stop (Easy); otherwise hold Stop for this many seconds, so a
+     * half-asleep tap can't silence it.
+     */
+    fun alarmStopHoldSeconds(strictness: Strictness): Int = when (strictness) {
+        Strictness.EASY -> 0
+        Strictness.NORMAL -> ALARM_HOLD_SECONDS
+        Strictness.STRICT -> STRICT_ALARM_HOLD_SECONDS
     }
 
     /** Whether turning the rule off shows a "your protection stops" warning first. */

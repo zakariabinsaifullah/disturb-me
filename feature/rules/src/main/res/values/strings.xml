@@ -49,7 +49,7 @@
     <string name="settings_escalation">If I ignore the reminder</string>
     <string name="escalation_none">Nothing more</string>
     <string name="escalation_cover">Cover the screen 5 min later</string>
-    <string name="escalation_alarm">Alarm 2 min later, then cover (coming soon)</string>
+    <string name="escalation_alarm">Alarm 2 min later, then cover</string>
     <string name="settings_delete">Delete rule</string>
     <string name="delete_title">Delete “%1$s”?</string>
     <string name="delete_body">Its history stays in your stats. This can’t be undone.</string>
@@ -99,14 +99,12 @@
     <string name="editor_cover_body">A full-screen pause with a countdown. Calls and messages still work.</string>
     <string name="editor_cover_length">Cover for</string>
     <string name="editor_alarm">Alarm</string>
-    <string name="editor_screen_lock">Screen lock</string>
-    <string name="editor_coming_later">Coming in a later update</string>
     <string name="editor_days">Days</string>
     <string name="editor_name">Name</string>
     <string name="problem_no_prayers">Pick at least one prayer.</string>
     <string name="problem_no_apps">Choose at least one app.</string>
     <string name="problem_no_limit">Set a limit at a time, per day, or both.</string>
-    <string name="problem_no_disturb">Turn on a notification or a cover screen.</string>
+    <string name="problem_no_disturb">Turn on a notification, a cover screen or an alarm.</string>
     <string name="problem_no_days">Pick at least one day.</string>
     <string name="problem_no_name">Give the rule a name.</string>
     <string name="action_test">Test now</string>
@@ -135,4 +133,31 @@
         <item quantity="one">%d app chosen · change</item>
         <item quantity="other">%d apps chosen · change</item>
     </plurals>
+    <!-- Alarm (v1.1) -->
+    <string name="kind_fajr">Fajr wake-up</string>
+    <string name="kind_fajr_body">An alarm at Fajr that rings until you\'re up. Snooze only as strictness allows.</string>
+    <string name="default_name_fajr">Fajr wake-up</string>
+    <string name="editor_alarm_body_prayer">Rings until you stop it, even on the lock screen. Good for waking up for Fajr.</string>
+    <string name="editor_alarm_body_focus">Rings when focus time starts, until you stop it.</string>
+    <string name="editor_alarm_ring_for">Ring for</string>
+    <string name="editor_alarm_ring_at">How early</string>
+    <string name="editor_alarm_sound">Sound</string>
+    <string name="editor_alarm_phone_sound">From your phone…</string>
+    <string name="editor_alarm_ramp">Start quietly</string>
+    <string name="editor_alarm_ramp_body">Grows louder over 30 seconds.</string>
+    <string name="editor_alarm_vibrate">Vibrate</string>
+    <string name="editor_alarm_vibrate_body">Vibrates along with the sound.</string>
+    <string name="tone_dawn">Dawn</string>
+    <string name="tone_bell">Bell</string>
+    <string name="tone_chime">Chime</string>
+    <string name="problem_no_alarm_prayers">Pick at least one prayer for the alarm.</string>
+    <string name="rules_alarm">Alarm</string>
+    <string name="rules_alarm_for">Alarm for %1$s</string>
+    <!-- App limits (v1.1) -->
+    <string name="editor_timer">Timer bubble</string>
+    <string name="editor_timer_body">A small timer floats over the apps with the time left. Drag it anywhere.</string>
+    <string name="picker_all_social">All social apps</string>
+    <string name="picker_all_video">All video apps</string>
+    <string name="editor_pomodoro">Pomodoro</string>
+    <string name="editor_pomodoro_body">25 minutes of focus, then a 5-minute break with the phone free, through the whole time.</string>
 </resources>

@@ -55,6 +55,30 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun migrate2To3GivesOldRulesDefaultAlarmSettings() {
+        helper.createDatabase(NAME, 2).use { db ->
+            db.execSQL(
+                "INSERT INTO rules (id, name, triggerKind, triggerJson, strictness, activeDaysMask, enabled, " +
+                    "coverJson, escalationJson, createdAt) " +
+                    "VALUES (9, 'Fajr', 'PRAYER', '{}', 'NORMAL', 127, 1, '{}', '[]', 0)",
+            )
+        }
+        helper.runMigrationsAndValidate(NAME, 3, true, MIGRATION_2_3).use { db ->
+            db.query("SELECT name, alarmJson FROM rules WHERE id = 9").use { c ->
+                assertThat(c.moveToFirst()).isTrue()
+                assertThat(c.getString(0)).isEqualTo("Fajr")
+                assertThat(c.getString(1)).isEqualTo("{}")
+            }
+        }
+    }
+
+    @Test
+    fun migrateAllTheWayFromVersion1() {
+        helper.createDatabase(NAME, 1).close()
+        helper.runMigrationsAndValidate(NAME, 3, true, *ALL_MIGRATIONS).close()
+    }
+
     private companion object {
         const val NAME = "migration-test.db"
     }

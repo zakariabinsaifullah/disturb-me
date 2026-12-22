@@ -50,7 +50,8 @@ internal val DisturbType.icon: ImageVector
 @Composable
 internal fun ruleSummary(row: RuleRow, use24Hour: Boolean, digits: DigitPreference): String =
     when (val t = row.rule.trigger) {
-        is Trigger.Prayer -> listOfNotNull(prayersText(t), reminderText(row.rule)).joinToString(" · ")
+        is Trigger.Prayer -> listOfNotNull(prayersText(t), reminderText(row.rule), alarmText(row.rule))
+            .joinToString(" · ")
 
         is Trigger.AppLimit -> listOfNotNull(
             appsText(row.appLabels),
@@ -87,6 +88,25 @@ private fun reminderText(rule: Rule): String? {
     val before = rule.steps.filter { it.type == DisturbType.NOTIFICATION && it.offsetMinutes < 0 }
         .maxOfOrNull { -it.offsetMinutes } ?: return null
     return pluralStringResource(R.plurals.rules_reminder_before, before, before)
+}
+
+/** "Alarm for Fajr" when only some prayers ring; "Alarm" when they all do. */
+@Composable
+private fun alarmText(rule: Rule): String? {
+    val alarms = rule.steps.filter { it.type == DisturbType.ALARM }
+    if (alarms.isEmpty()) return null
+    val prayers = (rule.trigger as? Trigger.Prayer)?.waqts.orEmpty()
+    val ringing = alarms.flatMap { s -> s.waqt?.let(::listOf) ?: prayers }.toSet()
+    return if (ringing.containsAll(prayers)) {
+        stringResource(R.string.rules_alarm)
+    } else {
+        stringResource(
+            R.string.rules_alarm_for,
+            Waqt.entries.filter {
+                it in ringing
+            }.map { stringResource(it.labelRes) }.joinToString(", "),
+        )
+    }
 }
 
 @Composable

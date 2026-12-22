@@ -223,6 +223,18 @@ private fun Title(state: CoverUiState, colors: CoverColors) {
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(top = 6.dp),
     )
+    state.pomodoro?.let {
+        Text(
+            stringResource(R.string.pomodoro_round, it.round),
+            style = MaterialTheme.typography.labelLarge,
+            color = colors.content,
+            modifier = Modifier
+                .padding(top = 12.dp)
+                .clip(CircleShape)
+                .background(colors.panel)
+                .padding(horizontal = 14.dp, vertical = 6.dp),
+        )
+    }
 }
 
 @Composable

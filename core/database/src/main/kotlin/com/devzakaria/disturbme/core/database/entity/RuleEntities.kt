@@ -1,5 +1,6 @@
 package com.devzakaria.disturbme.core.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -26,6 +27,8 @@ data class RuleEntity(
     val enabled: Boolean,
     val coverJson: String,
     val escalationJson: String,
+    /** Alarm sound settings (v3). Rules saved before v3 read '{}', which means the defaults. */
+    @ColumnInfo(defaultValue = "{}") val alarmJson: String = "{}",
     val pausedUntil: Instant?,
     val createdAt: Instant,
 )

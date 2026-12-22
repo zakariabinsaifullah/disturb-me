@@ -12,10 +12,10 @@ import com.devzakaria.disturbme.core.data.repository.RuleRepository
 import com.devzakaria.disturbme.core.data.repository.SettingsRepository
 import com.devzakaria.disturbme.core.model.AppPresets
 import com.devzakaria.disturbme.core.model.DigitPreference
-import com.devzakaria.disturbme.core.model.TriggerKind
 import com.devzakaria.disturbme.core.model.time.DmClock
 import com.devzakaria.disturbme.engine.disturb.DisturbPreview
 import com.devzakaria.disturbme.feature.rules.RuleEditorRoute
+import com.devzakaria.disturbme.feature.rules.RuleTemplate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Duration
 import java.time.Instant
@@ -67,7 +67,7 @@ data class EditorUiState(
         const val STEPS = 4
         private val STEP_PROBLEMS = listOf(
             setOf(DraftProblem.NO_PRAYERS, DraftProblem.NO_APPS, DraftProblem.NO_LIMIT),
-            setOf(DraftProblem.NO_DISTURB),
+            setOf(DraftProblem.NO_DISTURB, DraftProblem.NO_ALARM_PRAYERS),
             emptySet(),
             setOf(DraftProblem.NO_DAYS, DraftProblem.NO_NAME),
         )
@@ -94,9 +94,7 @@ class RuleEditorViewModel @Inject constructor(
             val s = settings.current()
             val existing = route.ruleId.takeIf { it != 0L }?.let { rules.getRule(it) }
             val draft = existing?.let(RuleDraft::from)
-                ?: route.kind.takeIf {
-                    it.isNotEmpty()
-                }?.let { RuleDraft.new(TriggerKind.valueOf(it), route.defaultName) }
+                ?: RuleTemplate.parse(route.kind)?.draft(route.defaultName)
             _state.update {
                 it.copy(
                     draft = draft,
@@ -111,8 +109,8 @@ class RuleEditorViewModel @Inject constructor(
         }
     }
 
-    fun chooseKind(kind: TriggerKind, defaultName: String) = _state.update {
-        val draft = RuleDraft.new(kind, defaultName)
+    internal fun chooseKind(template: RuleTemplate, defaultName: String) = _state.update {
+        val draft = template.draft(defaultName)
         it.copy(draft = draft, initial = draft, choosingKind = false, step = 0)
     }
 

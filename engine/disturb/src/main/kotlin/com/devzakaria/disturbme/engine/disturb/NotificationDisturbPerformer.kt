@@ -15,6 +15,7 @@ import com.devzakaria.disturbme.core.model.StrictnessPolicy
 import com.devzakaria.disturbme.core.model.Trigger
 import com.devzakaria.disturbme.core.model.Waqt
 import com.devzakaria.disturbme.core.ui.labelRes
+import com.devzakaria.disturbme.engine.disturb.alarm.AlarmController
 import com.devzakaria.disturbme.engine.disturb.cover.CoverController
 import com.devzakaria.disturbme.engine.rules.DisturbPerformer
 import com.devzakaria.disturbme.engine.rules.OccurrenceKey
@@ -27,18 +28,24 @@ import javax.inject.Inject
 /**
  * Shows a disturb. Cover screen → the full-screen cover (or a notification if it can't be drawn).
  * Notification → a heads-up notification with Okay / Snooze / I prayed / Open.
- * Alarm and Screen lock arrive in v1.1 and show as notifications until then.
+ * Alarm → the ringing Alarm screen (or a notification if it can't ring).
  */
 class NotificationDisturbPerformer @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val rules: RuleRepository,
     private val cover: CoverController,
+    private val alarm: AlarmController,
     private val activity: ActivityRepository,
 ) : DisturbPerformer {
     override suspend fun perform(disturb: PlannedDisturb) {
         val rule = rules.getRule(disturb.ruleId) ?: return
-        if (disturb.type == DisturbType.COVER_SCREEN && cover.start(rule, disturb)) return
-        notify(rule, disturb)
+        val shown = when (disturb.type) {
+            DisturbType.COVER_SCREEN -> cover.start(rule, disturb)
+            DisturbType.ALARM -> alarm.start(rule, disturb)
+            else -> false
+        }
+        // A notification, or the fallback when the cover can't be drawn or the alarm can't ring.
+        if (!shown) notify(rule, disturb)
     }
 
     private suspend fun notify(rule: Rule, disturb: PlannedDisturb) {

@@ -38,6 +38,7 @@ class CoverSessionStore @Inject constructor(@param:ApplicationContext context: C
         putString("scope", s.scopePackages.joinToString(","))
         putLong("pausedUntil", s.pausedUntilElapsed)
         putBoolean("checkIn", s.awaitingCheckIn)
+        putBoolean("pomodoro", s.pomodoro)
     }
 
     fun load(): CoverSession? {
@@ -61,6 +62,7 @@ class CoverSessionStore @Inject constructor(@param:ApplicationContext context: C
                 scopePackages = prefs.getString("scope", "").orEmpty().split(',').filter { it.isNotBlank() },
                 pausedUntilElapsed = prefs.getLong("pausedUntil", 0),
                 awaitingCheckIn = prefs.getBoolean("checkIn", false),
+                pomodoro = prefs.getBoolean("pomodoro", false),
             )
         }.getOrNull() // a file from an older version that no longer parses: drop it rather than crash
     }

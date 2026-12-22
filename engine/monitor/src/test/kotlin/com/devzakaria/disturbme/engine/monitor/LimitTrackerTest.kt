@@ -22,6 +22,7 @@ class LimitTrackerTest {
         daily: Int? = null,
         packages: List<String> = listOf(fb, ig),
         gap: Int = 5,
+        timer: Boolean = false,
     ) = Rule(
         id = id,
         name = "Social",
@@ -30,6 +31,7 @@ class LimitTrackerTest {
             continuousLimitMinutes = continuous,
             dailyLimitMinutes = daily,
             resetGapMinutes = gap,
+            showTimer = timer,
         ),
         steps = listOf(DisturbStep(DisturbType.COVER_SCREEN)),
     )
@@ -119,5 +121,40 @@ class LimitTrackerTest {
         now = now.plusSeconds(1)
         t.tick(now, day.plusDays(1), fb, 1_000, setOf(1))
         assertThat(t.todayMillis[fb]).isEqualTo(1_000L)
+    }
+
+    @Test
+    fun timerShowsTheLimitThatRunsOutFirst() {
+        val t = LimitTracker(listOf(rule(1, continuous = 30, daily = 40, timer = true)), day)
+        t.use(fb, 60 * 20)
+        // Continuous: 10 min left; daily: 20 min left.
+        assertThat(t.timerFor(fb, setOf(1))).isEqualTo(TimerReading(1, LimitKind.CONTINUOUS, 10 * 60_000L))
+        // A group shares one clock: Instagram reads the same.
+        assertThat(t.timerFor(ig, setOf(1))?.leftMillis).isEqualTo(10 * 60_000L)
+    }
+
+    @Test
+    fun dailyTimerCountsTheWholeGroup() {
+        val t = LimitTracker(listOf(rule(1, daily = 30, timer = true)), day)
+        t.use(fb, 60 * 10)
+        t.use(ig, 60 * 5)
+        assertThat(t.timerFor(ig, setOf(1))).isEqualTo(TimerReading(1, LimitKind.DAILY, 15 * 60_000L))
+    }
+
+    @Test
+    fun noTimerUnlessAskedActiveAndInTheGroup() {
+        val off = LimitTracker(listOf(rule(1, continuous = 30)), day)
+        assertThat(off.timerFor(fb, setOf(1))).isNull()
+        val on = LimitTracker(listOf(rule(1, continuous = 30, timer = true)), day)
+        assertThat(on.timerFor(yt, setOf(1))).isNull()
+        assertThat(on.timerFor(fb, emptySet())).isNull()
+        assertThat(on.timerFor(null, setOf(1))).isNull()
+    }
+
+    @Test
+    fun timerNeverGoesBelowZero() {
+        val t = LimitTracker(listOf(rule(1, daily = 1, timer = true)), day)
+        t.use(fb, 90)
+        assertThat(t.timerFor(fb, setOf(1))?.leftMillis).isEqualTo(0L)
     }
 }

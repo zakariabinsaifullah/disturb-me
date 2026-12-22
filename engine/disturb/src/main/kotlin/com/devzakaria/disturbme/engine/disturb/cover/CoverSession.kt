@@ -37,7 +37,12 @@ data class CoverSession(
     val pausedUntilElapsed: Long = 0,
     /** The timer ended and the end action (check-in) is waiting for an answer. */
     val awaitingCheckIn: Boolean = false,
+    /** P12.11: 25 minutes covered, 5 minutes off, until the cover ends. */
+    val pomodoro: Boolean = false,
 )
+
+/** Where a Pomodoro cover is: [round] counts from 1; [phaseLeftMillis] is the time to the next switch. */
+data class PomodoroPhase(val round: Int, val onBreak: Boolean, val phaseLeftMillis: Long)
 
 /** Pure timing rules for a [CoverSession]. */
 object CoverTiming {
@@ -64,6 +69,24 @@ object CoverTiming {
     /** An unanswered check-in older than this is dropped instead of covering the phone again (e.g. next day). */
     fun checkInExpired(session: CoverSession, nowWall: Instant): Boolean = session.awaitingCheckIn &&
         nowWall.isAfter(session.startWall.plusMillis(session.durationMillis + CHECK_IN_KEEP_MS))
+
+    /**
+     * The Pomodoro phase, from time already used, so it needs no extra state and survives the app being killed.
+     * The last phase is cut short when the cover ends sooner. Null for a plain cover.
+     */
+    fun pomodoro(session: CoverSession, nowElapsed: Long, nowWall: Instant): PomodoroPhase? {
+        if (!session.pomodoro) return null
+        val left = remainingMillis(session, nowElapsed, nowWall)
+        val used = session.durationMillis - left
+        val inCycle = used % POMODORO_CYCLE_MS
+        val onBreak = inCycle >= POMODORO_FOCUS_MS
+        val toSwitch = (if (onBreak) POMODORO_CYCLE_MS else POMODORO_FOCUS_MS) - inCycle
+        return PomodoroPhase((used / POMODORO_CYCLE_MS).toInt() + 1, onBreak, minOf(toSwitch, left))
+    }
+
+    const val POMODORO_FOCUS_MS = 25 * 60_000L
+    const val POMODORO_BREAK_MS = 5 * 60_000L
+    private const val POMODORO_CYCLE_MS = POMODORO_FOCUS_MS + POMODORO_BREAK_MS
 
     /** The longest Emergency unlock (15 min) plus a little slack. */
     const val MAX_PAUSE_MS = 20 * 60_000L

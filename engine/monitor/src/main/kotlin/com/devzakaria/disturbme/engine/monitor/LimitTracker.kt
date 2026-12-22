@@ -8,6 +8,9 @@ import java.time.LocalDate
 
 enum class LimitKind { CONTINUOUS, DAILY }
 
+/** What the floating timer shows: the time left before the nearest limit of the app on screen (P12.9). */
+data class TimerReading(val ruleId: Long, val kind: LimitKind, val leftMillis: Long)
+
 /** Something the monitor should act on after a tick. */
 sealed interface LimitEvent {
     /** A stretch of using one app ended (saved to the usage log). */
@@ -46,7 +49,7 @@ class LimitTracker(
         var wasInGroup = false
     }
 
-    private var groups = rules.toGroups()
+    private var groups = groupsOf(rules)
     private val dailyMillis = savedToday.toMutableMap()
     private var current: String? = null
     private var currentStart: Instant? = null
@@ -57,7 +60,7 @@ class LimitTracker(
     /** Swaps in edited rules, keeping counters for rules that still exist. */
     fun updateRules(rules: List<Rule>) {
         val old = groups.associateBy { it.rule.id }
-        groups = rules.toGroups().map { g ->
+        groups = groupsOf(rules).map { g ->
             old[g.rule.id]?.let { prev ->
                 g.continuousMillis = prev.continuousMillis
                 g.awayMillis = prev.awayMillis
@@ -87,6 +90,26 @@ class LimitTracker(
         if (using != null) dailyMillis[using] = (dailyMillis[using] ?: 0L) + elapsedMillis
         groups.forEach { g -> events += tickGroup(g, using, elapsedMillis, g.rule.id in activeRuleIds) }
         return events
+    }
+
+    /**
+     * The timer for [foreground]: among the [activeRuleIds] limits that cover it and asked for a timer, the one
+     * that runs out first. Null when no such limit applies (the bubble hides).
+     */
+    fun timerFor(foreground: String?, activeRuleIds: Set<Long>): TimerReading? {
+        if (foreground == null) return null
+        return groups
+            .filter { it.trigger.showTimer && it.rule.id in activeRuleIds && foreground in it.trigger.packages }
+            .flatMap { g ->
+                val used = g.trigger.packages.sumOf { dailyMillis[it] ?: 0L }
+                listOfNotNull(
+                    g.trigger.continuousLimitMinutes?.let { it * MINUTE - g.continuousMillis }
+                        ?.let { TimerReading(g.rule.id, LimitKind.CONTINUOUS, it.coerceAtLeast(0)) },
+                    g.trigger.dailyLimitMinutes?.let { it * MINUTE - used }
+                        ?.let { TimerReading(g.rule.id, LimitKind.DAILY, it.coerceAtLeast(0)) },
+                )
+            }
+            .minByOrNull { it.leftMillis }
     }
 
     /** Closes the session in progress (screen off, monitor stopping). */
@@ -169,9 +192,11 @@ class LimitTracker(
         groups.forEach { g -> g.warned.removeAll { it.first == LimitKind.DAILY } }
     }
 
-    private fun List<Rule>.toGroups() = mapNotNull { r -> (r.trigger as? Trigger.AppLimit)?.let { Group(r, it) } }
-
     private companion object {
         val MINUTE = Duration.ofMinutes(1).toMillis()
+
+        fun groupsOf(rules: List<Rule>) = rules.mapNotNull { r ->
+            (r.trigger as? Trigger.AppLimit)?.let { Group(r, it) }
+        }
     }
 }

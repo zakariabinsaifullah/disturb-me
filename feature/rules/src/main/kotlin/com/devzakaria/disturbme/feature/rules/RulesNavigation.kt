@@ -2,7 +2,6 @@ package com.devzakaria.disturbme.feature.rules
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.devzakaria.disturbme.core.model.TriggerKind
 import com.devzakaria.disturbme.feature.rules.editor.RuleEditor
 import kotlinx.serialization.Serializable
 
@@ -19,8 +18,8 @@ data class RuleEditorRoute(val ruleId: Long = 0, val kind: String = "", val defa
     val isNew: Boolean get() = ruleId == 0L
 
     companion object {
-        fun create(kind: TriggerKind, defaultName: String) =
-            RuleEditorRoute(kind = kind.name, defaultName = defaultName)
+        internal fun create(template: RuleTemplate, defaultName: String) =
+            RuleEditorRoute(kind = template.name, defaultName = defaultName)
     }
 }
 

@@ -63,4 +63,52 @@
         <item quantity="one">ইমার্জেন্সি। %d সেকেন্ড চেপে ধরে রাখুন।</item>
         <item quantity="other">ইমার্জেন্সি। %d সেকেন্ড চেপে ধরে রাখুন।</item>
     </plurals>
+    <!-- Alarm (v1.1) -->
+    <string name="channel_alarm">অ্যালার্ম</string>
+    <string name="channel_alarm_desc">অ্যালার্ম দেওয়া রুলের জন্য বাজে, যেমন ফজরে ঘুম ভাঙানো, আর লক স্ক্রিনের উপরে খোলে।</string>
+    <string name="alarm_ringing">অ্যালার্ম</string>
+    <string name="alarm_notification_body">খুলতে চাপুন। অ্যালার্ম স্ক্রিনে বন্ধ করুন।</string>
+    <string name="alarm_test">পরীক্ষা</string>
+    <string name="alarm_title_fajr">ফজরের জন্য ওঠার সময়</string>
+    <string name="alarm_title_prayer">%1$s-এর সময় হয়েছে</string>
+    <string name="alarm_title_focus">%1$s এখন শুরু</string>
+    <string name="alarm_sub_fajr">ঘুমের চেয়ে নামাজ উত্তম।</string>
+    <string name="alarm_sub_prayer">ফোন রাখুন, নামাজে দাঁড়ান।</string>
+    <string name="alarm_sub_focus">মনোযোগের সময়। ফোন অপেক্ষা করতে পারে।</string>
+    <string name="alarm_snooze">%1$d মিনিট স্নুজ</string>
+    <string name="alarm_stop">বন্ধ করুন</string>
+    <string name="alarm_stop_a11y">অ্যালার্ম বন্ধ করুন</string>
+    <string name="alarm_slide_to_stop">বন্ধ করতে টানুন</string>
+    <string name="alarm_hold_to_stop">বন্ধ করতে চেপে ধরুন</string>
+    <string name="alarm_keep_holding">চেপে ধরে রাখুন…</string>
+    <plurals name="alarm_snoozes_left">
+        <item quantity="one">আর %dটি</item>
+        <item quantity="other">আর %dটি</item>
+    </plurals>
+    <plurals name="alarm_hold_seconds">
+        <item quantity="one">%d সেকেন্ড চেপে ধরুন</item>
+        <item quantity="other">%d সেকেন্ড চেপে ধরুন</item>
+    </plurals>
+    <plurals name="alarm_hold_a11y">
+        <item quantity="one">অ্যালার্ম বন্ধ করুন। %d সেকেন্ড চেপে ধরুন।</item>
+        <item quantity="other">অ্যালার্ম বন্ধ করুন। %d সেকেন্ড চেপে ধরুন।</item>
+    </plurals>
+    <!-- Timer bubble (v1.1) -->
+    <string name="bubble_left">আর %1$s</string>
+    <plurals name="bubble_seconds_left">
+        <item quantity="one">আর %d সেকেন্ড</item>
+        <item quantity="other">আর %d সেকেন্ড</item>
+    </plurals>
+    <!-- Pomodoro (v1.1) -->
+    <string name="pomodoro_round">ফোকাস · রাউন্ড %1$d · ২৫ মিনিট, তারপর ৫ মিনিট বিরতি</string>
+    <string name="pomodoro_break_title">বিরতির সময়</string>
+    <plurals name="pomodoro_break_body">
+        <item quantity="one">একটু হাঁটুন, পানি পান করুন। %d মিনিট পরে আবার ফোকাস।</item>
+        <item quantity="other">একটু হাঁটুন, পানি পান করুন। %d মিনিট পরে আবার ফোকাস।</item>
+    </plurals>
+    <!-- Focus now tile (v1.1) -->
+    <string name="tile_focus">এখনই ফোকাস</string>
+    <string name="tile_focus_length">৩০ মিনিট</string>
+    <string name="tile_focus_on">চালু</string>
+    <string name="focus_now_name">এখনই ফোকাস</string>
 </resources>

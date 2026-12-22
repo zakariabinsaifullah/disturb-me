@@ -5,6 +5,7 @@ import com.devzakaria.disturbme.core.database.entity.RuleEntity
 import com.devzakaria.disturbme.core.database.entity.RuleWithSteps
 import com.devzakaria.disturbme.core.model.ActiveDays
 import com.devzakaria.disturbme.core.model.ActiveHours
+import com.devzakaria.disturbme.core.model.AlarmConfig
 import com.devzakaria.disturbme.core.model.CoverScreenConfig
 import com.devzakaria.disturbme.core.model.DisturbStep
 import com.devzakaria.disturbme.core.model.DisturbType
@@ -46,6 +47,7 @@ internal fun RuleWithSteps.toModel(): Rule = Rule(
     enabled = rule.enabled,
     cover = RuleJson.decodeFromString(CoverScreenConfig.serializer(), rule.coverJson),
     escalation = RuleJson.decodeFromString(escalationSerializer, rule.escalationJson),
+    alarm = RuleJson.decodeFromString(AlarmConfig.serializer(), rule.alarmJson),
     pausedUntil = rule.pausedUntil,
     createdAt = rule.createdAt,
 )
@@ -62,6 +64,7 @@ internal fun Rule.toEntity(): RuleEntity = RuleEntity(
     enabled = enabled,
     coverJson = RuleJson.encodeToString(CoverScreenConfig.serializer(), cover),
     escalationJson = RuleJson.encodeToString(escalationSerializer, escalation),
+    alarmJson = RuleJson.encodeToString(AlarmConfig.serializer(), alarm),
     pausedUntil = pausedUntil,
     createdAt = createdAt,
 )
