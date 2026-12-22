@@ -180,8 +180,7 @@ p { margin: 0 0 1em; }
 
 /* Steps */
 .steps { counter-reset: step; }
-.step { position: relative; padding-top: 58px; }
-.step::before { counter-increment: step; content: counter(step); position: absolute; top: 0; left: 26px; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 750; }
+.step::before { counter-increment: step; content: counter(step); width: 40px; margin-bottom: 18px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 750; }
 
 /* Gallery */
 .gallery { position: relative; }
