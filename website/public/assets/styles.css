@@ -294,3 +294,4 @@ td:first-child { font-weight: 650; }
 .notfound img { margin: 0 auto 24px; }
 .phone[data-demo] .screen { aspect-ratio: 9 / 18; }
 .rules-list + p, .rules-list + .rules-list + p { margin-top: 18px; }
+.site-footer a.credit { color: var(--ink); font-weight: 650; }

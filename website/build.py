@@ -125,7 +125,7 @@ FOOTER = f"""<footer class="site-footer">
     </div>
     <div class="copy">
       <span>© <span data-year>2026</span> Disturb Me</span>
-      <span lang="en">Made for Bangladesh, private by design.</span><span lang="bn">বাংলাদেশের জন্য তৈরি, নকশা থেকেই গোপনীয়।</span>
+      <span lang="en">Developed by <a class="credit" href="https://devzakaria.com" rel="noopener">Zakaria</a></span><span lang="bn">ডেভেলপ করেছেন <a class="credit" href="https://devzakaria.com" rel="noopener">Zakaria</a></span>
     </div>
   </div>
 </footer>"""
